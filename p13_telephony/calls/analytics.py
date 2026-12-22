@@ -80,8 +80,8 @@ def hear_call(call: dict, snr_db: float | None, engine, whole: bool = False) -> 
     if whole or callback_number(lines)[0] is None:
         fill("operator")
     truth = [Turn(t["speaker"], t["start_s"], t["end_s"]) for t in call["turns"]]
-    score = diarization_error(truth, turns) if turns else {"der": 1.0}
-    return {"id": call["id"], "lines": lines, "der": score["der"]}
+    score = diarization_error(truth, turns) if turns else {"der": 1.0, "speech_s": sum(t.end_s - t.start_s for t in truth)}
+    return {"id": call["id"], "lines": lines, "der": score["der"], "speech_s": score["speech_s"]}
 
 
 def side(lines: list[dict], speaker: str) -> str:

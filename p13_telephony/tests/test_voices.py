@@ -69,3 +69,27 @@ def test_features_match_sherpa_onnx():
     stream.input_finished()
     theirs = np.array(extractor.compute(stream))
     assert embed(x, "resnet34", sherpa_settings=True) @ theirs / np.linalg.norm(theirs) > 0.999
+
+
+def _count(n):
+    import time
+    end = time.monotonic() + 1.0
+    while time.monotonic() < end:
+        pass
+    return n
+
+
+def test_other_workers_stop_mid_job_while_the_file_exists(tmp_path):
+    import threading
+    import time
+
+    from p13_telephony.pool import run_jobs
+
+    lock, done = tmp_path / "busy", []
+    thread = threading.Thread(target=lambda: done.append(run_jobs(_count, list(range(4)), 2, yield_to=str(lock))))
+    lock.touch()
+    thread.start()
+    time.sleep(3)
+    lock.unlink()
+    thread.join(timeout=60)
+    assert done == [[0, 1, 2, 3]]

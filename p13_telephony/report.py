@@ -210,17 +210,6 @@ def failures(condition: str = "clean", engines=tuple(ENGINES)) -> dict:
             "by_style": {g: {"failed": by_style[g], "of": totals[g]} for g in sorted(totals)}, "examples": examples}
 
 
-def speed(engines=tuple(ENGINES)) -> dict:
-    """Seconds of audio per second of compute, from the grid run. Shared cores, so only a rough guide."""
-    out = {}
-    for engine in engines:
-        tables = [t for s in SETS for c in SPOKEN_CONDITIONS if (t := load(engine, s, c)) is not None]
-        if tables:
-            audio, compute = (sum(float(t[k].sum()) for t in tables) for k in ("audio_s", "compute_s"))
-            out[engine] = audio / compute
-    return out
-
-
 def percent(value: float | None, digits: int = 1) -> str:
     return "-" if value is None else f"{100 * value:.{digits}f}%"
 

@@ -10,7 +10,7 @@ from p13_telephony.calls import analytics, paging
 from p13_telephony.calls.scripts import load_calls
 from p13_telephony.calls.verdict import FAIL, WITHIN_MIN
 from p13_telephony.engines import ENGINES
-from p13_telephony.metrics import share_with_interval
+from p13_telephony.metrics import rate_with_interval, share_with_interval
 from p13_telephony.report import percent, print_table, save, with_interval
 
 TRUE_TRANSCRIPT = "true transcript"
@@ -123,7 +123,7 @@ def run_score_calls(args) -> None:
             if rows:
                 result.setdefault(engine, {})[condition] = score_rows(rows)
                 heard = analytics.heard_calls(engine, condition)
-                result[engine][condition]["der_mean"] = sum(h["der"] for h in heard.values()) / len(heard)
+                result[engine][condition]["der"] = rate_with_interval([h["der"] * h["speech_s"] for h in heard.values()], [h["speech_s"] for h in heard.values()])
     save("calls", {"within_min": args.within_min, "scores": result})
     base = result["pass every call"]["any"]
     sheet.append(["pass every call", "-", "-", with_interval(base["agrees"]), f"0 of {base['bad_calls']}", 0, "-"])
@@ -134,6 +134,8 @@ def run_score_calls(args) -> None:
                 sheet.append([label, condition, with_interval(s["callback_exact"]), with_interval(s["agrees"]),
                               f"{s['bad_calls_found']} of {s['bad_calls']}", s["false_alarms"], f"{s['urgent_missed']} / {s['urgent_false']}"])
     print_table(["who listens", "noise", "callback exact %", "verdict agrees %", "bad calls found", "false alarms", "urgent missed / false"], sheet)
+    der = {c: s["der"] for c, s in result.get(args.engine, {}).items()}
+    print("\nDiarization error on the test calls, %:  " + ",  ".join(f"{c} {with_interval(d)}" for c, d in der.items()))
     write_sheet(judge_all(args.engine, analytics.HEADLINE_CONDITION, args.within_min))
 
 
