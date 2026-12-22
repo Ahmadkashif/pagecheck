@@ -168,15 +168,26 @@ def diarize_call(x16: np.ndarray, speakers: int = 2) -> list[Turn]:
     return [Turn(f"voice {k + 1}", float(a / MODEL_RATE_HZ), float(b / MODEL_RATE_HZ)) for k, (a, b) in zip(label, pieces)]
 
 
+def prepare(x16: np.ndarray) -> dict:
+    """The slow half: steps 1 and 2. The threshold is not used yet, so a sweep can reuse this."""
+    starts, active = segment(x16, STEP_S)
+    keys, vectors, seconds = voice_vectors(x16, starts, active)
+    return {"starts": starts, "active": active, "keys": np.array(keys), "vectors": vectors, "seconds": seconds, "samples": np.array(len(x16))}
+
+
+def finish(ready: dict, speakers: int = -1, threshold: float = THRESHOLD) -> list[Turn]:
+    keys = [(int(w), int(v)) for w, v in ready["keys"]]
+    if not keys:
+        return []
+    label = group(keys, ready["vectors"], ready["seconds"], speakers, threshold)
+    return to_turns(vote(ready["starts"], ready["active"], keys, label, int(ready["samples"])))
+
+
 def diarize(x16: np.ndarray, speakers: int = -1, threshold: float = THRESHOLD, engine: str = "own") -> list[Turn]:
     """16 kHz samples to turns. speakers=-1 lets the clustering decide how many."""
     if engine == "sherpa":
         return sherpa_diarize(x16, speakers, threshold)
-    starts, active = segment(x16, STEP_S)
-    keys, vectors, seconds = voice_vectors(x16, starts, active)
-    if not keys:
-        return []
-    return to_turns(vote(starts, active, keys, group(keys, vectors, seconds, speakers, threshold), len(x16)))
+    return finish(prepare(x16), speakers, threshold)
 
 
 @lru_cache(maxsize=4)

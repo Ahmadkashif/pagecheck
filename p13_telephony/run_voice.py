@@ -13,22 +13,31 @@ THRESHOLDS = (0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
 PUBLISHED_DER = 0.170                   # pyannote community-1, AMI-IHM, 16 test meetings: not reproduced here
 
 
-def meeting_job(job: tuple[str, str, float, str]) -> dict:
-    """(meeting, band, threshold, engine) to its turns, kept on disk."""
-    import json
-
-    from p13_telephony.diarize import diarize
+def meeting_audio(meeting: str, band: str) -> np.ndarray:
     from p13_telephony.telephony import for_engine, make_telephony
 
-    meeting, band, threshold, engine = job
-    path = STORE_DIR / f"meetings/{meeting}-{band}-{threshold:g}-{engine}.json"
+    x, rate_hz = load_audio(STORE_DIR / f"ami/{meeting}.wav")
+    return x if band == "wide" else for_engine(make_telephony(x, rate_hz, name=meeting))
+
+
+def meeting_job(job: tuple[str, str]) -> str:
+    """The slow half of our own pipeline for one meeting, kept on disk."""
+    from p13_telephony.diarize import prepare
+
+    path = STORE_DIR / "meetings/{}-{}.npz".format(*job)
     if not path.exists():
         one_thread()
-        x, rate_hz = load_audio(STORE_DIR / f"ami/{meeting}.wav")
-        x = x if band == "wide" else for_engine(make_telephony(x, rate_hz, name=meeting))
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps([[t.speaker, t.start_s, t.end_s] for t in diarize(x, threshold=threshold, engine=engine)]))
-    return {"meeting": meeting, "band": band, "threshold": threshold, "turns": json.loads(path.read_text())}
+        np.savez(path, **prepare(meeting_audio(*job)))
+    return str(path)
+
+
+def meeting_turns(meeting: str, band: str, threshold: float, engine: str) -> dict:
+    from p13_telephony.diarize import diarize, finish
+
+    turns = diarize(meeting_audio(meeting, band), threshold=threshold, engine="sherpa") if engine == "sherpa" else \
+        finish(dict(np.load(STORE_DIR / f"meetings/{meeting}-{band}.npz")), threshold=threshold)
+    return {"meeting": meeting, "band": band, "turns": [[t.speaker, t.start_s, t.end_s] for t in turns]}
 
 
 def pooled(rows: list[dict]) -> dict:
@@ -49,20 +58,15 @@ def run_diarize(args) -> None:
     from p13_telephony.pool import run_jobs
 
     meetings = args.meeting or list(AMI_MEETINGS)
-    sweep = run_jobs(meeting_job, [(TUNING_MEETING, "wide", t, args.engine) for t in THRESHOLDS], args.jobs, args.budget_s, args.yield_to)
-    if None in sweep:
+    needed = [(TUNING_MEETING, "wide"), *((m, band) for band in args.band for m in meetings)]
+    if args.engine == "own" and None in run_jobs(meeting_job, list(dict.fromkeys(needed)), args.jobs, args.budget_s, args.yield_to):
         print("stopped by the clock; run the same command to go on")
         return
-    tuned = {r["threshold"]: score_meeting(r, 0.0, False) for r in sweep}
-    best = min(tuned, key=lambda t: tuned[t]["der"])
+    tuned = {t: score_meeting(meeting_turns(TUNING_MEETING, "wide", t, args.engine), 0.0, False) for t in THRESHOLDS} if args.threshold is None else {}
     print(f"Threshold chosen on {TUNING_MEETING}, which is then left out of the average")
     print_table(["threshold", "DER", "voices found"], [[t, percent(s["der"]), f"{s['speakers_found']} of {s['speakers_true']}"] for t, s in tuned.items()])
-    threshold = args.threshold or best
-    jobs = [(m, band, threshold, args.engine) for band in args.band for m in meetings]
-    results = run_jobs(meeting_job, jobs, args.jobs, args.budget_s, args.yield_to)
-    if None in results:
-        print("stopped by the clock; run the same command to go on")
-        return
+    threshold = args.threshold or min(tuned, key=lambda t: tuned[t]["der"])
+    results = [meeting_turns(m, band, threshold, args.engine) for band in args.band for m in meetings]
     rows = [score_meeting(r, args.collar_s, args.skip_overlap) for r in results]
     print(f"\nthreshold {threshold}, collar {args.collar_s:g} s on each side, overlap {'skipped' if args.skip_overlap else 'counted'}")
     print_table(["meeting", "audio", "DER", "missed", "false alarm", "wrong person", "voices found"],
@@ -73,7 +77,7 @@ def run_diarize(args) -> None:
     summary = {band: {name: pooled([score_meeting(r, *view) for r in group]) for name, view in views.items()} for band, group in held_out.items() if group}
     print("\nThe same output scored three ways, three held-out meetings")
     print_table(["audio", *views], [[band, *(percent(s[v]["der"]) for v in views)] for band, s in summary.items()])
-    if not args.meeting:
+    if not args.meeting and args.engine == "own" and args.threshold is None:
         save("diarization", {"threshold": threshold, "sweep": {f"{t:g}": s["der"] for t, s in tuned.items()}, "meetings": rows, "held_out": summary,
                              "published_community_1": PUBLISHED_DER})
 
