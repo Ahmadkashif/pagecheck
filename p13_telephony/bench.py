@@ -27,6 +27,7 @@ CONDITIONS = (WIDEBAND, *(condition_name(s) for s in SNRS_DB))
 FRONT_ENDS = ("none", "rnnoise", "dfn3")
 # Chosen before any result was seen: if time runs out, the slowest engine gets these
 # shards only, 110 of the 220 clips. Shards of the alphanumeric set are half human.
+HALF_ENGINE = "whisper-small"       # the slowest engine hears a fixed half of the clips
 HALF_SIZES = {"read": 3, "accent": 2, "alnum": 6}
 _engine_cache: dict = {}
 

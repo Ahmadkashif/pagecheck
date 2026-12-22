@@ -154,6 +154,12 @@ def run_findings(args) -> None:
         print_table(["how it was said", "failed", "of"], [[g, v["failed"], v["of"]] for g, v in result["by_style"].items()])
         print("phone numbers:", ", ".join(f"{k} {v}" for k, v in result["phone_slips"].items()))
         print("letters:", ", ".join(f"{k} {v}" for k, v in result["letter_swaps"].items()))
+    stuck = report.loops()
+    report.save("loops", stuck)
+    print("\nStuck engines: clips with more added words than spoken ones, all three sets together")
+    print_table(["engine", *bench.CONDITIONS], [[ENGINES[e].label, *(f"{v['stuck']} of {v['of']}" for v in cells.values())] for e, cells in stuck.items()])
+    print("Word error rate with and without those clips, %")
+    print_table(["engine", *bench.CONDITIONS], [[ENGINES[e].label, *(f"{100 * v['wer']:.1f} / {100 * v['wer_without']:.1f}" for v in cells.values())] for e, cells in stuck.items()])
     for category, shown in found["clean"]["examples"].items():
         print(f"\n[{category}]")
         for e in shown:

@@ -25,6 +25,7 @@ ABLATION_ENGINES = ("whisper-base", "parakeet")
 VOICE_KINDS = ("human-spliced", "synthetic")
 SPOKEN_CONDITIONS = tuple(condition_name(s) for s in SNRS_DB)
 EXAMPLES = 4
+LOOP_SHOWN = 90                     # characters of a runaway transcript to keep
 
 
 def save(section: str, value) -> None:
@@ -136,6 +137,23 @@ def ablation(engines=ABLATION_ENGINES) -> dict:
                     "plain": sum(r["word_errors"] for r in plain) / sum(words),
                     "cleaned": sum(r["word_errors"] for r in cleaned) / sum(words),
                     **change, "clips": len(words), "verdict": verdict_word(change)}
+    return out
+
+
+def loops(engines=tuple(ENGINES)) -> dict:
+    """Clips where an engine added more words than were said: it got stuck and repeated itself."""
+    out = {}
+    for engine in engines:
+        for condition in CONDITIONS:
+            rows = [r for s in SETS for r in clip_scores(engine, s, condition)]
+            stuck = [r for r in rows if r["inserted"] > r["words"]]
+            rest = [r for r in rows if r["inserted"] <= r["words"]]
+            if rows:
+                worst = max(stuck, key=lambda r: r["inserted"], default=None)
+                out.setdefault(engine, {})[condition] = {
+                    "stuck": len(stuck), "of": len(rows), "wer": sum(r["word_errors"] for r in rows) / sum(r["words"] for r in rows),
+                    "wer_without": sum(r["word_errors"] for r in rest) / sum(r["words"] for r in rest),
+                    "example": {"said": worst["text"], "heard": worst["heard"][:LOOP_SHOWN] + "..."} if worst else None}
     return out
 
 

@@ -13,6 +13,7 @@ from p13_telephony import SEED
 from p13_telephony.normalize import normalize
 
 RESAMPLES = 2000
+Z95 = 1.96                          # 95% of a normal curve lies within this many spreads
 INTERVAL = (2.5, 97.5)
 
 
@@ -52,7 +53,12 @@ def rate_with_interval(errors, totals) -> dict[str, float]:
 
 
 def share_with_interval(hits) -> dict[str, float]:
-    return rate_with_interval(hits, np.ones(len(hits)))
+    """Yes or no per clip, with Wilson's interval. The bootstrap would call 0 of 60
+    "surely 0%", because it can only draw what it has seen."""
+    n, share = len(hits), float(np.mean(np.asarray(hits, float)))
+    centre = (share + Z95 ** 2 / (2 * n)) / (1 + Z95 ** 2 / n)
+    reach = Z95 / (1 + Z95 ** 2 / n) * np.sqrt(share * (1 - share) / n + Z95 ** 2 / (4 * n ** 2))
+    return {"rate": share, "low": float(max(0.0, centre - reach)), "high": float(min(1.0, centre + reach)), "clips": n}
 
 
 def paired_change(errors_a, errors_b, totals) -> dict[str, float]:

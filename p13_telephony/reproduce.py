@@ -43,13 +43,15 @@ def run_reproduce(args) -> int:
     problems = version_problems()
     print("package versions match the pins" if not problems else "\n".join(problems))
     if not args.check:
-        left = bench.run(bench.plan(list(ENGINES)), args.jobs, args.budget_s, args.yield_to)
+        left = bench.run([s for s in bench.plan(list(ENGINES)) if s.engine != bench.HALF_ENGINE or s.part in bench.half_parts(s.set_name)], args.jobs, args.budget_s, args.yield_to)
         left += bench.run(bench.plan(report.ABLATION_ENGINES, conditions=report.SPOKEN_CONDITIONS, fronts=("rnnoise", "dfn3"), sizes=bench.ABLATION_CLIPS), args.jobs, args.budget_s, args.yield_to)
         if left:
             print(f"{left} shards left; run the same command to go on")
             return 0
         run_calls.run_hear(SimpleNamespace(engine=None, condition=None, which="test", jobs=args.jobs, budget_s=args.budget_s, yield_to=args.yield_to))
         run_bench.run_table(SimpleNamespace(set=None))
+        run_bench.run_ablation(SimpleNamespace(run=False))
+        run_bench.run_findings(args)
         run_calls.run_score_calls(SimpleNamespace(within_min=15.0, engine="parakeet"))
     jobs = [(e, s, c, args.sample) for e in ENGINES for s in SETS for c in CHECK_CONDITIONS]
     checks = [c for c in run_jobs(recheck, jobs, min(args.jobs, 4), args.budget_s) if c]
