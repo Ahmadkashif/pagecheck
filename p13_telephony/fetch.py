@@ -9,6 +9,7 @@ Nothing here needs an account. Gated models are left out on purpose.
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import tarfile
 import time
@@ -30,6 +31,9 @@ AMI_MEETINGS = ("IS1009a", "ES2004a", "TS3003a", "EN2002b")
 DEMAND_SCENES = {"office": "OOFFICE", "cafeteria": "PCAFETER", "traffic": "STRAFFIC", "car": "TCAR"}
 ENGLISH_VOICES = ("af_heart", "af_bella", "af_nicole", "am_michael", "am_fenrir", "am_puck", "bf_emma", "bm_george")
 
+# Two of the ten test files are left out: the largest ones. One file holds few speakers, so a slice of each is better.
+EDACC_PARTS = ("00001-of-00010-856b016d9d438ff3", "00002-of-00010-2b021baedb4deb8a", "00004-of-00010-806407c9bc68112a", "00005-of-00010-9c97c4c4c8d01f82",
+               "00006-of-00010-cc4648d0f66f65a4", "00007-of-00010-ea5ed4464ecff3c9", "00008-of-00010-d1aa19b51ad423da", "00009-of-00010-648ce5002d124496")
 REVISIONS = {
     "kokoro": f"{HF}/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231",
     "small.en": f"{HF}/Systran/faster-whisper-small.en/resolve/d1d751a5f8271d482d14ca55d9e2deeebbae577f",
@@ -67,7 +71,7 @@ GROUPS: dict[str, list[tuple[str, str]]] = {     # group -> [(path under STORE_D
                 ("models/rnnoise_sh.rnnn", f"{REVISIONS['rnnoise']}/somnolent-hogwash-2018-09-01/sh.rnnn")],
     "noise": [(f"noise/{code}_16k.zip", f"https://zenodo.org/api/records/1227121/files/{code}_16k.zip/content")
               for code in DEMAND_SCENES.values()],
-    "edacc": [("edacc/test-00004.parquet", f"{REVISIONS['edacc']}/data/test-00004-of-00010-806407c9bc68112a.parquet")],
+    "edacc": [(f"edacc/part-{n[:5]}.parquet", f"{REVISIONS['edacc']}/data/test-{n}.parquet#first-row-group") for n in EDACC_PARTS],
     "ami": [*((f"ami/{m}.wav", f"{AMI}/{m}/audio/{m}.Mix-Headset.wav") for m in AMI_MEETINGS),
             *((f"ami/{m}.rttm", f"{REVISIONS['ami_refs']}/{m}.rttm") for m in AMI_MEETINGS)],
 }
@@ -92,6 +96,53 @@ def known_sums() -> dict[str, str]:
     return json.loads(CHECKSUM_FILE.read_text()) if CHECKSUM_FILE.exists() else {}
 
 
+class RemoteFile(io.RawIOBase):
+    """Just enough of a file for pyarrow to read one slice of a large file over HTTP."""
+
+    def __init__(self, address: str) -> None:
+        self.address, self.at = address, 0
+        with self._open("bytes=0-0") as answer:
+            self.size = int(answer.headers["Content-Range"].split("/")[1])
+
+    def _open(self, span: str):
+        return urllib.request.urlopen(urllib.request.Request(self.address, headers={"User-Agent": CLIENT_NAME, "Range": span}))
+
+    def seek(self, offset: int, whence: int = 0) -> int:
+        self.at = offset + (0, self.at, self.size)[whence]
+        return self.at
+
+    def tell(self) -> int:
+        return self.at
+
+    def read(self, count: int = -1) -> bytes:
+        end = self.size if count < 0 else min(self.size, self.at + count)
+        if end <= self.at:
+            return b""
+        with self._open(f"bytes={self.at}-{end - 1}") as answer:
+            data = answer.read()
+        self.at += len(data)
+        return data
+
+    def readable(self) -> bool:
+        return True
+
+    def seekable(self) -> bool:
+        return True
+
+
+def save_first_row_group(address: str, path: Path) -> None:
+    import pyarrow.parquet as parquet
+
+    parquet.write_table(parquet.ParquetFile(RemoteFile(address)).read_row_group(0), path, compression="none")
+
+
+def save_whole(address: str, path: Path) -> None:
+    request = urllib.request.Request(address, headers={"User-Agent": CLIENT_NAME})
+    with urllib.request.urlopen(request, timeout=60) as reply, path.open("wb") as out:
+        while block := reply.read(BLOCK_BYTES):
+            out.write(block)
+
+
 def download(name: str, address: str) -> Path:
     path = STORE_DIR / name
     if path.exists():
@@ -100,10 +151,10 @@ def download(name: str, address: str) -> Path:
     part = path.with_name(path.name + ".part")
     if "zenodo.org" in address:
         time.sleep(POLITE_WAIT_S)
-    request = urllib.request.Request(address, headers={"User-Agent": CLIENT_NAME})
-    with urllib.request.urlopen(request, timeout=60) as reply, part.open("wb") as out:
-        while block := reply.read(BLOCK_BYTES):
-            out.write(block)
+    if address.endswith("#first-row-group"):
+        save_first_row_group(address.partition("#")[0], part)
+    else:
+        save_whole(address, part)
     expected = known_sums().get(name)
     if expected and sha256(part) != expected:
         part.unlink()

@@ -59,28 +59,37 @@ def build_read(folder) -> list[dict]:
     return rows
 
 
+def edacc_rows():
+    """Every row of the downloaded slices, with a name that finds it again."""
+    import pyarrow.parquet as parquet
+
+    for path in sorted((STORE_DIR / "edacc").glob("part-*.parquet")):
+        position = 0
+        for batch in parquet.ParquetFile(path).iter_batches(batch_size=50, columns=["speaker", "text", "accent", "audio"]):
+            for row in batch.to_pylist():
+                yield f"{path.stem} row {position}", row
+                position += 1
+
+
 def build_accent(folder) -> list[dict]:
     """EdAcc: only plain sentences, without overlap marks or cut words."""
-    import pyarrow.parquet as parquet
     import soundfile
 
-    table = parquet.ParquetFile(STORE_DIR / "edacc/test-00004.parquet")
-    groups, audio, position = defaultdict(list), {}, 0
-    for batch in table.iter_batches(batch_size=64, columns=["speaker", "text", "accent", "audio"]):
-        for row in batch.to_pylist():
-            position += 1
-            info = soundfile.info(io.BytesIO(row["audio"]["bytes"]))
-            plain = not re.search(r"[<>\[\]()]", row["text"]) and len(row["text"].split()) >= MIN_WORDS
-            if plain and CLIP_SECONDS[0] <= info.duration <= CLIP_SECONDS[1]:
-                groups[row["speaker"]].append(position)
-                audio[position] = row
+    groups, kept = defaultdict(list), {}
+    for name, row in edacc_rows():
+        info = soundfile.info(io.BytesIO(row["audio"]["bytes"]))
+        plain = not re.search(r"[<>\[\]()]", row["text"]) and len(row["text"].split()) >= MIN_WORDS
+        if plain and CLIP_SECONDS[0] <= info.duration <= CLIP_SECONDS[1]:
+            groups[row["speaker"]].append(name)
+            kept[name] = row
     rows = []
-    for i, key in enumerate(spread(groups, ACCENT_CLIPS, random.Random(SEED))):
-        x, rate_hz = soundfile.read(io.BytesIO(audio[key]["audio"]["bytes"]), dtype="float64")
+    for i, name in enumerate(spread(groups, ACCENT_CLIPS, random.Random(SEED))):
+        row = kept[name]
+        x, rate_hz = soundfile.read(io.BytesIO(row["audio"]["bytes"]), dtype="float64")
         x = x if x.ndim == 1 else x.mean(axis=1)
         write_wav(folder / f"accent-{i:03d}.wav", resample_to(x, rate_hz, MODEL_RATE_HZ), MODEL_RATE_HZ)
-        rows.append({"id": f"accent-{i:03d}", "text": audio[key]["text"], "voice_kind": "human",
-                     "source": f"edacc test-00004 row {key}", "accent": audio[key]["accent"], "speaker": audio[key]["speaker"]})
+        rows.append({"id": f"accent-{i:03d}", "text": row["text"], "voice_kind": "human", "source": f"edacc {name}",
+                     "accent": row["accent"], "speaker": row["speaker"]})
     return rows
 
 
