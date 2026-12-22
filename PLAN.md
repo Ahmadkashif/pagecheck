@@ -267,3 +267,21 @@ About 28 slides at `study-track/tours/p13.html`. (W) marks a live widget.
 | M10 Failure categories, memo, faults, demo | demo runs end to end |
 | M11 `REPORT.md`, README, `NOTICE.md`, deck | every number traced to `outputs/` |
 | M12 Full tests, push, PR | finish report sent |
+
+## l. What changed after approval
+
+The plan above is as it was approved. These points came out differently.
+
+| Point | Planned | Done | Why |
+|---|---|---|---|
+| Grid size | 400 clips per engine | 220 clips: 50 read, 50 accented, 120 numbers and codes | The machine was shared and slower than the probe |
+| Whisper small.en | the same clips as the others | a half fixed by seed, 110 clips, chosen before any scoring | It is the slowest engine |
+| EdAcc | one test shard | the first part of eight test files, 100 clips from 17 speakers | One shard held 2 speakers with one accent |
+| Diarization | sherpa-onnx's ready-made pipeline | our own three steps with the same segmentation model; `--engine sherpa` still runs the ready-made one | On one development call it merged both voices, and it was slower than real time |
+| Calls | general diarization | every pause is a cut, then two groups | The segmentation model often gave both callers one name. Tested on the 16 development calls only |
+| AMI | wide and phone band | wide band; `--band phone` runs the other | Time |
+| Operator's words | always transcribed | only when the caller's number was not heard in full. Parakeet always writes the whole call | Time |
+| Urgent rules | frozen on development calls | two phrases and one rule that came from test calls were removed before the freeze | The author had read the test calls |
+| DeepFilterNet3 | the authors' program | their ONNX files, with framing and filtering written here | It runs in the same process as the rest |
+| Sharing the machine | the lock is checked before every shard | `--yield-to FILE` drops to one process while the file exists | Work goes on between the reserved windows |
+| Counting errors | intervals overlap or not | also a paired interval, clip by clip | Two engines heard the same clips |
