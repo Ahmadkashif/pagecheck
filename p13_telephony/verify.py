@@ -21,6 +21,7 @@ from p13_telephony import DATA_DIR, MODEL_RATE_HZ, SEED, STORE_DIR
 
 WINDOW, HOP, FFT_SIZE = 400, 160, 512       # 25 ms, 10 ms at 16 kHz
 MEL_BANDS, LOW_HZ, HIGH_HZ = 80, 20.0, 8000.0
+SHERPA_HIGH_HZ = 7600.0
 PRE_EMPHASIS = 0.97
 INT16_SCALE = 32768.0
 CLIPS_PER_SPEAKER = 10
@@ -28,27 +29,43 @@ CLIP_SECONDS = (4.0, 12.0)
 BANDS = ("wide", "phone")
 
 
-@lru_cache(maxsize=1)
-def mel_filters() -> np.ndarray:
+@lru_cache(maxsize=2)
+def mel_filters(high_hz: float = HIGH_HZ) -> np.ndarray:
     """80 triangles, evenly spaced on the mel scale (Kaldi's recipe)."""
     def mel(hz):
         return 1127.0 * np.log1p(np.asarray(hz) / 700.0)
 
-    centres = np.linspace(mel(LOW_HZ), mel(HIGH_HZ), MEL_BANDS + 2)
+    centres = np.linspace(mel(LOW_HZ), mel(high_hz), MEL_BANDS + 2)
     bins = mel(np.arange(FFT_SIZE // 2) * MODEL_RATE_HZ / FFT_SIZE)
     up = (bins - centres[:-2, None]) / (centres[1:-1] - centres[:-2])[:, None]
     down = (centres[2:, None] - bins) / (centres[2:] - centres[1:-1])[:, None]
     return np.maximum(0.0, np.minimum(up, down))
 
 
-def log_mel(x: np.ndarray) -> np.ndarray:
-    """Frames x 80, with each band's mean removed, as WeSpeaker trains it."""
-    count = 1 + (len(x) - WINDOW) // HOP
-    frames = (x * INT16_SCALE)[np.arange(WINDOW) + HOP * np.arange(count)[:, None]]
+def cut_frames(x: np.ndarray, mirror_edges: bool) -> np.ndarray:
+    """25 ms pieces every 10 ms. Mirrored edges give one frame per hop."""
+    if not mirror_edges:
+        count = 1 + (len(x) - WINDOW) // HOP
+        return x[np.arange(WINDOW) + HOP * np.arange(count)[:, None]]
+    starts = HOP * np.arange((len(x) + HOP // 2) // HOP) + (HOP - WINDOW) // 2
+    at = np.arange(WINDOW) + starts[:, None]
+    at = np.where(at < 0, -at - 1, at)
+    return x[np.where(at >= len(x), 2 * len(x) - 1 - at, at)]
+
+
+def log_mel(x: np.ndarray, sherpa_settings: bool = False) -> np.ndarray:
+    """Frames x 80, with each band's mean removed, as WeSpeaker trains it.
+
+    sherpa_settings switches to the choices inside sherpa-onnx: another window,
+    mirrored edges and a top of 7,600 Hz. With them this function gives the
+    same embedding as sherpa-onnx, which is how it was checked.
+    """
+    frames = cut_frames(x.astype(np.float64) * INT16_SCALE, sherpa_settings)
     frames = frames - frames.mean(axis=1, keepdims=True)
     frames = np.concatenate([frames[:, :1] * (1 - PRE_EMPHASIS), frames[:, 1:] - PRE_EMPHASIS * frames[:, :-1]], axis=1)
-    power = np.abs(np.fft.rfft(frames * np.hamming(WINDOW), n=FFT_SIZE, axis=1)[:, :FFT_SIZE // 2]) ** 2
-    logs = np.log(np.maximum(power @ mel_filters().T, np.finfo(np.float32).eps))
+    window = np.hanning(WINDOW) ** 0.85 if sherpa_settings else np.hamming(WINDOW)
+    power = np.abs(np.fft.rfft(frames * window, n=FFT_SIZE, axis=1)[:, :FFT_SIZE // 2]) ** 2
+    logs = np.log(np.maximum(power @ mel_filters(SHERPA_HIGH_HZ if sherpa_settings else HIGH_HZ).T, np.finfo(np.float32).eps))
     return (logs - logs.mean(axis=0)).astype(np.float32)
 
 
@@ -64,9 +81,9 @@ def _model(name: str):
     return onnxruntime.InferenceSession(str(path), options, providers=["CPUExecutionProvider"])
 
 
-def embed(x: np.ndarray, model: str = "ecapa512") -> np.ndarray:
+def embed(x: np.ndarray, model: str = "ecapa512", sherpa_settings: bool = False) -> np.ndarray:
     """One clip to one unit-length vector."""
-    vector = _model(model).run(None, {"feats": log_mel(x)[None]})[0][0]
+    vector = _model(model).run(None, {"feats": log_mel(x, sherpa_settings)[None]})[0][0]
     return vector / np.linalg.norm(vector)
 
 

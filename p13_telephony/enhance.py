@@ -21,6 +21,7 @@ import numpy as np
 from p01_phoneline.resample import resample_to
 from p13_telephony import PHONE_RATE_HZ, STORE_DIR
 
+RNNOISE_DELAY = 80                          # samples at 8 kHz: ffmpeg returns the audio 10 ms late
 FULL_RATE_HZ = 48_000                       # both tools were trained at this rate
 FFT_SIZE, HOP = 960, 480
 BANDS, MIN_BINS_PER_BAND = 32, 2
@@ -38,8 +39,8 @@ def rnnoise(x8: np.ndarray) -> np.ndarray:
     raw = ["-f", "f32le", "-ar", str(PHONE_RATE_HZ), "-ac", "1"]
     command = ["ffmpeg", "-v", "error", "-threads", "1", *raw, "-i", "pipe:0",
                "-af", f"aresample={FULL_RATE_HZ},arnndn=m={model},aresample={PHONE_RATE_HZ}", *raw, "pipe:1"]
-    done = subprocess.run(command, input=x8.astype("<f4").tobytes(), capture_output=True, check=True)
-    out = np.frombuffer(done.stdout, dtype="<f4").astype(np.float64)
+    done = subprocess.run(command, input=np.pad(x8, (0, RNNOISE_DELAY * 4)).astype("<f4").tobytes(), capture_output=True, check=True)
+    out = np.frombuffer(done.stdout, dtype="<f4").astype(np.float64)[RNNOISE_DELAY:]
     return np.pad(out, (0, max(0, len(x8) - len(out))))[:len(x8)]
 
 
