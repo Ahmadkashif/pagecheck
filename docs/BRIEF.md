@@ -1,14 +1,14 @@
 # Customer brief: P13 Telephony Bake-off (Pagecheck)
 
-From `learning/research_notes/project-customer-briefs.md`, written 22 Dec 2026 around the user's pick. Page: https://claude.ai/artifact/QxpTtjo35z6ZncwyL9KsLu
+Written 22 Dec 2026. The customer problem was picked from a research vault of real-world problems; this brief aims the build at it.
 
 **Scope:** Fits the spec
 
 **Customer:** Owners and supervisors of telephone answering services
 
-**Their pain:** "QA forms score the greeting; the thing that gets us sued is whether the urgent call was escalated in time."
+**The problem, as the customer would put it** (a paraphrase from research notes, not a quote from a real person): "QA forms score the greeting; the thing that gets us sued is whether the urgent call was escalated in time."
 
-**Evidence:** Line backed by a URL. Vault entry `niches/answering-services/call-quality-scoring/fix.md` in `~/Desktop/code/problem-discovery-index/problem-index/`.
+**Evidence:** Line backed by a URL. Research vault entry `niches/answering-services/call-quality-scoring/fix.md`.
 
 ## What changes in the build
 
@@ -29,7 +29,7 @@ Callback-number exact match for each ASR engine, and how often the escalation ve
 
 > QA forms score a sample of calls on the greeting; I score escalation on every call, because that is what lands a service in court.
 
-## Before saying it in public
+## Limits and guardrails
 
 - The evidence is one 2017 New York case, not a trend.
 - Don't name the service from that case in anything you publish.
