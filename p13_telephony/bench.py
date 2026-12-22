@@ -9,13 +9,14 @@ every release, and the answer has to come from one command.
 from __future__ import annotations
 
 import os
+import random
 import time
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from dataclasses import dataclass
 from multiprocessing import get_context
 from pathlib import Path
 
-from p13_telephony import MODEL_RATE_HZ, SETS, SNRS_DB, STORE_DIR, condition_name, one_thread
+from p13_telephony import MODEL_RATE_HZ, SEED, SETS, SNRS_DB, STORE_DIR, condition_name, one_thread
 from p13_telephony.engines import ENGINES, load_engine
 from p13_telephony.pool import claim
 
@@ -26,6 +27,9 @@ ABLATION_CLIPS = {"read": 20, "accent": 20, "alnum": 50}
 WIDEBAND = "wideband"               # the 16 kHz original, for reference
 CONDITIONS = (WIDEBAND, *(condition_name(s) for s in SNRS_DB))
 FRONT_ENDS = ("none", "rnnoise", "dfn3")
+# Chosen before any result was seen: if time runs out, the slowest engine gets these
+# shards only, 110 of the 220 clips. Shards of the alphanumeric set are half human.
+HALF_SIZES = {"read": 3, "accent": 2, "alnum": 6}
 _engine_cache: dict = {}
 
 
@@ -41,6 +45,12 @@ class Shard:
     def path(self) -> Path:
         folder = RESULT_DIR / self.front / self.engine / self.set_name / self.condition.replace(" ", "")
         return folder / f"part-{self.part:03d}.parquet"
+
+
+def half_parts(set_name: str) -> list[int]:
+    """The fixed half, drawn by seed."""
+    parts = GRID_CLIPS[set_name] // SHARD_CLIPS
+    return sorted(random.Random(f"half-{set_name}-{SEED}").sample(range(parts), HALF_SIZES[set_name]))
 
 
 def snr_of(condition: str) -> float | None:

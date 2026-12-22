@@ -85,6 +85,36 @@ def entity_grid(engines=tuple(ENGINES)) -> dict:
     return out
 
 
+# [S16] is engine A better than engine B? Same clips, so compare clip by clip
+def against_best(hits: dict[str, dict[str, float]], totals: dict[str, float], more_is_better: bool) -> dict:
+    """hits[engine][clip]. Each engine minus the best one, with a paired interval."""
+    shared = sorted(set.intersection(*(set(h) for h in hits.values())))
+    weights = [totals[c] for c in shared]
+    rate = {e: sum(h[c] for c in shared) / sum(weights) for e, h in hits.items()}
+    best = (max if more_is_better else min)(rate, key=rate.get)
+    out = {"best": best, "clips": len(shared), "rates": rate, "difference": {}}
+    for engine in hits:
+        if engine != best:
+            change = paired_change([hits[best][c] for c in shared], [hits[engine][c] for c in shared], weights)
+            out["difference"][engine] = {**change, "clear": change["low"] > 0 or change["high"] < 0}
+    return out
+
+
+def comparisons(condition: str, engines=tuple(ENGINES)) -> dict:
+    out = {}
+    for set_name in SETS:
+        rows = {e: clip_scores(e, set_name, condition) for e in engines}
+        if all(rows.values()):
+            out[f"WER, {set_name}"] = against_best({e: {r["id"]: r["word_errors"] for r in rs} for e, rs in rows.items()},
+                                                   {r["id"]: r["words"] for r in rows[engines[0]]}, more_is_better=False)
+    alnum = {e: [r for r in clip_scores(e, "alnum", condition)] for e in engines}
+    for kind in VOICE_KINDS:
+        exact = {e: {r["id"]: float(judge(r["type"], r["value"], r["heard"])[0] == EXACT) for r in rs if r["voice_kind"] == kind} for e, rs in alnum.items()}
+        if all(exact.values()):
+            out[f"exact, {kind}"] = against_best(exact, dict.fromkeys(exact[engines[0]], 1.0), more_is_better=True)
+    return out
+
+
 # [S22] did cleaning the audio help? Same clips, with and without
 def ablation(engines=ABLATION_ENGINES) -> dict:
     out: dict = {}

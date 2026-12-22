@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import time
+from collections import Counter
 
 import numpy as np
 
@@ -108,9 +109,27 @@ def run_table(args) -> None:
         print(f"\nWhole-entity exact match %, {kind}, 95% interval")
         print_table(["engine", *bench.CONDITIONS], [[ENGINES[e].label, *(with_interval((entities[e][c][kind] or {}).get("exact"))
                                                     for c in bench.CONDITIONS)] for e in ENGINES])
+    paired = {c: report.comparisons(c) for c in report.SPOKEN_CONDITIONS}
+    report.save("comparisons", paired)
+    print_comparisons(paired["10 dB"], "10 dB")
+    accents = Counter(r["accent"] for r in bench.grid_rows("accent"))
+    print("\nAccented clips:", ", ".join(f"{a} {n}" for a, n in accents.most_common()), "(too few of each for a claim per accent)")
     print("\nHuman phone numbers: complete but wrong / not found, %")
     print_table(["engine", *bench.CONDITIONS], [[ENGINES[e].label, *(f"{percent(s['wrong'], 0)} / {percent(s['missed'], 0)}" if (s := entities[e][c]["human-spliced phone"]) else "-"
                                                 for c in bench.CONDITIONS)] for e in ENGINES])
+
+
+def print_comparisons(paired: dict, condition: str) -> None:
+    print(f"\nEach engine minus the best one, same clips, {condition}, points with 95% interval")
+    names = list(paired)
+    rows = []
+    for e in ENGINES:
+        cells = []
+        for name in names:
+            d = paired[name]["difference"].get(e)
+            cells.append("best" if d is None else f"{100 * d['change']:+.1f} [{100 * d['low']:+.1f}, {100 * d['high']:+.1f}]{'' if d['clear'] else ' unclear'}")
+        rows.append([ENGINES[e].label, *cells])
+    print_table(["engine", *names], rows)
 
 
 def run_ablation(args) -> None:
