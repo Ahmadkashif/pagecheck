@@ -41,7 +41,7 @@ def draws(count: int, seed: int = SEED) -> np.ndarray:
     return np.random.default_rng(seed).integers(count, size=(RESAMPLES, count))
 
 
-# [S14] the bootstrap: score 2,000 re-drawn sets of the same size, keep the middle 95%
+# [S15] the bootstrap: score 2,000 re-drawn sets of the same size, keep the middle 95%
 def rate_with_interval(errors, totals) -> dict[str, float]:
     """Sum of errors over sum of totals, with a percentile interval over clips."""
     errors, totals = np.asarray(errors, float), np.asarray(totals, float)

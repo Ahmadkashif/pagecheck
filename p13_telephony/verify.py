@@ -87,7 +87,7 @@ def embed(x: np.ndarray, model: str = "ecapa512", sherpa_settings: bool = False)
     return vector / np.linalg.norm(vector)
 
 
-# [S25] the equal error rate: slide the threshold until both mistakes are equally common
+# [S24] the equal error rate: slide the threshold until both mistakes are equally common
 def equal_error_rate(same: np.ndarray, different: np.ndarray) -> tuple[float, float]:
     """Returns (rate, threshold)."""
     same, different = np.sort(same), np.sort(different)
@@ -98,6 +98,7 @@ def equal_error_rate(same: np.ndarray, different: np.ndarray) -> tuple[float, fl
     return float((missed[best] + accepted[best]) / 2), float(thresholds[best])
 
 
+# [S25] the same threshold on other audio gives other mistakes
 def error_rates(same: np.ndarray, different: np.ndarray, threshold: float) -> tuple[float, float]:
     """(true speakers turned away, strangers let in) at one threshold."""
     return float(np.mean(same < threshold)), float(np.mean(different >= threshold))

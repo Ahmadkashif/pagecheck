@@ -55,7 +55,7 @@ def pair_words(two: str) -> str:
     return TENS[tens] + (f" {DIGIT_WORDS[unit]}" if unit else "")
 
 
-# [S16] one number, four ways a person might say it
+# [S19] one number, four ways a person might say it
 def say_phone(number: str, style: str) -> str:
     area, middle, last = number[:3], number[3:6], number[6:]
     zero = "zero" if style == "digits" else "oh"
@@ -126,7 +126,7 @@ def trim(x: np.ndarray, rate_hz: int) -> np.ndarray:
     return x[max(0, loud[0] - margin) * size:(loud[-1] + 1 + margin) * size]
 
 
-# [S15] a human phone number: ten real recordings by one speaker, joined
+# [S19] a human phone number: ten real recordings by one speaker, joined
 def splice(files: list[Path], rng: random.Random) -> np.ndarray:
     parts = []
     for path in files:

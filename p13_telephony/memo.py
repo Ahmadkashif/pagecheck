@@ -37,7 +37,7 @@ def failure_lines(examples: dict) -> list[str]:
     return out
 
 
-# [S26] rules first, then names
+# [S27] rules first, then names
 def write_memo(results: dict, latency: dict) -> str:
     calls, entities, grid = results["calls"]["scores"], results["entities"], results["grid"]
     noisy = HEADLINE_CONDITION

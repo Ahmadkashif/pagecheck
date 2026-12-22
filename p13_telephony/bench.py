@@ -113,7 +113,7 @@ def plan(engines, sets=SETS, conditions=CONDITIONS, fronts=("none",), sizes: dic
             for p in range(-(-sizes[s] // SHARD_CLIPS))]
 
 
-# [S21] resumable: finished shards are skipped, and the clock can stop the queue
+# [S14] resumable: finished shards are skipped, and the clock can stop the queue
 def run(shards: list[Shard], jobs: int = 1, budget_s: float | None = None, yield_to: str | None = None) -> int:
     """Run what is missing. Returns how many shards are still left."""
     todo, began = [s for s in shards if not s.path.exists()], time.monotonic()

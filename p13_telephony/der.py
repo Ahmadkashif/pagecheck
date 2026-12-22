@@ -55,7 +55,7 @@ def scored_frames(truth: list[Turn], grid: np.ndarray, collar_s: float, skip_ove
     return keep
 
 
-# [S24] DER = (missed + false alarm + confusion) / time people really spoke
+# [S23] DER = (missed + false alarm + confusion) / time people really spoke
 def diarization_error(truth: list[Turn], guess: list[Turn], collar_s: float = 0.0, skip_overlap: bool = False,
                       end_s: float | None = None) -> dict:
     """collar_s is the time ignored on EACH side of a true turn edge."""

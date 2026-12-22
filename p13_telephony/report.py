@@ -64,7 +64,7 @@ def grid(engines=tuple(ENGINES), sets=SETS, conditions=CONDITIONS) -> dict:
     return {e: {s: {c: cell(e, s, c) for c in conditions} for s in sets} for e in engines}
 
 
-# [S19] entities: exact, wrong or missed, never mixing human and synthetic voices
+# [S18] entities: exact, wrong or missed, never mixing human and synthetic voices
 def entity_scores(engine: str, condition: str, voice_kind: str, kind: str | None = None, front: str = "none") -> dict | None:
     rows = [r for r in clip_scores(engine, "alnum", condition, front)
             if r["voice_kind"] == voice_kind and kind in (None, r["type"])]
@@ -115,7 +115,7 @@ def comparisons(condition: str, engines=tuple(ENGINES)) -> dict:
     return out
 
 
-# [S22] did cleaning the audio help? Same clips, with and without
+# [S21] did cleaning the audio help? Same clips, with and without
 def ablation(engines=ABLATION_ENGINES) -> dict:
     out: dict = {}
     for engine in engines:

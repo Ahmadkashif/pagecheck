@@ -120,7 +120,7 @@ def _networks():
             for n in ("enc", "erb_dec", "df_dec")]
 
 
-# [S22] DeepFilterNet3: a gain per band, then a five-frame filter on the low bins
+# [S21] DeepFilterNet3: a gain per band, then a five-frame filter on the low bins
 def dfn3_spectrum(spectrum: np.ndarray) -> np.ndarray:
     encoder, band_decoder, filter_decoder = _networks()
     bands, bins = (ahead(f) for f in features(spectrum))

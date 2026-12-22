@@ -43,7 +43,7 @@ def segmentation_model():
     return onnxruntime.InferenceSession(str(path), options, providers=["CPUExecutionProvider"])
 
 
-# [S23] step 1: who talks in each window, under local names 0, 1, 2
+# [S22] step 1: who talks in each window, under local names 0, 1, 2
 def segment(x16: np.ndarray, step_s: float) -> tuple[np.ndarray, np.ndarray]:
     """(window starts in samples, activity: windows x frames x 3)."""
     size, step = int(WINDOW_S * MODEL_RATE_HZ), int(step_s * MODEL_RATE_HZ)

@@ -42,7 +42,7 @@ class Entry:
     max_jobs: int = 8        # memory limit, not a speed limit
 
 
-# [S13] the six contestants
+# [S14] the six contestants
 ENGINES = {
     "whisper-base": Entry("Whisper base.en", "attention", "whispers:OpenAIWhisper"),
     "whisper-small": Entry("Whisper small.en int8", "attention", "whispers:FasterWhisper"),
