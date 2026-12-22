@@ -81,7 +81,7 @@ def run_hear(args) -> None:
     for engine in args.engine or ENGINES:
         jobs = [(engine, call, condition, args.which) for condition in args.condition or analytics.CALL_CONDITIONS for call in calls]
         todo = [j for j in jobs if not (analytics.heard_path(engine, j[2], args.which) / f"{j[1]['id']}.json").exists()]
-        done = run_jobs(analytics.hear_and_save, todo, min(args.jobs, ENGINES[engine].max_jobs), args.budget_s) if todo else []
+        done = run_jobs(analytics.hear_and_save, todo, min(args.jobs, ENGINES[engine].max_jobs), args.budget_s, args.yield_to) if todo else []
         print(f"{ENGINES[engine].label:26s} {len(jobs) - len(todo) + sum(d is not None for d in done)} of {len(jobs)} calls heard", flush=True)
 
 

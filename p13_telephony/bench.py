@@ -11,14 +11,12 @@ from __future__ import annotations
 import os
 import random
 import time
-from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from dataclasses import dataclass
-from multiprocessing import get_context
 from pathlib import Path
 
 from p13_telephony import MODEL_RATE_HZ, SEED, SETS, SNRS_DB, STORE_DIR, condition_name, one_thread
 from p13_telephony.engines import ENGINES, load_engine
-from p13_telephony.pool import claim
+from p13_telephony.pool import claim, run_jobs
 
 RESULT_DIR = STORE_DIR / "results"
 SHARD_CLIPS = 10
@@ -116,24 +114,15 @@ def plan(engines, sets=SETS, conditions=CONDITIONS, fronts=("none",), sizes: dic
 
 
 # [S21] resumable: finished shards are skipped, and the clock can stop the queue
-def run(shards: list[Shard], jobs: int = 1, budget_s: float | None = None) -> int:
+def run(shards: list[Shard], jobs: int = 1, budget_s: float | None = None, yield_to: str | None = None) -> int:
     """Run what is missing. Returns how many shards are still left."""
     todo, began = [s for s in shards if not s.path.exists()], time.monotonic()
     print(f"{len(shards)} shards, {len(shards) - len(todo)} already done, {jobs} processes", flush=True)
     for engine in dict.fromkeys(s.engine for s in todo):
         queue = [s for s in todo if s.engine == engine]
         workers = min(jobs, ENGINES[engine].max_jobs)
-        with ProcessPoolExecutor(workers, mp_context=get_context("spawn")) as pool:
-            running = set()
-            while queue or running:
-                late = budget_s is not None and time.monotonic() - began > budget_s
-                while queue and len(running) < workers and not late:
-                    running.add(pool.submit(run_shard, queue.pop(0)))
-                if not running:
-                    break
-                finished, running = wait(running, return_when=FIRST_COMPLETED)
-                for future in finished:
-                    future.result()
+        rest = None if budget_s is None else budget_s - (time.monotonic() - began)
+        run_jobs(run_shard, queue, workers, rest, yield_to)
         left = sum(not s.path.exists() for s in todo if s.engine == engine)
         print(f"  {engine:14s} {left} shards left, {time.monotonic() - began:.0f} s so far", flush=True)
     return sum(not s.path.exists() for s in shards)

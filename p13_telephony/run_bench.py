@@ -73,7 +73,9 @@ def run_bench_command(args) -> int:
     if args.inject != "none":
         return faulty_bench(engines[0], sets[0], args)
     shards = bench.plan(engines, sets, args.condition or bench.CONDITIONS, args.front)
-    left = bench.run(shards, args.jobs, args.budget_s)
+    if args.half:
+        shards = [s for s in shards if s.part in bench.half_parts(s.set_name)]
+    left = bench.run(shards, args.jobs, args.budget_s, args.yield_to)
     print(f"{left} shards left" + (", run the same command to go on" if left else ", the grid is complete"))
     return 0
 
@@ -135,7 +137,7 @@ def print_comparisons(paired: dict, condition: str) -> None:
 def run_ablation(args) -> None:
     shards = bench.plan(report.ABLATION_ENGINES, conditions=report.SPOKEN_CONDITIONS, fronts=("rnnoise", "dfn3"), sizes=bench.ABLATION_CLIPS)
     if args.run:
-        print(f"{bench.run(shards, args.jobs, args.budget_s)} shards left")
+        print(f"{bench.run(shards, args.jobs, args.budget_s, args.yield_to)} shards left")
     result = report.ablation()
     report.save("ablation", result)
     rows = [[f"{ENGINES[e].label}, {front}", c, percent(v["plain"]), percent(v["cleaned"]),

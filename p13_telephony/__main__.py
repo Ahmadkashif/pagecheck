@@ -47,6 +47,7 @@ def add_bench(sub) -> None:
     p.add_argument("--set", nargs="+", choices=SETS)
     p.add_argument("--condition", type=condition, nargs="+", choices=CONDITIONS)
     p.add_argument("--front", nargs="+", choices=FRONT_ENDS, default=["none"])
+    p.add_argument("--half", action="store_true", help="only the reserve half, fixed by seed")
     p.add_argument("--limit", type=int, help="clips for --inject")
     p.add_argument("--inject", choices=BENCH_FAULTS, default="none")
     p = sub.add_parser("table", help="word error rates and whole entities, with intervals")
@@ -92,6 +93,8 @@ def add_calls(sub) -> None:
     p.add_argument("--speakers", type=int, default=2)
     p = sub.add_parser("diarize", help="diarization error on AMI meetings")
     p.add_argument("--meeting", nargs="+", choices=AMI_MEETINGS)
+    p.add_argument("--band", nargs="+", choices=("wide", "phone"), default=["wide"])
+    p.add_argument("--engine", choices=("own", "sherpa"), default="own", help="our three steps, or the ready-made ones")
     p.add_argument("--collar-s", type=float, default=0.0)
     p.add_argument("--skip-overlap", action="store_true")
     p.add_argument("--threshold", type=float)
@@ -118,6 +121,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--to", required=True, metavar="FOLDER")
     for p in sub.choices.values():
         p.add_argument("--jobs", type=int, default=1, help="processes, one thread each; results do not change")
+        p.add_argument("--yield-to", metavar="FILE", help="drop to one process while this file or folder exists")
         p.add_argument("--budget-s", type=float, help="stop starting new work after this many seconds")
     return parser
 

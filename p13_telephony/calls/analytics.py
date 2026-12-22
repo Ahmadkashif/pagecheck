@@ -51,11 +51,11 @@ def join_turns(turns: list[Turn]) -> list[Turn]:
 
 def call_turns(call: dict, snr_db: float | None, x: np.ndarray) -> list[Turn]:
     """Diarization once per call and noise level. Every engine gets the same turns."""
-    from p13_telephony.diarize import diarize
+    from p13_telephony.diarize import diarize_call
 
     path = STORE_DIR / f"call_turns/{call['id']}-{'clean' if snr_db is None else f'{snr_db:g}'}.json"
     if not path.exists():
-        turns = join_turns(diarize(x, speakers=2))
+        turns = join_turns(diarize_call(x))
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps([[t.speaker, t.start_s, t.end_s] for t in turns]))
     return [Turn(*t) for t in json.loads(path.read_text())]
@@ -153,10 +153,10 @@ def heard_calls(engine: str, condition: str, which: str = "test") -> dict[str, d
 
 def transcript_json(x16: np.ndarray, speakers: int = 2, engine=None) -> dict:
     """The other route: transcribe the whole recording once, then hand each word to a voice."""
-    from p13_telephony.diarize import assign_words, diarize
+    from p13_telephony.diarize import assign_words, diarize, diarize_call
     from p13_telephony.engines import load_engine
 
-    turns = join_turns(diarize(x16, speakers=speakers))
+    turns = join_turns(diarize_call(x16) if speakers == 2 else diarize(x16, speakers=speakers))
     words = (engine or load_engine("parakeet")).transcribe(x16).words
     lines = assign_words(words, turns) if turns and words else []
     return {"seconds": round(len(x16) / MODEL_RATE_HZ, 2), "voices": sorted({t.speaker for t in turns}), "lines": lines}
