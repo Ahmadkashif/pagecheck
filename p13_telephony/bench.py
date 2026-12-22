@@ -17,9 +17,12 @@ from pathlib import Path
 
 from p13_telephony import MODEL_RATE_HZ, SETS, SNRS_DB, STORE_DIR, condition_name, one_thread
 from p13_telephony.engines import ENGINES, load_engine
+from p13_telephony.pool import claim
 
 RESULT_DIR = STORE_DIR / "results"
 SHARD_CLIPS = 10
+GRID_CLIPS = {"read": 50, "accent": 50, "alnum": 120}      # the same clips for every engine
+ABLATION_CLIPS = {"read": 20, "accent": 20, "alnum": 50}
 WIDEBAND = "wideband"               # the 16 kHz original, for reference
 CONDITIONS = (WIDEBAND, *(condition_name(s) for s in SNRS_DB))
 FRONT_ENDS = ("none", "rnnoise", "dfn3")
@@ -33,7 +36,6 @@ class Shard:
     condition: str
     front: str
     part: int
-    limit: int | None = None
 
     @property
     def path(self) -> Path:
@@ -80,23 +82,26 @@ def transcribe_rows(engine_name: str, rows: list[dict], condition: str, front: s
 def run_shard(shard: Shard) -> int:
     import pandas as pd
 
-    from p13_telephony.sets import manifest
-
     one_thread()
-    rows = manifest(shard.set_name)[:shard.limit][shard.part * SHARD_CLIPS:(shard.part + 1) * SHARD_CLIPS]
-    frame = pd.DataFrame(transcribe_rows(shard.engine, rows, shard.condition, shard.front))
-    shard.path.parent.mkdir(parents=True, exist_ok=True)
-    part = shard.path.with_suffix(f".{os.getpid()}")
-    frame.to_parquet(part)
-    part.rename(shard.path)
+    rows = grid_rows(shard.set_name)[shard.part * SHARD_CLIPS:(shard.part + 1) * SHARD_CLIPS]
+    with claim(shard.path) as mine:
+        if not mine:
+            return 0
+        frame = pd.DataFrame(transcribe_rows(shard.engine, rows, shard.condition, shard.front))
+        part = shard.path.with_suffix(f".{os.getpid()}")
+        frame.to_parquet(part)
+        part.rename(shard.path)
     return len(rows)
 
 
-def plan(engines, sets=SETS, conditions=CONDITIONS, fronts=("none",), limit: int | None = None) -> list[Shard]:
+def grid_rows(set_name: str) -> list[dict]:
     from p13_telephony.sets import manifest
 
-    sizes = {s: len(manifest(s)[:limit]) for s in sets}
-    return [Shard(e, s, c, f, p, limit) for e in engines for f in fronts for c in conditions for s in sets
+    return manifest(set_name)[:GRID_CLIPS[set_name]]
+
+
+def plan(engines, sets=SETS, conditions=CONDITIONS, fronts=("none",), sizes: dict[str, int] = GRID_CLIPS) -> list[Shard]:
+    return [Shard(e, s, c, f, p) for e in engines for f in fronts for c in conditions for s in sets
             for p in range(-(-sizes[s] // SHARD_CLIPS))]
 
 

@@ -28,12 +28,10 @@ def version_problems() -> list[str]:
 
 def recheck(job: tuple[str, str, str, int]) -> tuple[int, int, str]:
     """Transcribe the last few clips of one cell again. Returns (same, compared, where)."""
-    from p13_telephony.sets import manifest
-
     engine, set_name, condition, count = job
     stored = bench.load(engine, set_name, condition)
     known = dict(zip(stored["id"], stored["heard"]))
-    rows = [r for r in manifest(set_name) if r["id"] in known][-count:]
+    rows = [r for r in bench.grid_rows(set_name) if r["id"] in known][-count:]
     again = bench.transcribe_rows(engine, rows, condition)
     return sum(h["heard"] == known[h["id"]] for h in again), len(rows), f"{engine}/{set_name}/{condition}"
 
@@ -46,7 +44,7 @@ def run_reproduce(args) -> int:
     print("package versions match the pins" if not problems else "\n".join(problems))
     if not args.check:
         left = bench.run(bench.plan(list(ENGINES)), args.jobs, args.budget_s)
-        left += bench.run(bench.plan(report.ABLATION_ENGINES, conditions=report.SPOKEN_CONDITIONS, fronts=("rnnoise", "dfn3"), limit=50), args.jobs, args.budget_s)
+        left += bench.run(bench.plan(report.ABLATION_ENGINES, conditions=report.SPOKEN_CONDITIONS, fronts=("rnnoise", "dfn3"), sizes=bench.ABLATION_CLIPS), args.jobs, args.budget_s)
         if left:
             print(f"{left} shards left; run the same command to go on")
             return 0

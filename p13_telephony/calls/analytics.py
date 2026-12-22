@@ -23,11 +23,13 @@ from p13_telephony.calls.scripts import CALL_DIR
 from p13_telephony.calls.urgent import decide
 from p13_telephony.der import Turn, diarization_error
 from p13_telephony.entities import read_phone
+from p13_telephony.pool import claim
 from p13_telephony.telephony import Line, for_engine, make_telephony
 
 HEARD_DIR = STORE_DIR / "heard"
 CALL_CONDITIONS = ("clean", "10 dB", "0 dB")
 HEADLINE_CONDITION = "10 dB"
+FULL_TRANSCRIPT_ENGINE = "parakeet"     # the demo and the deck show its whole transcripts
 PAD_S = 0.15                        # a little air around each turn
 JOIN_GAP_S = 1.0                    # same voice, short gap: one turn
 
@@ -47,18 +49,36 @@ def join_turns(turns: list[Turn]) -> list[Turn]:
     return joined
 
 
-# [S4] who said what: cut the call at the turns, transcribe each piece
-def hear_call(call: dict, snr_db: float | None, engine) -> dict:
+def call_turns(call: dict, snr_db: float | None, x: np.ndarray) -> list[Turn]:
+    """Diarization once per call and noise level. Every engine gets the same turns."""
     from p13_telephony.diarize import diarize
 
+    path = STORE_DIR / f"call_turns/{call['id']}-{'clean' if snr_db is None else f'{snr_db:g}'}.json"
+    if not path.exists():
+        turns = join_turns(diarize(x, speakers=2))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps([[t.speaker, t.start_s, t.end_s] for t in turns]))
+    return [Turn(*t) for t in json.loads(path.read_text())]
+
+
+# [S4] who said what: cut the call at the turns, transcribe each piece
+def hear_call(call: dict, snr_db: float | None, engine, whole: bool = False) -> dict:
+    """The caller is always transcribed. The operator only when the caller's
+    number was not heard in full, or when `whole` asks for the full transcript."""
     x = phone_audio(call, snr_db)
-    turns = join_turns(diarize(x, speakers=2))
+    turns = call_turns(call, snr_db, x)
     operator = turns[0].speaker if turns else ""
-    lines = []
-    for turn in turns:
-        piece = x[max(0, int((turn.start_s - PAD_S) * MODEL_RATE_HZ)):int((turn.end_s + PAD_S) * MODEL_RATE_HZ)]
-        lines.append({"speaker": "operator" if turn.speaker == operator else "caller", "start_s": round(turn.start_s, 2),
-                      "end_s": round(turn.end_s, 2), "text": engine.transcribe(piece).text})
+    lines = [{"speaker": "operator" if t.speaker == operator else "caller", "start_s": round(t.start_s, 2),
+              "end_s": round(t.end_s, 2), "text": ""} for t in turns]
+
+    def fill(speaker: str) -> None:
+        for turn, line in zip(turns, lines):
+            if line["speaker"] == speaker:
+                line["text"] = engine.transcribe(x[max(0, int((turn.start_s - PAD_S) * MODEL_RATE_HZ)):int((turn.end_s + PAD_S) * MODEL_RATE_HZ)]).text
+
+    fill("caller")
+    if whole or callback_number(lines)[0] is None:
+        fill("operator")
     truth = [Turn(t["speaker"], t["start_s"], t["end_s"]) for t in call["turns"]]
     score = diarization_error(truth, turns) if turns else {"der": 1.0}
     return {"id": call["id"], "lines": lines, "der": score["der"]}
@@ -114,15 +134,16 @@ def hear_and_save(job: tuple[str, dict, str, str]) -> str:
 
     engine_name, call, condition, which = job
     path = heard_path(engine_name, condition, which) / f"{call['id']}.json"
-    if path.exists():
-        return call["id"]
     one_thread()
-    if engine_name not in _engine_cache:
-        _engine_cache.clear()
-        _engine_cache[engine_name] = load_engine(engine_name)
-    result = hear_call(call, snr_of(condition), _engine_cache[engine_name])
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(result, indent=1))
+    with claim(path) as mine:
+        if mine:
+            if engine_name not in _engine_cache:
+                _engine_cache.clear()
+                _engine_cache[engine_name] = load_engine(engine_name)
+            result = hear_call(call, snr_of(condition), _engine_cache[engine_name], whole=engine_name == FULL_TRANSCRIPT_ENGINE)
+            part = path.with_suffix(".part")
+            part.write_text(json.dumps(result, indent=1))
+            part.rename(path)
     return call["id"]
 
 

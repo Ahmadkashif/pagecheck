@@ -71,7 +71,7 @@ def run_bench_command(args) -> int:
     engines, sets = args.engine or list(ENGINES), args.set or list(SETS)
     if args.inject != "none":
         return faulty_bench(engines[0], sets[0], args)
-    shards = bench.plan(engines, sets, args.condition or bench.CONDITIONS, args.front, args.limit)
+    shards = bench.plan(engines, sets, args.condition or bench.CONDITIONS, args.front)
     left = bench.run(shards, args.jobs, args.budget_s)
     print(f"{left} shards left" + (", run the same command to go on" if left else ", the grid is complete"))
     return 0
@@ -114,7 +114,7 @@ def run_table(args) -> None:
 
 
 def run_ablation(args) -> None:
-    shards = bench.plan(report.ABLATION_ENGINES, conditions=report.SPOKEN_CONDITIONS, fronts=("rnnoise", "dfn3"), limit=args.limit)
+    shards = bench.plan(report.ABLATION_ENGINES, conditions=report.SPOKEN_CONDITIONS, fronts=("rnnoise", "dfn3"), sizes=bench.ABLATION_CLIPS)
     if args.run:
         print(f"{bench.run(shards, args.jobs, args.budget_s)} shards left")
     result = report.ablation()

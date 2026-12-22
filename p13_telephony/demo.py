@@ -82,7 +82,7 @@ def run_demo(args) -> None:
     stage.step(f"One call, live, {HEADLINE} of noise on the line")
     stage.hear(analytics.phone_audio(call, 10.0), f"{call['id']}, {call['seconds']:.0f} s, synthetic voices")
     began = time.perf_counter()
-    heard = analytics.hear_call(call, 10.0, load_engine(args.engine))
+    heard = analytics.hear_call(call, 10.0, load_engine(args.engine), whole=True)
     for line in heard["lines"]:
         print(f"{line['start_s']:6.1f} s  {line['speaker']:8s}  {line['text']}")
     print(f"{label}, who and what in {time.perf_counter() - began:.0f} s including loading")

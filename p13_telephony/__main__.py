@@ -17,6 +17,11 @@ CALL_FAULTS = ("none", "stale-roster", "clock-skew", "swapped-speakers")
 DEFAULT_ENGINE = "parakeet"
 
 
+def condition(text: str) -> str:
+    """Accept 10dB as well as "10 dB"."""
+    return text if " " in text else text.replace("dB", " dB")
+
+
 def add_data(sub) -> None:
     p = sub.add_parser("fetch", help="download models and data, pinned")
     p.add_argument("--only", choices=GROUPS)
@@ -40,15 +45,14 @@ def add_bench(sub) -> None:
     p = sub.add_parser("bench", help="run the grid; stops and resumes")
     p.add_argument("--engine", nargs="+", choices=ENGINES)
     p.add_argument("--set", nargs="+", choices=SETS)
-    p.add_argument("--condition", nargs="+", choices=CONDITIONS)
+    p.add_argument("--condition", type=condition, nargs="+", choices=CONDITIONS)
     p.add_argument("--front", nargs="+", choices=FRONT_ENDS, default=["none"])
-    p.add_argument("--limit", type=int, help="only the first N clips of each set")
+    p.add_argument("--limit", type=int, help="clips for --inject")
     p.add_argument("--inject", choices=BENCH_FAULTS, default="none")
     p = sub.add_parser("table", help="word error rates and whole entities, with intervals")
     p.add_argument("--set", nargs="+", choices=SETS)
     p = sub.add_parser("ablation", help="does cleaning the audio first help?")
     p.add_argument("--run", action="store_true")
-    p.add_argument("--limit", type=int, default=50)
     sub.add_parser("findings", help="failure categories with examples")
     p = sub.add_parser("probe", help="rough speed of each engine")
     p.add_argument("--engine", nargs="+", choices=ENGINES)
@@ -65,11 +69,11 @@ def add_bench(sub) -> None:
 def add_calls(sub) -> None:
     p = sub.add_parser("hear", help="diarize and transcribe the scripted calls")
     p.add_argument("--engine", nargs="+", choices=ENGINES)
-    p.add_argument("--condition", nargs="+", choices=CALL_CONDITIONS)
+    p.add_argument("--condition", type=condition, nargs="+", choices=CALL_CONDITIONS)
     p.add_argument("--which", choices=("dev", "test"), default="test")
     p = sub.add_parser("calls", help="the QA table for one engine")
     p.add_argument("--engine", choices=ENGINES, default=DEFAULT_ENGINE)
-    p.add_argument("--condition", choices=CALL_CONDITIONS, default=HEADLINE_CONDITION)
+    p.add_argument("--condition", type=condition, choices=CALL_CONDITIONS, default=HEADLINE_CONDITION)
     p.add_argument("--within-min", type=float, default=WITHIN_MIN)
     p.add_argument("--oracle-text", action="store_true", help="use the script instead of an engine")
     p.add_argument("--inject", choices=CALL_FAULTS, default="none")
@@ -82,7 +86,7 @@ def add_calls(sub) -> None:
     p.add_argument("--minutes", nargs="+", type=float, default=[5, 10, 15, 20, 30, 45, 60])
     p = sub.add_parser("misses", help="calls judged wrongly, with the words heard")
     p.add_argument("--engine", nargs="+", choices=ENGINES)
-    p.add_argument("--condition", choices=CALL_CONDITIONS, default=HEADLINE_CONDITION)
+    p.add_argument("--condition", type=condition, choices=CALL_CONDITIONS, default=HEADLINE_CONDITION)
     p = sub.add_parser("score-call", help="transcript, urgency and number for one recording")
     p.add_argument("wav")
     p.add_argument("--speakers", type=int, default=2)

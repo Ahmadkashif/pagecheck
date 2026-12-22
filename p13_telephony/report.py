@@ -14,12 +14,11 @@ from functools import lru_cache
 import numpy as np
 
 from p13_telephony import OUTPUT_DIR, SETS, SNRS_DB, condition_name
-from p13_telephony.bench import CONDITIONS, load
+from p13_telephony.bench import CONDITIONS, grid_rows, load
 from p13_telephony.engines import ENGINES
 from p13_telephony.entities import EXACT, MISSED, READERS, WRONG, judge
 from p13_telephony.metrics import paired_change, rate_with_interval, score_clip, share_with_interval, verdict_word
 from p13_telephony.normalize import normalize
-from p13_telephony.sets import manifest
 
 RESULTS_FILE = OUTPUT_DIR / "results.json"
 ABLATION_ENGINES = ("whisper-base", "parakeet")
@@ -46,7 +45,7 @@ def clip_scores(engine: str, set_name: str, condition: str, front: str = "none",
         return ()
     heard = dict(zip(table["id"], table["heard"]))
     return tuple({**row, "heard": heard[row["id"]], **score_clip(row["text"], heard[row["id"]], form)}
-                 for row in manifest(set_name) if row["id"] in heard)
+                 for row in grid_rows(set_name) if row["id"] in heard)
 
 
 def cell(engine: str, set_name: str, condition: str, front: str = "none", form=normalize) -> dict | None:
