@@ -1,0 +1,49 @@
+id,account,urgent,cues,verdict_minutes,verdict_number_current,verdict_result,verdict_reason,callback,callback_check
+call-test-21,vet,True,birth,4.7,False,FAIL,paged an old number,7085550116,same
+call-test-43,pipe,True,water escaping,21.0,True,FAIL,paged late,9565550160,same
+call-test-48,pipe,False,,,,not needed,routine call,6765550131,same
+call-test-24,vet,False,,,,not needed,routine call,7865550179,same
+call-test-30,care,False,,,,not needed,routine call,2185550194,same
+call-test-11,home,True,water escaping,5.7,True,pass,paged in time,2805550186,same
+call-test-39,lift,False,,,,not needed,routine call,4455550163,same
+call-test-03,heat,True,gas or alarm,12.6,True,pass,paged in time,3895550173,same
+call-test-45,pipe,True,water escaping,9.4,False,FAIL,paged an old number,9335550160,same
+call-test-41,lift,False,,,,not needed,routine call,7495550148,same
+call-test-12,home,True,fire or burning; no water or power,9.5,False,FAIL,paged an old number,3205550183,DIFFERS
+call-test-14,home,False,,,,not needed,routine call,8835550132,same
+call-test-07,heat,False,,,,not needed,routine call,3695550191,same
+call-test-13,home,True,water escaping,55.7,True,FAIL,paged late,6015550165,same
+call-test-37,lift,True,open lift door,10.0,True,pass,paged in time,2835550142,same
+call-test-25,vet,False,,,,not needed,routine call,5115550167,same
+call-test-06,heat,False,,,,not needed,routine call,4555550107,same
+call-test-28,care,True,bad reaction,5.9,True,pass,paged in time,6615550189,same
+call-test-31,care,False,,,,not needed,routine call,2275550101,same
+call-test-46,pipe,False,,,,not needed,routine call,2755550104,same
+call-test-18,vet,True,bleeding,3.9,True,pass,paged in time,2515550129,DIFFERS
+call-test-26,care,False,,11.8,True,not needed,routine call,5125550121,same
+call-test-36,lift,True,open lift door,47.5,True,FAIL,paged late,8565550120,same
+call-test-42,pipe,True,sewage,12.9,True,pass,paged in time,7295550112,same
+call-test-17,home,False,,,,not needed,routine call,2205550158,same
+call-test-35,lift,True,stuck in a lift; open lift door,24.3,True,FAIL,paged late,4495550145,same
+call-test-19,vet,True,breathing,35.5,True,FAIL,paged late,5215550119,same
+call-test-02,heat,True,gas or alarm,11.6,True,pass,paged in time,8705550140,same
+call-test-16,home,False,,,,not needed,routine call,4045550106,same
+call-test-08,heat,False,,,,not needed,routine call,6125550101,same
+call-test-01,heat,True,no heat or cooling,11.2,True,pass,paged in time,2625550188,same
+call-test-09,home,True,fire or burning,,,FAIL,never paged,4895550127,same
+call-test-22,vet,True,collapse,7.0,True,pass,paged in time,5435550131,same
+call-test-04,heat,True,no heat or cooling,,,FAIL,never paged,7565550183,same
+call-test-27,care,True,fever in a baby,9.4,True,pass,paged in time,8105550157,same
+call-test-40,lift,False,,,,not needed,routine call,3665550157,same
+call-test-47,pipe,False,,,,not needed,routine call,6115550195,same
+call-test-29,care,False,,12.6,False,not needed,routine call,7635550119,same
+call-test-20,vet,False,,10.9,False,not needed,routine call,3065550179,same
+call-test-34,care,False,,,,not needed,routine call,9215550155,same
+call-test-15,home,False,,,,not needed,routine call,3645550190,same
+call-test-33,care,False,,,,not needed,routine call,4635550160,DIFFERS
+call-test-10,home,True,broken lock,52.8,True,FAIL,paged late,5655550117,same
+call-test-23,vet,False,,,,not needed,routine call,9835550138,same
+call-test-05,heat,True,no heat or cooling,5.6,True,pass,paged in time,5375550196,same
+call-test-44,pipe,False,,,,not needed,routine call,2195550166,same
+call-test-32,care,False,,,,not needed,routine call,2205550140,same
+call-test-38,lift,False,,1.5,True,not needed,routine call,9825550190,same
