@@ -157,9 +157,9 @@ def run_findings(args) -> None:
     stuck = report.loops()
     report.save("loops", stuck)
     print("\nStuck engines: clips with more added words than spoken ones, all three sets together")
-    print_table(["engine", *bench.CONDITIONS], [[ENGINES[e].label, *(f"{v['stuck']} of {v['of']}" for v in cells.values())] for e, cells in stuck.items()])
+    print_table(["engine", *bench.CONDITIONS], [[ENGINES[e].label, *(f"{v['stuck']} of {v['of']}" if v else "-" for v in map(cells.get, bench.CONDITIONS))] for e, cells in stuck.items()])
     print("Word error rate with and without those clips, %")
-    print_table(["engine", *bench.CONDITIONS], [[ENGINES[e].label, *(f"{100 * v['wer']:.1f} / {100 * v['wer_without']:.1f}" for v in cells.values())] for e, cells in stuck.items()])
+    print_table(["engine", *bench.CONDITIONS], [[ENGINES[e].label, *(f"{100 * v['wer']:.1f} / {100 * v['wer_without']:.1f}" if v else "-" for v in map(cells.get, bench.CONDITIONS))] for e, cells in stuck.items()])
     for category, shown in found["clean"]["examples"].items():
         print(f"\n[{category}]")
         for e in shown:

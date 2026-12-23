@@ -78,10 +78,10 @@ def test_eer_near_the_speechbrain_card(results):
 
 def test_no_phone_number_in_the_repo_is_real():
     """Every ten-digit number in code, docs and outputs is a 555-01xx number."""
-    pattern = re.compile(r"(?<![\d.])\(?(\d{3})\)?[ -]?(\d{3})[ -]?(\d{4})(?![\d.])")
-    texts = [p for folder in (PACKAGE_DIR, PACKAGE_DIR.parent) for p in folder.glob("*.*")] + list(PACKAGE_DIR.glob("calls/*.py")) + list(OUTPUT_DIR.glob("*.csv"))
+    pattern = re.compile(r"(?<![\w.])\(?(\d{3})\)?[ -]?(\d{3})[ -]?(\d{4})(?![\w.])")   # \w: not inside a commit hash
+    texts = [p for folder in (PACKAGE_DIR, PACKAGE_DIR.parent) for p in folder.glob("*.*")] + list(PACKAGE_DIR.glob("calls/*.py")) + list(OUTPUT_DIR.glob("*.*"))
     for path in texts:
-        if path.suffix in {".py", ".md", ".csv", ".txt"}:
+        if path.suffix in {".py", ".md", ".csv", ".txt", ".json"}:
             for area, exchange, line in pattern.findall(path.read_text()):
                 assert exchange == "555" and line.startswith("01"), f"{path.name}: {area}-{exchange}-{line}"
 
