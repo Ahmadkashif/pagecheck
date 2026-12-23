@@ -1,0 +1,3 @@
+/home/bizzroids/Desktop/code/personal-tech-positioning/learning/projects/p13-pagecheck/p13_telephony/outputs/line.png
+/home/bizzroids/Desktop/code/personal-tech-positioning/learning/projects/p13-pagecheck/p13_telephony/outputs/wer_by_noise.png
+/home/bizzroids/Desktop/code/personal-tech-positioning/learning/projects/p13-pagecheck/p13_telephony/outputs/numbers_against_words.png

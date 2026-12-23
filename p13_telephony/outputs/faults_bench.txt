@@ -1,0 +1,24 @@
+$ ./vl -m p13_telephony bench --engine parakeet --set read --inject no-normalizer
+Parakeet TDT 0.6B v2 int8, read, 10 dB, none           WER 3.8 [1.7, 6.6]
+   said   if a layman in giving baptism pour the water before saying the words is the child baptized
+   heard  if a layman in giving baptism pour the water before saying the word is the child baptized
+Parakeet TDT 0.6B v2 int8, read, 10 dB, no-normalizer  WER 15.7 [12.5, 19.4]
+   said   if a layman in giving baptism pour the water before saying the words is the child baptized
+   heard  if a layman, in giving baptism, pour the water before saying the word, is the child baptized?
+
+$ ./vl -m p13_telephony bench --engine parakeet --set read --inject wrong-rate
+Parakeet TDT 0.6B v2 int8, read, 10 dB, none           WER 3.8 [1.7, 6.6]
+   said   if a layman in giving baptism pour the water before saying the words is the child baptized
+   heard  if a layman in giving baptism pour the water before saying the word is the child baptized
+Parakeet TDT 0.6B v2 int8, read, 10 dB, wrong-rate     WER 87.4 [77.1, 95.1]
+   said   if a layman in giving baptism pour the water before saying the words is the child baptized
+   heard  but somebody is captured for the water before is the child past time
+
+$ ./vl -m p13_telephony bench --engine parakeet --set read --inject snr-by-peak
+Parakeet TDT 0.6B v2 int8, read, 10 dB, none           WER 3.8 [1.7, 6.6]
+   said   if a layman in giving baptism pour the water before saying the words is the child baptized
+   heard  if a layman in giving baptism pour the water before saying the word is the child baptized
+Parakeet TDT 0.6B v2 int8, read, 10 dB, snr-by-peak    WER 12.4 [5.2, 21.3]
+   said   if a layman in giving baptism pour the water before saying the words is the child baptized
+   heard  if a layman in giving baptism for the water before saying the word is the child baptized
+

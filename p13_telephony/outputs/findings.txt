@@ -1,0 +1,127 @@
+
+Alphanumeric set, clean, all six engines together
+how it was said  failed   of
+---------------  ------  ---
+code/code            13   43
+email/digits         28   34
+email/plain          26   40
+phone/digits          7   38
+phone/double         11   39
+phone/oh              5   22
+phone/pairs           2   28
+phone/spliced       177  330
+postcode/uk          16   35
+postcode/us          13   51
+phone numbers: digits lost 177, digits added 16, a digit changed 7, right digits, wrong layout 2
+letters: Z>C 3, N>M 1
+
+Alphanumeric set, 10 dB, all six engines together
+how it was said  failed   of
+---------------  ------  ---
+code/code            29   43
+email/digits         34   34
+email/plain          27   40
+phone/digits         16   38
+phone/double         18   39
+phone/oh              7   22
+phone/pairs           5   28
+phone/spliced       220  330
+postcode/uk          21   35
+postcode/us          18   51
+phone numbers: digits lost 229, digits added 23, a digit changed 10, right digits, wrong layout 4
+letters: N>M 4, T>C 2, Y>I 1, Z>D 1, N>S 1, Z>C 1, V>B 1
+
+Stuck engines: clips with more added words than spoken ones, all three sets together
+engine                     wideband     clean     20 dB     10 dB       5 dB       0 dB
+-------------------------  --------  --------  --------  --------  ---------  ---------
+Whisper base.en            3 of 220  2 of 220  2 of 220  7 of 220  13 of 220  24 of 220
+Whisper small.en int8      1 of 110  2 of 110  1 of 110  0 of 110   1 of 110   4 of 110
+Canary 180M flash int8     0 of 220  0 of 220  0 of 220  2 of 220   9 of 220  16 of 220
+Parakeet TDT 0.6B v2 int8  0 of 220  0 of 220  0 of 220  0 of 220   0 of 220   0 of 220
+Streaming Zipformer int8   0 of 220  0 of 220  0 of 220  0 of 220   0 of 220   0 of 220
+wav2vec2 base 960h         0 of 220  0 of 220  0 of 220  0 of 220   0 of 220   0 of 220
+Word error rate with and without those clips, %
+engine                        wideband        clean        20 dB        10 dB         5 dB          0 dB
+-------------------------  -----------  -----------  -----------  -----------  -----------  ------------
+Whisper base.en             16.8 / 9.8  21.5 / 14.9  24.9 / 18.4  49.4 / 29.2  89.4 / 44.0  146.8 / 71.8
+Whisper small.en int8       20.9 / 6.9  31.1 / 10.7  20.1 / 13.4  20.1 / 20.1  31.5 / 27.7   75.5 / 48.0
+Canary 180M flash int8       7.6 / 7.6  12.3 / 12.3  14.1 / 14.1  32.6 / 22.4  81.0 / 40.8  110.5 / 66.1
+Parakeet TDT 0.6B v2 int8    5.0 / 5.0    6.6 / 6.6    8.8 / 8.8  13.8 / 13.8  25.0 / 25.0   46.3 / 46.3
+Streaming Zipformer int8   23.3 / 23.3  31.9 / 31.9  38.3 / 38.3  54.8 / 54.8  67.3 / 67.3   84.8 / 84.8
+wav2vec2 base 960h         23.8 / 23.8  33.9 / 33.9  45.5 / 45.5  68.5 / 68.5  88.4 / 88.4   98.3 / 98.3
+
+[code or postcode]
+  whisper-base  said:  The zip code is two one zero nine two.
+                heard: The zip code is 2.1092.
+  canary        said:  The postcode is B S one, two G Z.
+                heard: The postcode is B S one two G C.
+  parakeet      said:  The postcode is B S one, two G Z.
+                heard: The postcode is BS1 two GC.
+  zipformer     said:  The zip code is four zero eight zero eight.
+                heard: zip cote is fero eight zero eight
+
+[digits lost]
+  whisper-base  said:  two six six five five five zero one zero two
+                heard: 66550102
+  whisper-small said:  four one four five five five zero one three one
+                heard: One, two, five, five, five, zero, one, three, one.
+  canary        said:  three eight three five five five zero one three four
+                heard: three eight three five five zero one three four.
+  parakeet      said:  five three one five five five zero one six five
+                heard: West three one five five five zero one six five
+
+[digits added]
+  whisper-base  said:  nine four one five five five zero one four nine
+                heard: 941 5 5 5 5 0 1 4 9
+  whisper-small said:  nine two four five five five zero one six zero
+                heard: 924-555-52160
+  parakeet      said:  four one four five five five zero one three one
+                heard: Four, one, four, five, five, five, zero, one, three, one, two, three, four, five, s
+
+[email]
+  whisper-base  said:  My email address is riley dot larsen six six at example dot net.
+                heard: My email address is riley.larson66 at example.net
+  whisper-small said:  My email address is morgan dot okafor at example dot org.
+                heard: My email address is morgan.ockhofer at example.org.
+  canary        said:  My email address is morgan dot okafor at example dot org.
+                heard: My email address is Morgan dot Okheffer at example dot org.
+  parakeet      said:  My email address is riley dot larsen six six at example dot net.
+                heard: My email address is riley.larson66 at example.net.
+
+[a digit changed]
+  whisper-base  said:  two seven seven five five five zero one six three
+                heard: 2755550163
+  whisper-small said:  three eight three five five five zero one zero seven
+                heard: 383555210 7
+  canary        said:  five three one five five five zero one six five
+                heard: Twenty five three one five five zero one six five
+  parakeet      said:  nine two four five five five zero one six zero
+                heard: Nine, two, four, five, five, five, two, one, six, zero.
+
+[said as double]
+  whisper-base  said:  My callback number is six four six, double five five, oh one one six.
+                heard: My callback number is 646-55-0116.
+  canary        said:  My callback number is six four six, double five five, oh one one six.
+                heard: My callback number is six four six double five five oh one six.
+  zipformer     said:  My callback number is four eight one, double five five, oh one two eight.
+                heard: my call back number is for eight one double five five o one two eight
+  wav2vec2      said:  My callback number is six four six, double five five, oh one one six.
+                heard: my coal beck number is six for six double five five o one one six
+
+[right digits, wrong layout]
+  whisper-base  said:  My callback number is seven two four, five five five, oh one two four.
+                heard: My callback number is 724. 555.0124.
+
+[said as oh]
+  whisper-base  said:  My callback number is seven two four, five five five, oh one two four.
+                heard: My callback number is 724. 555.0124.
+  zipformer     said:  My callback number is seven four five, five five five, oh one five eight.
+                heard: they call back numbers seven for five five five five o one five eight
+  wav2vec2      said:  My callback number is seven four five, five five five, oh one five eight.
+                heard: my calback number is seven for five five five five o one five eighth
+
+[said as pairs]
+  parakeet      said:  My callback number is four seven seven, five five five, oh one sixty eight.
+                heard: My callback number is 477-55-0168.
+  zipformer     said:  My callback number is six six three, five five five, oh one eighty two.
+                heard: my colber is six three five five five o one eighty two

@@ -1,0 +1,24 @@
+who listens                 noise     callback exact %   verdict agrees %  bad calls found  false alarms  urgent missed / false
+-------------------------  ------  -------------------  -----------------  ---------------  ------------  ---------------------
+pass every call                 -                    -  68.8 [54.7, 80.1]          0 of 15             0                      -
+true transcript            script  100.0 [92.6, 100.0]  91.7 [80.4, 96.7]         11 of 15             0                  4 / 0
+Whisper base.en             clean    91.7 [80.4, 96.7]  91.7 [80.4, 96.7]         11 of 15             0                  4 / 0
+Whisper base.en             10 dB    83.3 [70.4, 91.3]  85.4 [72.8, 92.8]         11 of 15             0                  7 / 0
+Whisper base.en              0 dB    37.5 [25.2, 51.6]  60.4 [46.3, 73.0]          5 of 15             0                 19 / 0
+Whisper small.en int8       clean    97.9 [89.1, 99.6]  91.7 [80.4, 96.7]         11 of 15             0                  4 / 0
+Whisper small.en int8       10 dB    95.8 [86.0, 98.8]  87.5 [75.3, 94.1]         11 of 15             0                  6 / 0
+Whisper small.en int8        0 dB    62.5 [48.4, 74.8]  66.7 [52.5, 78.3]          6 of 15             0                 16 / 0
+Canary 180M flash int8      clean    97.9 [89.1, 99.6]  91.7 [80.4, 96.7]         11 of 15             0                  4 / 0
+Canary 180M flash int8      10 dB    93.8 [83.2, 97.9]  85.4 [72.8, 92.8]         11 of 15             0                  7 / 0
+Canary 180M flash int8       0 dB    45.8 [32.6, 59.7]  58.3 [44.3, 71.2]          5 of 15             0                 20 / 0
+Parakeet TDT 0.6B v2 int8   clean  100.0 [92.6, 100.0]  91.7 [80.4, 96.7]         11 of 15             0                  4 / 0
+Parakeet TDT 0.6B v2 int8   10 dB  100.0 [92.6, 100.0]  87.5 [75.3, 94.1]         11 of 15             0                  6 / 0
+Parakeet TDT 0.6B v2 int8    0 dB    70.8 [56.8, 81.8]  62.5 [48.4, 74.8]          6 of 15             0                 18 / 0
+Streaming Zipformer int8    clean    54.2 [40.3, 67.4]  89.6 [77.8, 95.5]         11 of 15             0                  5 / 0
+Streaming Zipformer int8    10 dB    20.8 [11.7, 34.3]  79.2 [65.7, 88.3]          9 of 15             0                 10 / 0
+Streaming Zipformer int8     0 dB       0.0 [0.0, 7.4]  54.2 [40.3, 67.4]          3 of 15             0                 22 / 0
+wav2vec2 base 960h          clean    77.1 [63.5, 86.7]  87.5 [75.3, 94.1]         11 of 15             0                  6 / 0
+wav2vec2 base 960h          10 dB      6.2 [2.1, 16.8]  64.6 [50.4, 76.6]          7 of 15             0                 17 / 0
+wav2vec2 base 960h           0 dB       0.0 [0.0, 7.4]  41.7 [28.8, 55.7]          0 of 15             0                 28 / 0
+
+Diarization error on the test calls, %:  clean 20.6 [19.3, 22.1],  10 dB 20.9 [18.7, 23.3],  0 dB 26.5 [22.8, 30.2]

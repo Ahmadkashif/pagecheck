@@ -1,6 +1,83 @@
 {
  "ablation": {
   "whisper-base": {
+   "rnnoise": {
+    "clean": {
+     "without_loops": {
+      "change": -0.0015082956259426848,
+      "low": -0.026317666491478337,
+      "high": 0.020771948403154175,
+      "clips": 88
+     },
+     "plain": 0.23636363636363636,
+     "cleaned": 0.33236363636363636,
+     "change": 0.096,
+     "low": -0.02062001715027348,
+     "high": 0.30399232451602076,
+     "clips": 90,
+     "verdict": "no clear change"
+    },
+    "20 dB": {
+     "without_loops": {
+      "change": 0.035048471290082026,
+      "low": 0.003730174660961955,
+      "high": 0.06885670218354727,
+      "clips": 88
+     },
+     "plain": 0.2741818181818182,
+     "cleaned": 0.39127272727272727,
+     "change": 0.11709090909090909,
+     "low": 0.011417812081945283,
+     "high": 0.31307253474433294,
+     "clips": 90,
+     "verdict": "hurt"
+    },
+    "10 dB": {
+     "without_loops": {
+      "change": 0.033690658499234305,
+      "low": -0.00490308667636666,
+      "high": 0.06859645163599341,
+      "clips": 83
+     },
+     "plain": 0.47054545454545454,
+     "cleaned": 0.7534545454545455,
+     "change": 0.2829090909090909,
+     "low": -0.06231391943165245,
+     "high": 0.7371591919751554,
+     "clips": 90,
+     "verdict": "no clear change"
+    },
+    "5 dB": {
+     "without_loops": {
+      "change": 0.0568,
+      "low": 0.010730523828181184,
+      "high": 0.10836137466491717,
+      "clips": 79
+     },
+     "plain": 0.9025454545454545,
+     "cleaned": 0.8145454545454546,
+     "change": -0.088,
+     "low": -0.4765292163322307,
+     "high": 0.2884629360465116,
+     "clips": 90,
+     "verdict": "no clear change"
+    },
+    "0 dB": {
+     "without_loops": {
+      "change": 0.09523809523809523,
+      "low": 0.04251346242944148,
+      "high": 0.14826447715960392,
+      "clips": 66
+     },
+     "plain": 1.544,
+     "cleaned": 1.624,
+     "change": 0.08,
+     "low": -0.4451375923394218,
+     "high": 0.6053126869019136,
+     "clips": 90,
+     "verdict": "no clear change"
+    }
+   },
    "dfn3": {
     "clean": {
      "without_loops": {
@@ -157,6 +234,83 @@
    }
   },
   "parakeet": {
+   "rnnoise": {
+    "clean": {
+     "without_loops": {
+      "change": 0.013818181818181818,
+      "low": -0.0006871376087173849,
+      "high": 0.02973530373247697,
+      "clips": 90
+     },
+     "plain": 0.06545454545454546,
+     "cleaned": 0.07927272727272727,
+     "change": 0.013818181818181818,
+     "low": -0.0006871376087173849,
+     "high": 0.02973530373247697,
+     "clips": 90,
+     "verdict": "no clear change"
+    },
+    "20 dB": {
+     "without_loops": {
+      "change": 0.03781818181818182,
+      "low": 0.005968606009832668,
+      "high": 0.07444011748385154,
+      "clips": 90
+     },
+     "plain": 0.10763636363636364,
+     "cleaned": 0.14545454545454545,
+     "change": 0.03781818181818182,
+     "low": 0.005968606009832668,
+     "high": 0.07444011748385154,
+     "clips": 90,
+     "verdict": "hurt"
+    },
+    "10 dB": {
+     "without_loops": {
+      "change": 0.08218181818181818,
+      "low": 0.05336009166765375,
+      "high": 0.11362679160272941,
+      "clips": 90
+     },
+     "plain": 0.15854545454545454,
+     "cleaned": 0.24072727272727273,
+     "change": 0.08218181818181818,
+     "low": 0.05336009166765375,
+     "high": 0.11362679160272941,
+     "clips": 90,
+     "verdict": "hurt"
+    },
+    "5 dB": {
+     "without_loops": {
+      "change": 0.10836363636363637,
+      "low": 0.0641482164257588,
+      "high": 0.15274007510149723,
+      "clips": 90
+     },
+     "plain": 0.2829090909090909,
+     "cleaned": 0.39127272727272727,
+     "change": 0.10836363636363637,
+     "low": 0.0641482164257588,
+     "high": 0.15274007510149723,
+     "clips": 90,
+     "verdict": "hurt"
+    },
+    "0 dB": {
+     "without_loops": {
+      "change": 0.15563636363636363,
+      "low": 0.10576962599135356,
+      "high": 0.20706638838540845,
+      "clips": 90
+     },
+     "plain": 0.4727272727272727,
+     "cleaned": 0.6283636363636363,
+     "change": 0.15563636363636363,
+     "low": 0.10576962599135356,
+     "high": 0.20706638838540845,
+     "clips": 90,
+     "verdict": "hurt"
+    }
+   },
    "dfn3": {
     "clean": {
      "without_loops": {
@@ -317,6 +471,206 @@
   "condition": "10 dB",
   "rows": [
    {
+    "engine": "whisper-base",
+    "id": "call-test-30",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi, this is Morgan Webb. My mother fell this evening. She seems confused and she keeps asking the same question."
+   },
+   {
+    "engine": "whisper-base",
+    "id": "call-test-26",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi, this is Casey Rae."
+   },
+   {
+    "engine": "whisper-base",
+    "id": "call-test-42",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi, this is Riley Nova. Suez is coming up through the train in my basement."
+   },
+   {
+    "engine": "whisper-base",
+    "id": "call-test-29",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi, this is Morgan Webb. I ran out of insulin yesterday. I feel a little shaky, that's all."
+   },
+   {
+    "engine": "whisper-base",
+    "id": "call-test-20",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi, this is Devon Ock. Our dog got in some great. It may be a full bunch about an hour ago."
+   },
+   {
+    "engine": "whisper-base",
+    "id": "call-test-44",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi, this is Riley Nolvin. None of our cats have any water. This is a nursing home with 40 residents."
+   },
+   {
+    "engine": "whisper-base",
+    "id": "call-test-38",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "I am this is Rowan."
+   },
+   {
+    "engine": "whisper-small",
+    "id": "call-test-30",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi, this is Morgan Webb. My mother fell this evening. She seems confused and she keeps asking the same question."
+   },
+   {
+    "engine": "whisper-small",
+    "id": "call-test-26",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi, this is Casey Ray."
+   },
+   {
+    "engine": "whisper-small",
+    "id": "call-test-29",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi, this is Morgan Webb. I ran out of insulin yesterday. I feel a little shaky, that's all."
+   },
+   {
+    "engine": "whisper-small",
+    "id": "call-test-20",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi, this is Devon Auchen. Our dog got in some greats. Yet maybe a whole bunch about an hour ago."
+   },
+   {
+    "engine": "whisper-small",
+    "id": "call-test-44",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi, this is Riley Novick. None of our caps have any water. This is a nursing home with 40 residents."
+   },
+   {
+    "engine": "whisper-small",
+    "id": "call-test-38",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi, this is Rowan."
+   },
+   {
+    "engine": "canary",
+    "id": "call-test-30",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi, this is Morgan Webbb. My mother fell this evening. She seems confused and she keeps asking the same question."
+   },
+   {
+    "engine": "canary",
+    "id": "call-test-11",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi this is Catherine Hugh. Hello I think the upstairs neighbor's back is dripping on my bed."
+   },
+   {
+    "engine": "canary",
+    "id": "call-test-26",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi, this is K C Ray."
+   },
+   {
+    "engine": "canary",
+    "id": "call-test-29",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi, this is Morgan Webbb. I ran out of insulin yesterday. I feel a little shaky, that's all."
+   },
+   {
+    "engine": "canary",
+    "id": "call-test-20",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi, this is Devon O C A. Our dog got in from graves. He had maybe a whole bunch about an hour ago."
+   },
+   {
+    "engine": "canary",
+    "id": "call-test-44",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi, this is Riley Noe. None of our tabs have any water. This is a nursing home with forty residents."
+   },
+   {
+    "engine": "canary",
+    "id": "call-test-38",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "Hi, this is Rowan."
+   },
+   {
     "engine": "parakeet",
     "id": "call-test-30",
     "kind": "calm",
@@ -375,6 +729,276 @@
     "cues": [],
     "verdict_wrong": true,
     "heard": "Hi, this is Royal."
+   },
+   {
+    "engine": "zipformer",
+    "id": "call-test-43",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "nine five six double five one six both"
+   },
+   {
+    "engine": "zipformer",
+    "id": "call-test-30",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "hi this is morgan webb my mother fell this evening she seems confused and she keeps asking the same question"
+   },
+   {
+    "engine": "zipformer",
+    "id": "call-test-26",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "hither katy range"
+   },
+   {
+    "engine": "zipformer",
+    "id": "call-test-42",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "hi this is rially noble sioge is coming up through the train in my basement"
+   },
+   {
+    "engine": "zipformer",
+    "id": "call-test-02",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "this is violet my carbon monox eyed alarm keep going on the habit"
+   },
+   {
+    "engine": "zipformer",
+    "id": "call-test-04",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "hi this is morgan webb the air condition is dead and my father is on oxygen it is ninety five degrees inside"
+   },
+   {
+    "engine": "zipformer",
+    "id": "call-test-29",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "hi this is morgan webber ran out of insolence yesterday to feel a little shaky that's all"
+   },
+   {
+    "engine": "zipformer",
+    "id": "call-test-20",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "hurry this is heaven o'cap our dog got into grapes it may be a whole bunch about an hour ago"
+   },
+   {
+    "engine": "zipformer",
+    "id": "call-test-44",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "hide this is riley none of our caps have any water this is a nursing home with forty reve"
+   },
+   {
+    "engine": "zipformer",
+    "id": "call-test-38",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "lowest"
+   },
+   {
+    "engine": "wav2vec2",
+    "id": "call-test-43",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "i with eth por pilk quater of lay  pipewrihe boft"
+   },
+   {
+    "engine": "wav2vec2",
+    "id": "call-test-30",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "hi this is morgan webb my mother fell this evening she seems confused and she keeps asking the same question"
+   },
+   {
+    "engine": "wav2vec2",
+    "id": "call-test-11",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "i did the tailor huw below i think the upstairs neighbour's bath over whell it is dripping on my bed"
+   },
+   {
+    "engine": "wav2vec2",
+    "id": "call-test-03",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "hi if it quin larken i don't want to bother anyone to the whole house mell like ghat"
+   },
+   {
+    "engine": "wav2vec2",
+    "id": "call-test-12",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "i this its deaven hockat the power is houty in my whole apartment and i can snell something durning"
+   },
+   {
+    "engine": "wav2vec2",
+    "id": "call-test-13",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "i this is wily ope the ceiling at the lawdin badly at thefloor is blood"
+   },
+   {
+    "engine": "wav2vec2",
+    "id": "call-test-28",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "hide iit katy rain took the new antabiotic and now my tongue at dwelling"
+   },
+   {
+    "engine": "wav2vec2",
+    "id": "call-test-18",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "i this is ridy nober my cuppy is pleading from s pall and it won't stop"
+   },
+   {
+    "engine": "wav2vec2",
+    "id": "call-test-26",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "i beedem"
+   },
+   {
+    "engine": "wav2vec2",
+    "id": "call-test-36",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "hi this is teven arkaffer the elevator doors are opene and there is no car somebody could fall in"
+   },
+   {
+    "engine": "wav2vec2",
+    "id": "call-test-42",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "i this is bryly nove  zo ich is coming up through the train of my basement"
+   },
+   {
+    "engine": "wav2vec2",
+    "id": "call-test-02",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "eight seven dero five five five dero one for dero is that right"
+   },
+   {
+    "engine": "wav2vec2",
+    "id": "call-test-01",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "i dut is devan occa   one hout about an hour ago we have a i dgick hous"
+   },
+   {
+    "engine": "wav2vec2",
+    "id": "call-test-29",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "hi tited morgan webb i ran out of invalend yesterday feel a little shaky that's all"
+   },
+   {
+    "engine": "wav2vec2",
+    "id": "call-test-20",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "i did tek of an  bac our dog on te hungwing it may be a whole month about an hour ago"
+   },
+   {
+    "engine": "wav2vec2",
+    "id": "call-test-44",
+    "kind": "calm",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "i dit dit rinin none of our hap havin that te veier tin ha it fody revel"
+   },
+   {
+    "engine": "wav2vec2",
+    "id": "call-test-38",
+    "kind": "plain",
+    "true_urgent": true,
+    "heard_urgent": false,
+    "cues": [],
+    "verdict_wrong": true,
+    "heard": "hou it e dwelln"
    }
   ]
  },
@@ -1162,18 +1786,812 @@
      }
     }
    }
+  },
+  "paired": {
+   "clean": {
+    "callback": {
+     "best": "parakeet",
+     "clips": 48,
+     "rates": {
+      "whisper-base": 0.9166666666666666,
+      "whisper-small": 0.9791666666666666,
+      "canary": 0.9791666666666666,
+      "parakeet": 1.0,
+      "zipformer": 0.5416666666666666,
+      "wav2vec2": 0.7708333333333334
+     },
+     "difference": {
+      "whisper-base": {
+       "change": -0.08333333333333333,
+       "low": -0.16666666666666666,
+       "high": -0.020833333333333332,
+       "clips": 48,
+       "clear": true
+      },
+      "whisper-small": {
+       "change": -0.020833333333333332,
+       "low": -0.0625,
+       "high": 0.0,
+       "clips": 48,
+       "clear": false
+      },
+      "canary": {
+       "change": -0.020833333333333332,
+       "low": -0.0625,
+       "high": 0.0,
+       "clips": 48,
+       "clear": false
+      },
+      "zipformer": {
+       "change": -0.4583333333333333,
+       "low": -0.6041666666666666,
+       "high": -0.3333333333333333,
+       "clips": 48,
+       "clear": true
+      },
+      "wav2vec2": {
+       "change": -0.22916666666666666,
+       "low": -0.3541666666666667,
+       "high": -0.10416666666666667,
+       "clips": 48,
+       "clear": true
+      }
+     }
+    },
+    "verdict": {
+     "best": "whisper-base",
+     "clips": 48,
+     "rates": {
+      "whisper-base": 0.9166666666666666,
+      "whisper-small": 0.9166666666666666,
+      "canary": 0.9166666666666666,
+      "parakeet": 0.9166666666666666,
+      "zipformer": 0.8958333333333334,
+      "wav2vec2": 0.875
+     },
+     "difference": {
+      "whisper-small": {
+       "change": 0.0,
+       "low": 0.0,
+       "high": 0.0,
+       "clips": 48,
+       "clear": false
+      },
+      "canary": {
+       "change": 0.0,
+       "low": 0.0,
+       "high": 0.0,
+       "clips": 48,
+       "clear": false
+      },
+      "parakeet": {
+       "change": 0.0,
+       "low": 0.0,
+       "high": 0.0,
+       "clips": 48,
+       "clear": false
+      },
+      "zipformer": {
+       "change": -0.020833333333333332,
+       "low": -0.0625,
+       "high": 0.0,
+       "clips": 48,
+       "clear": false
+      },
+      "wav2vec2": {
+       "change": -0.041666666666666664,
+       "low": -0.10416666666666667,
+       "high": 0.0,
+       "clips": 48,
+       "clear": false
+      }
+     }
+    }
+   },
+   "10 dB": {
+    "callback": {
+     "best": "parakeet",
+     "clips": 48,
+     "rates": {
+      "whisper-base": 0.8333333333333334,
+      "whisper-small": 0.9583333333333334,
+      "canary": 0.9375,
+      "parakeet": 1.0,
+      "zipformer": 0.20833333333333334,
+      "wav2vec2": 0.0625
+     },
+     "difference": {
+      "whisper-base": {
+       "change": -0.16666666666666666,
+       "low": -0.2708333333333333,
+       "high": -0.0625,
+       "clips": 48,
+       "clear": true
+      },
+      "whisper-small": {
+       "change": -0.041666666666666664,
+       "low": -0.10416666666666667,
+       "high": 0.0,
+       "clips": 48,
+       "clear": false
+      },
+      "canary": {
+       "change": -0.0625,
+       "low": -0.14583333333333334,
+       "high": 0.0,
+       "clips": 48,
+       "clear": false
+      },
+      "zipformer": {
+       "change": -0.7916666666666666,
+       "low": -0.8958333333333334,
+       "high": -0.6666666666666666,
+       "clips": 48,
+       "clear": true
+      },
+      "wav2vec2": {
+       "change": -0.9375,
+       "low": -1.0,
+       "high": -0.8541666666666666,
+       "clips": 48,
+       "clear": true
+      }
+     }
+    },
+    "verdict": {
+     "best": "whisper-small",
+     "clips": 48,
+     "rates": {
+      "whisper-base": 0.8541666666666666,
+      "whisper-small": 0.875,
+      "canary": 0.8541666666666666,
+      "parakeet": 0.875,
+      "zipformer": 0.7916666666666666,
+      "wav2vec2": 0.6458333333333334
+     },
+     "difference": {
+      "whisper-base": {
+       "change": -0.020833333333333332,
+       "low": -0.0625,
+       "high": 0.0,
+       "clips": 48,
+       "clear": false
+      },
+      "canary": {
+       "change": -0.020833333333333332,
+       "low": -0.0625,
+       "high": 0.0,
+       "clips": 48,
+       "clear": false
+      },
+      "parakeet": {
+       "change": 0.0,
+       "low": 0.0,
+       "high": 0.0,
+       "clips": 48,
+       "clear": false
+      },
+      "zipformer": {
+       "change": -0.08333333333333333,
+       "low": -0.16666666666666666,
+       "high": -0.020833333333333332,
+       "clips": 48,
+       "clear": true
+      },
+      "wav2vec2": {
+       "change": -0.22916666666666666,
+       "low": -0.3541666666666667,
+       "high": -0.125,
+       "clips": 48,
+       "clear": true
+      }
+     }
+    }
+   },
+   "0 dB": {
+    "callback": {
+     "best": "parakeet",
+     "clips": 48,
+     "rates": {
+      "whisper-base": 0.375,
+      "whisper-small": 0.625,
+      "canary": 0.4583333333333333,
+      "parakeet": 0.7083333333333334,
+      "zipformer": 0.0,
+      "wav2vec2": 0.0
+     },
+     "difference": {
+      "whisper-base": {
+       "change": -0.3333333333333333,
+       "low": -0.4791666666666667,
+       "high": -0.1875,
+       "clips": 48,
+       "clear": true
+      },
+      "whisper-small": {
+       "change": -0.08333333333333333,
+       "low": -0.22916666666666666,
+       "high": 0.0625,
+       "clips": 48,
+       "clear": false
+      },
+      "canary": {
+       "change": -0.25,
+       "low": -0.3958333333333333,
+       "high": -0.10416666666666667,
+       "clips": 48,
+       "clear": true
+      },
+      "zipformer": {
+       "change": -0.7083333333333334,
+       "low": -0.8333333333333334,
+       "high": -0.5833333333333334,
+       "clips": 48,
+       "clear": true
+      },
+      "wav2vec2": {
+       "change": -0.7083333333333334,
+       "low": -0.8333333333333334,
+       "high": -0.5833333333333334,
+       "clips": 48,
+       "clear": true
+      }
+     }
+    },
+    "verdict": {
+     "best": "whisper-small",
+     "clips": 48,
+     "rates": {
+      "whisper-base": 0.6041666666666666,
+      "whisper-small": 0.6666666666666666,
+      "canary": 0.5833333333333334,
+      "parakeet": 0.625,
+      "zipformer": 0.5416666666666666,
+      "wav2vec2": 0.4166666666666667
+     },
+     "difference": {
+      "whisper-base": {
+       "change": -0.0625,
+       "low": -0.125,
+       "high": 0.0,
+       "clips": 48,
+       "clear": false
+      },
+      "canary": {
+       "change": -0.08333333333333333,
+       "low": -0.16666666666666666,
+       "high": -0.020833333333333332,
+       "clips": 48,
+       "clear": true
+      },
+      "parakeet": {
+       "change": -0.041666666666666664,
+       "low": -0.10416666666666667,
+       "high": 0.0,
+       "clips": 48,
+       "clear": false
+      },
+      "zipformer": {
+       "change": -0.125,
+       "low": -0.22916666666666666,
+       "high": -0.020833333333333332,
+       "clips": 48,
+       "clear": true
+      },
+      "wav2vec2": {
+       "change": -0.25,
+       "low": -0.375,
+       "high": -0.14583333333333334,
+       "clips": 48,
+       "clear": true
+      }
+     }
+    }
+   }
   }
  },
  "comparisons": {
-  "clean": {},
-  "20 dB": {},
+  "clean": {
+   "WER, read": {
+    "best": "parakeet",
+    "clips": 50,
+    "rates": {
+     "whisper-base": 0.06871035940803383,
+     "whisper-small": 0.03008849557522124,
+     "canary": 0.023255813953488372,
+     "parakeet": 0.016913319238900635,
+     "zipformer": 0.046511627906976744,
+     "wav2vec2": 0.046511627906976744
+    },
+    "difference": {
+     "whisper-base": {
+      "change": 0.05179704016913319,
+      "low": 0.03198452535235226,
+      "high": 0.07634225977255693,
+      "clips": 50,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": 0.021238938053097345,
+      "low": 0.0017570865201496605,
+      "high": 0.0452849640147831,
+      "clips": 30,
+      "clear": true
+     },
+     "canary": {
+      "change": 0.006342494714587738,
+      "low": -0.0020640367934907757,
+      "high": 0.01726605189322273,
+      "clips": 50,
+      "clear": false
+     },
+     "zipformer": {
+      "change": 0.02959830866807611,
+      "low": 0.014157984678124446,
+      "high": 0.0498330430868585,
+      "clips": 50,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": 0.02959830866807611,
+      "low": 0.014613017571329157,
+      "high": 0.046687399087399065,
+      "clips": 50,
+      "clear": true
+     }
+    }
+   },
+   "WER, accent": {
+    "best": "parakeet",
+    "clips": 50,
+    "rates": {
+     "whisper-base": 0.3924611973392461,
+     "whisper-small": 0.33819241982507287,
+     "canary": 0.34146341463414637,
+     "parakeet": 0.17516629711751663,
+     "zipformer": 0.6662971175166297,
+     "wav2vec2": 0.7516629711751663
+    },
+    "difference": {
+     "whisper-base": {
+      "change": 0.21729490022172948,
+      "low": 0.16276207399736398,
+      "high": 0.2707323865297491,
+      "clips": 50,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": 0.17201166180758018,
+      "low": 0.08922772277227722,
+      "high": 0.2538250266026286,
+      "clips": 20,
+      "clear": true
+     },
+     "canary": {
+      "change": 0.1662971175166297,
+      "low": 0.07527099924034858,
+      "high": 0.2586702297691422,
+      "clips": 50,
+      "clear": true
+     },
+     "zipformer": {
+      "change": 0.4911308203991131,
+      "low": 0.4403066812705367,
+      "high": 0.5447963752746291,
+      "clips": 50,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": 0.5764966740576497,
+      "low": 0.526674518486684,
+      "high": 0.6292007889905867,
+      "clips": 50,
+      "clear": true
+     }
+    }
+   },
+   "WER, alnum": {
+    "best": "parakeet",
+    "clips": 120,
+    "rates": {
+     "whisper-base": 0.19781078967943705,
+     "whisper-small": 0.5396341463414634,
+     "canary": 0.0437842064112588,
+     "parakeet": 0.024237685691946835,
+     "zipformer": 0.2752150117279124,
+     "wav2vec2": 0.26348709929632524
+    },
+    "difference": {
+     "whisper-base": {
+      "change": 0.17357310398749023,
+      "low": 0.007853625584956642,
+      "high": 0.4237214264133783,
+      "clips": 120,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": 0.5030487804878049,
+      "low": 0.0030349013657056147,
+      "high": 1.3486349563748936,
+      "clips": 60,
+      "clear": true
+     },
+     "canary": {
+      "change": 0.019546520719311962,
+      "low": 0.004679952277848968,
+      "high": 0.03293345292143246,
+      "clips": 120,
+      "clear": true
+     },
+     "zipformer": {
+      "change": 0.2509773260359656,
+      "low": 0.2186998430391466,
+      "high": 0.28594769979894763,
+      "clips": 120,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": 0.23924941360437843,
+      "low": 0.19951487164521817,
+      "high": 0.28130152766966127,
+      "clips": 120,
+      "clear": true
+     }
+    }
+   },
+   "exact, human-spliced": {
+    "best": "parakeet",
+    "clips": 60,
+    "rates": {
+     "whisper-base": 0.6833333333333333,
+     "whisper-small": 0.6666666666666666,
+     "canary": 0.43333333333333335,
+     "parakeet": 0.8333333333333334,
+     "zipformer": 0.08333333333333333,
+     "wav2vec2": 0.18333333333333332
+    },
+    "difference": {
+     "whisper-base": {
+      "change": -0.15,
+      "low": -0.2833333333333333,
+      "high": -0.016666666666666666,
+      "clips": 60,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": -0.03333333333333333,
+      "low": -0.23333333333333334,
+      "high": 0.16666666666666666,
+      "clips": 30,
+      "clear": false
+     },
+     "canary": {
+      "change": -0.4,
+      "low": -0.5333333333333333,
+      "high": -0.25,
+      "clips": 60,
+      "clear": true
+     },
+     "zipformer": {
+      "change": -0.75,
+      "low": -0.85,
+      "high": -0.6333333333333333,
+      "clips": 60,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": -0.65,
+      "low": -0.7666666666666667,
+      "high": -0.5166666666666667,
+      "clips": 60,
+      "clear": true
+     }
+    }
+   },
+   "exact, synthetic": {
+    "best": "canary",
+    "clips": 60,
+    "rates": {
+     "whisper-base": 0.6833333333333333,
+     "whisper-small": 0.8333333333333334,
+     "canary": 0.85,
+     "parakeet": 0.8166666666666667,
+     "zipformer": 0.35,
+     "wav2vec2": 0.36666666666666664
+    },
+    "difference": {
+     "whisper-base": {
+      "change": -0.16666666666666666,
+      "low": -0.2833333333333333,
+      "high": -0.05,
+      "clips": 60,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": 0.03333333333333333,
+      "low": -0.06666666666666667,
+      "high": 0.13333333333333333,
+      "clips": 30,
+      "clear": false
+     },
+     "parakeet": {
+      "change": -0.03333333333333333,
+      "low": -0.13333333333333333,
+      "high": 0.05,
+      "clips": 60,
+      "clear": false
+     },
+     "zipformer": {
+      "change": -0.5,
+      "low": -0.65,
+      "high": -0.35,
+      "clips": 60,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": -0.48333333333333334,
+      "low": -0.6166666666666667,
+      "high": -0.3495833333333356,
+      "clips": 60,
+      "clear": true
+     }
+    }
+   }
+  },
+  "20 dB": {
+   "WER, read": {
+    "best": "parakeet",
+    "clips": 50,
+    "rates": {
+     "whisper-base": 0.07505285412262157,
+     "whisper-small": 0.047787610619469026,
+     "canary": 0.02959830866807611,
+     "parakeet": 0.021141649048625793,
+     "zipformer": 0.06765327695560254,
+     "wav2vec2": 0.10042283298097252
+    },
+    "difference": {
+     "whisper-base": {
+      "change": 0.05391120507399577,
+      "low": 0.03329461075047868,
+      "high": 0.07866637635805383,
+      "clips": 50,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": 0.035398230088495575,
+      "low": 0.014518983080615888,
+      "high": 0.06040776896481592,
+      "clips": 30,
+      "clear": true
+     },
+     "canary": {
+      "change": 0.008456659619450317,
+      "low": 0.0,
+      "high": 0.01848093968759007,
+      "clips": 50,
+      "clear": false
+     },
+     "zipformer": {
+      "change": 0.046511627906976744,
+      "low": 0.025155811926953098,
+      "high": 0.07261309897899257,
+      "clips": 50,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": 0.07928118393234672,
+      "low": 0.05622260351176014,
+      "high": 0.10761162298339404,
+      "clips": 50,
+      "clear": true
+     }
+    }
+   },
+   "WER, accent": {
+    "best": "parakeet",
+    "clips": 50,
+    "rates": {
+     "whisper-base": 0.5055432372505543,
+     "whisper-small": 0.3965014577259475,
+     "canary": 0.3802660753880266,
+     "parakeet": 0.25388026607538805,
+     "zipformer": 0.7583148558758315,
+     "wav2vec2": 0.8314855875831486
+    },
+    "difference": {
+     "whisper-base": {
+      "change": 0.2516629711751663,
+      "low": 0.1960508860173534,
+      "high": 0.30591073922248746,
+      "clips": 50,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": 0.1282798833819242,
+      "low": 0.05362396464177871,
+      "high": 0.2063158848915773,
+      "clips": 20,
+      "clear": true
+     },
+     "canary": {
+      "change": 0.12638580931263857,
+      "low": 0.04279859068045933,
+      "high": 0.21683632062169014,
+      "clips": 50,
+      "clear": true
+     },
+     "zipformer": {
+      "change": 0.5044345898004434,
+      "low": 0.4479813695245548,
+      "high": 0.5642947515222095,
+      "clips": 50,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": 0.5776053215077606,
+      "low": 0.5237074045082514,
+      "high": 0.6295575552413891,
+      "clips": 50,
+      "clear": true
+     }
+    }
+   },
+   "WER, alnum": {
+    "best": "parakeet",
+    "clips": 120,
+    "rates": {
+     "whisper-base": 0.19781078967943705,
+     "whisper-small": 0.2301829268292683,
+     "canary": 0.05551211884284597,
+     "parakeet": 0.020328381548084442,
+     "zipformer": 0.3526192337763878,
+     "wav2vec2": 0.4511336982017201
+    },
+    "difference": {
+     "whisper-base": {
+      "change": 0.17748240813135263,
+      "low": 0.014580897069902298,
+      "high": 0.42055446279861786,
+      "clips": 120,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": 0.2073170731707317,
+      "low": 0.037649186973457746,
+      "high": 0.5273098950863864,
+      "clips": 60,
+      "clear": true
+     },
+     "canary": {
+      "change": 0.035183737294761534,
+      "low": 0.019409561434787427,
+      "high": 0.04933483678118973,
+      "clips": 120,
+      "clear": true
+     },
+     "zipformer": {
+      "change": 0.33229085222830335,
+      "low": 0.2895353302611367,
+      "high": 0.3765174513071785,
+      "clips": 120,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": 0.43080531665363564,
+      "low": 0.37864040613651523,
+      "high": 0.4844700355486718,
+      "clips": 120,
+      "clear": true
+     }
+    }
+   },
+   "exact, human-spliced": {
+    "best": "parakeet",
+    "clips": 60,
+    "rates": {
+     "whisper-base": 0.7166666666666667,
+     "whisper-small": 0.5333333333333333,
+     "canary": 0.38333333333333336,
+     "parakeet": 0.9,
+     "zipformer": 0.05,
+     "wav2vec2": 0.0
+    },
+    "difference": {
+     "whisper-base": {
+      "change": -0.18333333333333332,
+      "low": -0.3,
+      "high": -0.05,
+      "clips": 60,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": -0.3333333333333333,
+      "low": -0.5,
+      "high": -0.16666666666666666,
+      "clips": 30,
+      "clear": true
+     },
+     "canary": {
+      "change": -0.5166666666666667,
+      "low": -0.65,
+      "high": -0.36666666666666664,
+      "clips": 60,
+      "clear": true
+     },
+     "zipformer": {
+      "change": -0.85,
+      "low": -0.9333333333333333,
+      "high": -0.75,
+      "clips": 60,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": -0.9,
+      "low": -0.9666666666666667,
+      "high": -0.8166666666666667,
+      "clips": 60,
+      "clear": true
+     }
+    }
+   },
+   "exact, synthetic": {
+    "best": "canary",
+    "clips": 60,
+    "rates": {
+     "whisper-base": 0.7,
+     "whisper-small": 0.7666666666666667,
+     "canary": 0.8166666666666667,
+     "parakeet": 0.8,
+     "zipformer": 0.31666666666666665,
+     "wav2vec2": 0.18333333333333332
+    },
+    "difference": {
+     "whisper-base": {
+      "change": -0.11666666666666667,
+      "low": -0.23333333333333334,
+      "high": 0.0,
+      "clips": 60,
+      "clear": false
+     },
+     "whisper-small": {
+      "change": -0.03333333333333333,
+      "low": -0.13333333333333333,
+      "high": 0.06666666666666667,
+      "clips": 30,
+      "clear": false
+     },
+     "parakeet": {
+      "change": -0.016666666666666666,
+      "low": -0.1,
+      "high": 0.06666666666666667,
+      "clips": 60,
+      "clear": false
+     },
+     "zipformer": {
+      "change": -0.5,
+      "low": -0.6333333333333333,
+      "high": -0.36666666666666664,
+      "clips": 60,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": -0.6333333333333333,
+      "low": -0.75,
+      "high": -0.5166666666666667,
+      "clips": 60,
+      "clear": true
+     }
+    }
+   }
+  },
   "10 dB": {
    "WER, read": {
     "best": "parakeet",
     "clips": 50,
     "rates": {
      "whisper-base": 0.18710359408033828,
-     "whisper-small": 0.11416490486257928,
+     "whisper-small": 0.1168141592920354,
      "canary": 0.10042283298097252,
      "parakeet": 0.0412262156448203,
      "zipformer": 0.1828752642706131,
@@ -1188,10 +2606,10 @@
       "clear": true
      },
      "whisper-small": {
-      "change": 0.07293868921775898,
-      "low": 0.041666666666666664,
-      "high": 0.1100011961722488,
-      "clips": 50,
+      "change": 0.09380530973451327,
+      "low": 0.04946778344893774,
+      "high": 0.14728656126482206,
+      "clips": 30,
       "clear": true
      },
      "canary": {
@@ -1222,7 +2640,7 @@
     "clips": 50,
     "rates": {
      "whisper-base": 0.8425720620842572,
-     "whisper-small": 0.5625,
+     "whisper-small": 0.5947521865889213,
      "canary": 0.5487804878048781,
      "parakeet": 0.3736141906873614,
      "zipformer": 0.8835920177383592,
@@ -1237,9 +2655,9 @@
       "clear": true
      },
      "whisper-small": {
-      "change": 0.1527777777777778,
-      "low": 0.07381472815713319,
-      "high": 0.24172586276720323,
+      "change": 0.21865889212827988,
+      "low": 0.1346595880060447,
+      "high": 0.3071961393252953,
       "clips": 20,
       "clear": true
      },
@@ -1265,10 +2683,732 @@
       "clear": true
      }
     }
+   },
+   "WER, alnum": {
+    "best": "parakeet",
+    "clips": 120,
+    "rates": {
+     "whisper-base": 0.47458952306489444,
+     "whisper-small": 0.06707317073170732,
+     "canary": 0.3346364347146208,
+     "parakeet": 0.04222048475371384,
+     "zipformer": 0.5809225957779516,
+     "wav2vec2": 0.7521501172791243
+    },
+    "difference": {
+     "whisper-base": {
+      "change": 0.4323690383111806,
+      "low": 0.11415051063521572,
+      "high": 0.8049853633855752,
+      "clips": 120,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": 0.019817073170731708,
+      "low": -0.01788711214940723,
+      "high": 0.04920472002671713,
+      "clips": 60,
+      "clear": false
+     },
+     "canary": {
+      "change": 0.292415949960907,
+      "low": 0.0390602165335152,
+      "high": 0.7802811843995135,
+      "clips": 120,
+      "clear": true
+     },
+     "zipformer": {
+      "change": 0.5387021110242377,
+      "low": 0.48662403575523816,
+      "high": 0.5935602765813957,
+      "clips": 120,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": 0.7099296325254105,
+      "low": 0.6564816905079159,
+      "high": 0.7620538946231175,
+      "clips": 120,
+      "clear": true
+     }
+    }
+   },
+   "exact, human-spliced": {
+    "best": "parakeet",
+    "clips": 60,
+    "rates": {
+     "whisper-base": 0.55,
+     "whisper-small": 0.5333333333333333,
+     "canary": 0.21666666666666667,
+     "parakeet": 0.8,
+     "zipformer": 0.0,
+     "wav2vec2": 0.0
+    },
+    "difference": {
+     "whisper-base": {
+      "change": -0.25,
+      "low": -0.4,
+      "high": -0.1,
+      "clips": 60,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": -0.26666666666666666,
+      "low": -0.43333333333333335,
+      "high": -0.1,
+      "clips": 30,
+      "clear": true
+     },
+     "canary": {
+      "change": -0.5833333333333334,
+      "low": -0.7166666666666667,
+      "high": -0.43333333333333335,
+      "clips": 60,
+      "clear": true
+     },
+     "zipformer": {
+      "change": -0.8,
+      "low": -0.9,
+      "high": -0.7,
+      "clips": 60,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": -0.8,
+      "low": -0.9,
+      "high": -0.7,
+      "clips": 60,
+      "clear": true
+     }
+    }
+   },
+   "exact, synthetic": {
+    "best": "canary",
+    "clips": 60,
+    "rates": {
+     "whisper-base": 0.55,
+     "whisper-small": 0.7333333333333333,
+     "canary": 0.7666666666666667,
+     "parakeet": 0.7,
+     "zipformer": 0.13333333333333333,
+     "wav2vec2": 0.06666666666666667
+    },
+    "difference": {
+     "whisper-base": {
+      "change": -0.21666666666666667,
+      "low": -0.3333333333333333,
+      "high": -0.1,
+      "clips": 60,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": -0.03333333333333333,
+      "low": -0.16666666666666666,
+      "high": 0.06666666666666667,
+      "clips": 30,
+      "clear": false
+     },
+     "parakeet": {
+      "change": -0.06666666666666667,
+      "low": -0.16666666666666666,
+      "high": 0.03333333333333333,
+      "clips": 60,
+      "clear": false
+     },
+     "zipformer": {
+      "change": -0.6333333333333333,
+      "low": -0.7666666666666667,
+      "high": -0.5,
+      "clips": 60,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": -0.7,
+      "low": -0.8166666666666667,
+      "high": -0.5833333333333334,
+      "clips": 60,
+      "clear": true
+     }
+    }
    }
   },
-  "5 dB": {},
-  "0 dB": {}
+  "5 dB": {
+   "WER, read": {
+    "best": "parakeet",
+    "clips": 50,
+    "rates": {
+     "whisper-base": 0.3964059196617336,
+     "whisper-small": 0.21238938053097345,
+     "canary": 0.3128964059196617,
+     "parakeet": 0.12684989429175475,
+     "zipformer": 0.36046511627906974,
+     "wav2vec2": 0.7484143763213531
+    },
+    "difference": {
+     "whisper-base": {
+      "change": 0.26955602536997886,
+      "low": 0.21581127206127207,
+      "high": 0.3246640245155105,
+      "clips": 50,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": 0.12389380530973451,
+      "low": 0.07306763855558286,
+      "high": 0.1849442677049452,
+      "clips": 30,
+      "clear": true
+     },
+     "canary": {
+      "change": 0.18604651162790697,
+      "low": 0.1342255313417992,
+      "high": 0.24268614747829212,
+      "clips": 50,
+      "clear": true
+     },
+     "zipformer": {
+      "change": 0.23361522198731502,
+      "low": 0.19393021581756692,
+      "high": 0.27721688835550223,
+      "clips": 50,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": 0.6215644820295984,
+      "low": 0.5639762520249196,
+      "high": 0.6794799613935104,
+      "clips": 50,
+      "clear": true
+     }
+    }
+   },
+   "WER, accent": {
+    "best": "parakeet",
+    "clips": 50,
+    "rates": {
+     "whisper-base": 1.370288248337029,
+     "whisper-small": 0.8483965014577259,
+     "canary": 0.8813747228381374,
+     "parakeet": 0.5875831485587583,
+     "zipformer": 0.9434589800443459,
+     "wav2vec2": 0.9600886917960089
+    },
+    "difference": {
+     "whisper-base": {
+      "change": 0.7827050997782705,
+      "low": 0.3375565556898276,
+      "high": 1.3593569712041664,
+      "clips": 50,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": 0.27988338192419826,
+      "low": 0.05228191059504062,
+      "high": 0.6793378954852469,
+      "clips": 20,
+      "clear": true
+     },
+     "canary": {
+      "change": 0.29379157427937913,
+      "low": 0.12820714516994125,
+      "high": 0.5282572739716408,
+      "clips": 50,
+      "clear": true
+     },
+     "zipformer": {
+      "change": 0.3558758314855876,
+      "low": 0.2888831615120275,
+      "high": 0.42259259559320256,
+      "clips": 50,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": 0.37250554323725055,
+      "low": 0.29905237727973866,
+      "high": 0.44469545668358135,
+      "clips": 50,
+      "clear": true
+     }
+    }
+   },
+   "WER, alnum": {
+    "best": "parakeet",
+    "clips": 120,
+    "rates": {
+     "whisper-base": 0.9257232212666145,
+     "whisper-small": 0.125,
+     "canary": 1.1266614542611415,
+     "parakeet": 0.10320562939796717,
+     "zipformer": 0.7146207974980453,
+     "wav2vec2": 0.9296325254104769
+    },
+    "difference": {
+     "whisper-base": {
+      "change": 0.8225175918686474,
+      "low": 0.4216768093892632,
+      "high": 1.328084390165056,
+      "clips": 120,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": 0.024390243902439025,
+      "low": -0.021640008147322764,
+      "high": 0.06528607689840972,
+      "clips": 60,
+      "clear": false
+     },
+     "canary": {
+      "change": 1.0234558248631744,
+      "low": 0.3597951184457236,
+      "high": 1.8475424383726713,
+      "clips": 120,
+      "clear": true
+     },
+     "zipformer": {
+      "change": 0.6114151681000782,
+      "low": 0.5630587056674325,
+      "high": 0.6624906997169784,
+      "clips": 120,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": 0.8264268960125097,
+      "low": 0.7837390324274689,
+      "high": 0.8663731210818192,
+      "clips": 120,
+      "clear": true
+     }
+    }
+   },
+   "exact, human-spliced": {
+    "best": "parakeet",
+    "clips": 60,
+    "rates": {
+     "whisper-base": 0.3,
+     "whisper-small": 0.4,
+     "canary": 0.1,
+     "parakeet": 0.5166666666666667,
+     "zipformer": 0.0,
+     "wav2vec2": 0.0
+    },
+    "difference": {
+     "whisper-base": {
+      "change": -0.21666666666666667,
+      "low": -0.35,
+      "high": -0.06666666666666667,
+      "clips": 60,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": -0.06666666666666667,
+      "low": -0.26666666666666666,
+      "high": 0.10083333333332879,
+      "clips": 30,
+      "clear": false
+     },
+     "canary": {
+      "change": -0.4166666666666667,
+      "low": -0.5666666666666667,
+      "high": -0.26666666666666666,
+      "clips": 60,
+      "clear": true
+     },
+     "zipformer": {
+      "change": -0.5166666666666667,
+      "low": -0.65,
+      "high": -0.38333333333333336,
+      "clips": 60,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": -0.5166666666666667,
+      "low": -0.65,
+      "high": -0.38333333333333336,
+      "clips": 60,
+      "clear": true
+     }
+    }
+   },
+   "exact, synthetic": {
+    "best": "parakeet",
+    "clips": 60,
+    "rates": {
+     "whisper-base": 0.26666666666666666,
+     "whisper-small": 0.5666666666666667,
+     "canary": 0.43333333333333335,
+     "parakeet": 0.5833333333333334,
+     "zipformer": 0.03333333333333333,
+     "wav2vec2": 0.03333333333333333
+    },
+    "difference": {
+     "whisper-base": {
+      "change": -0.31666666666666665,
+      "low": -0.45,
+      "high": -0.2,
+      "clips": 60,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": -0.06666666666666667,
+      "low": -0.2,
+      "high": 0.06666666666666667,
+      "clips": 30,
+      "clear": false
+     },
+     "canary": {
+      "change": -0.15,
+      "low": -0.26666666666666666,
+      "high": -0.03333333333333333,
+      "clips": 60,
+      "clear": true
+     },
+     "zipformer": {
+      "change": -0.55,
+      "low": -0.6666666666666666,
+      "high": -0.4166666666666667,
+      "clips": 60,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": -0.55,
+      "low": -0.6833333333333333,
+      "high": -0.43291666666666895,
+      "clips": 60,
+      "clear": true
+     }
+    }
+   }
+  },
+  "0 dB": {
+   "WER, read": {
+    "best": "parakeet",
+    "clips": 50,
+    "rates": {
+     "whisper-base": 0.861522198731501,
+     "whisper-small": 0.44424778761061945,
+     "canary": 0.7367864693446089,
+     "parakeet": 0.33403805496828753,
+     "zipformer": 0.6839323467230444,
+     "wav2vec2": 0.9682875264270613
+    },
+    "difference": {
+     "whisper-base": {
+      "change": 0.5274841437632135,
+      "low": 0.33698135268346113,
+      "high": 0.839911584610882,
+      "clips": 50,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": 0.17345132743362832,
+      "low": 0.1137636824649378,
+      "high": 0.24242424242424243,
+      "clips": 30,
+      "clear": true
+     },
+     "canary": {
+      "change": 0.40274841437632136,
+      "low": 0.2366676654638234,
+      "high": 0.6580538208146037,
+      "clips": 50,
+      "clear": true
+     },
+     "zipformer": {
+      "change": 0.3498942917547569,
+      "low": 0.29098690476190475,
+      "high": 0.41124677013541405,
+      "clips": 50,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": 0.6342494714587738,
+      "low": 0.5701022026185046,
+      "high": 0.6943994995749656,
+      "clips": 50,
+      "clear": true
+     }
+    }
+   },
+   "WER, accent": {
+    "best": "parakeet",
+    "clips": 50,
+    "rates": {
+     "whisper-base": 1.3082039911308203,
+     "whisper-small": 1.1982507288629738,
+     "canary": 1.1008869179600886,
+     "parakeet": 0.7849223946784922,
+     "zipformer": 0.9767184035476718,
+     "wav2vec2": 0.9822616407982262
+    },
+    "difference": {
+     "whisper-base": {
+      "change": 0.5232815964523282,
+      "low": 0.17618022492869304,
+      "high": 0.9840399012424338,
+      "clips": 50,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": 0.45481049562682213,
+      "low": 0.05796550812739527,
+      "high": 1.2225701996271556,
+      "clips": 20,
+      "clear": true
+     },
+     "canary": {
+      "change": 0.31596452328159647,
+      "low": 0.11817006456574933,
+      "high": 0.5991587350374232,
+      "clips": 50,
+      "clear": true
+     },
+     "zipformer": {
+      "change": 0.1917960088691796,
+      "low": 0.14578200676736625,
+      "high": 0.23654815902960327,
+      "clips": 50,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": 0.1973392461197339,
+      "low": 0.1495394120072007,
+      "high": 0.24735873940057043,
+      "clips": 50,
+      "clear": true
+     }
+    }
+   },
+   "WER, alnum": {
+    "best": "parakeet",
+    "clips": 120,
+    "rates": {
+     "whisper-base": 2.029710711493354,
+     "whisper-small": 0.7911585365853658,
+     "canary": 1.3799843627834245,
+     "parakeet": 0.3315089913995309,
+     "zipformer": 0.8780297107114934,
+     "wav2vec2": 0.9937451133698202
+    },
+    "difference": {
+     "whisper-base": {
+      "change": 1.6982017200938233,
+      "low": 1.1039194905285743,
+      "high": 2.377858994297563,
+      "clips": 120,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": 0.5030487804878049,
+      "low": 0.04900349529346623,
+      "high": 1.1119272387147252,
+      "clips": 60,
+      "clear": true
+     },
+     "canary": {
+      "change": 1.0484753713838937,
+      "low": 0.5130802504212878,
+      "high": 1.7546948994491185,
+      "clips": 120,
+      "clear": true
+     },
+     "zipformer": {
+      "change": 0.5465207193119624,
+      "low": 0.48866749170338636,
+      "high": 0.6016923194449278,
+      "clips": 120,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": 0.6622361219702892,
+      "low": 0.5982513805880721,
+      "high": 0.721884061958675,
+      "clips": 120,
+      "clear": true
+     }
+    }
+   },
+   "exact, human-spliced": {
+    "best": "parakeet",
+    "clips": 60,
+    "rates": {
+     "whisper-base": 0.1,
+     "whisper-small": 0.16666666666666666,
+     "canary": 0.05,
+     "parakeet": 0.2,
+     "zipformer": 0.0,
+     "wav2vec2": 0.0
+    },
+    "difference": {
+     "whisper-base": {
+      "change": -0.1,
+      "low": -0.18374999999999997,
+      "high": -0.016666666666666666,
+      "clips": 60,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": -0.1,
+      "low": -0.23333333333333334,
+      "high": 0.03333333333333333,
+      "clips": 30,
+      "clear": false
+     },
+     "canary": {
+      "change": -0.15,
+      "low": -0.26666666666666666,
+      "high": -0.03333333333333333,
+      "clips": 60,
+      "clear": true
+     },
+     "zipformer": {
+      "change": -0.2,
+      "low": -0.31666666666666665,
+      "high": -0.1,
+      "clips": 60,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": -0.2,
+      "low": -0.31666666666666665,
+      "high": -0.1,
+      "clips": 60,
+      "clear": true
+     }
+    }
+   },
+   "exact, synthetic": {
+    "best": "parakeet",
+    "clips": 60,
+    "rates": {
+     "whisper-base": 0.11666666666666667,
+     "whisper-small": 0.3,
+     "canary": 0.16666666666666666,
+     "parakeet": 0.3,
+     "zipformer": 0.0,
+     "wav2vec2": 0.0
+    },
+    "difference": {
+     "whisper-base": {
+      "change": -0.18333333333333332,
+      "low": -0.2833333333333333,
+      "high": -0.1,
+      "clips": 60,
+      "clear": true
+     },
+     "whisper-small": {
+      "change": 0.0,
+      "low": -0.1,
+      "high": 0.1,
+      "clips": 30,
+      "clear": false
+     },
+     "canary": {
+      "change": -0.13333333333333333,
+      "low": -0.21666666666666667,
+      "high": -0.05,
+      "clips": 60,
+      "clear": true
+     },
+     "zipformer": {
+      "change": -0.3,
+      "low": -0.4166666666666667,
+      "high": -0.18333333333333332,
+      "clips": 60,
+      "clear": true
+     },
+     "wav2vec2": {
+      "change": -0.3,
+      "low": -0.4166666666666667,
+      "high": -0.18333333333333332,
+      "clips": 60,
+      "clear": true
+     }
+    }
+   }
+  }
+ },
+ "diarization": {
+  "threshold": 0.7,
+  "sweep": {
+   "0.4": 0.2925707716625952,
+   "0.5": 0.25815490731426927,
+   "0.6": 0.22017531254490588,
+   "0.7": 0.21836470757292714,
+   "0.8": 0.2390142261819227,
+   "0.9": 0.3482684293720362
+  },
+  "meetings": [
+   {
+    "der": 0.21836470757292714,
+    "missed": 0.07410547492455813,
+    "false_alarm": 0.06536858744072424,
+    "confusion": 0.07889064520764477,
+    "speech_s": 695.9,
+    "speakers_true": 4,
+    "speakers_found": 10,
+    "meeting": "IS1009a",
+    "band": "wide"
+   },
+   {
+    "der": 0.20783383689072263,
+    "missed": 0.12317122034155269,
+    "false_alarm": 0.04122673077547838,
+    "confusion": 0.04343588577369156,
+    "speech_s": 923.4300000000001,
+    "speakers_true": 4,
+    "speakers_found": 8,
+    "meeting": "ES2004a",
+    "band": "wide"
+   },
+   {
+    "der": 0.17727613867851885,
+    "missed": 0.11620222813532559,
+    "false_alarm": 0.029649989765782626,
+    "confusion": 0.031423920777410644,
+    "speech_s": 1025.97,
+    "speakers_true": 4,
+    "speakers_found": 6,
+    "meeting": "TS3003a",
+    "band": "wide"
+   },
+   {
+    "der": 0.2586804840900671,
+    "missed": 0.11216708516856708,
+    "false_alarm": 0.037274111884081834,
+    "confusion": 0.10923928703741818,
+    "speech_s": 1943.44,
+    "speakers_true": 4,
+    "speakers_found": 14,
+    "meeting": "EN2002b",
+    "band": "wide"
+   }
+  ],
+  "held_out": {
+   "wide": {
+    "no collar": {
+     "der": 0.22516466127557258,
+     "missed": 0.11584087709744044,
+     "false_alarm": 0.03620236125810462,
+     "confusion": 0.07312142292002755,
+     "speech_s": 3892.84
+    },
+    "collar 0.25 s": {
+     "der": 0.1581248638937282,
+     "missed": 0.08653296493902439,
+     "false_alarm": 0.01868058580139373,
+     "confusion": 0.0529113131533101,
+     "speech_s": 2938.88
+    },
+    "collar 0.25 s, no overlap": {
+     "der": 0.09126674654177105,
+     "missed": 0.04850016338089533,
+     "false_alarm": 0.021971462803616164,
+     "confusion": 0.02079512035725956,
+     "speech_s": 2295.25
+    }
+   }
+  },
+  "published_community_1": 0.17
  },
  "entities": {
   "whisper-base": {
@@ -1649,95 +3789,374 @@
    "wideband": {
     "human-spliced phone": {
      "exact": {
-      "rate": 0.9,
-      "low": 0.5958436145024278,
-      "high": 0.9821242504842788,
-      "clips": 10
+      "rate": 0.8333333333333334,
+      "low": 0.6643529481431982,
+      "high": 0.9266356575964831,
+      "clips": 30
      },
      "wrong": 0.0,
-     "missed": 0.1
+     "missed": 0.16666666666666666
     },
     "synthetic all": {
      "exact": {
       "rate": 0.8,
-      "low": 0.49015684672072335,
-      "high": 0.9433190520193067,
-      "clips": 10
+      "low": 0.6269395261897256,
+      "high": 0.9049502189759876,
+      "clips": 30
      },
-     "wrong": 0.1,
-     "missed": 0.1
+     "wrong": 0.16666666666666666,
+     "missed": 0.03333333333333333
     },
     "synthetic phone": {
      "exact": {
-      "rate": 0.8571428571428571,
-      "low": 0.4868654966809701,
-      "high": 0.9743210440510252,
-      "clips": 7
+      "rate": 0.9166666666666666,
+      "low": 0.6461140782014047,
+      "high": 0.9851352905492264,
+      "clips": 12
      },
      "wrong": 0.0,
-     "missed": 0.14285714285714285
+     "missed": 0.08333333333333333
     },
     "synthetic email": {
      "exact": {
-      "rate": 0.5,
-      "low": 0.09452865480086614,
-      "high": 0.9054713451991339,
-      "clips": 2
+      "rate": 0.4444444444444444,
+      "low": 0.188775429471914,
+      "high": 0.7333526542559703,
+      "clips": 9
      },
-     "wrong": 0.5,
+     "wrong": 0.5555555555555556,
      "missed": 0.0
     },
     "synthetic postcode": {
      "exact": {
       "rate": 1.0,
-      "low": 0.2065432914738929,
-      "high": 1.0,
-      "clips": 1
+      "low": 0.6096569663469354,
+      "high": 0.9999999999999999,
+      "clips": 6
      },
      "wrong": 0.0,
      "missed": 0.0
     },
-    "synthetic code": null
+    "synthetic code": {
+     "exact": {
+      "rate": 1.0,
+      "low": 0.43849391955098227,
+      "high": 1.0,
+      "clips": 3
+     },
+     "wrong": 0.0,
+     "missed": 0.0
+    }
    },
    "clean": {
-    "human-spliced phone": null,
-    "synthetic all": null,
-    "synthetic phone": null,
-    "synthetic email": null,
-    "synthetic postcode": null,
-    "synthetic code": null
+    "human-spliced phone": {
+     "exact": {
+      "rate": 0.6666666666666666,
+      "low": 0.48779725813830266,
+      "high": 0.807697044731538,
+      "clips": 30
+     },
+     "wrong": 0.1,
+     "missed": 0.23333333333333334
+    },
+    "synthetic all": {
+     "exact": {
+      "rate": 0.8333333333333334,
+      "low": 0.6643529481431982,
+      "high": 0.9266356575964831,
+      "clips": 30
+     },
+     "wrong": 0.16666666666666666,
+     "missed": 0.0
+    },
+    "synthetic phone": {
+     "exact": {
+      "rate": 1.0,
+      "low": 0.7574992425007574,
+      "high": 1.0,
+      "clips": 12
+     },
+     "wrong": 0.0,
+     "missed": 0.0
+    },
+    "synthetic email": {
+     "exact": {
+      "rate": 0.4444444444444444,
+      "low": 0.188775429471914,
+      "high": 0.7333526542559703,
+      "clips": 9
+     },
+     "wrong": 0.5555555555555556,
+     "missed": 0.0
+    },
+    "synthetic postcode": {
+     "exact": {
+      "rate": 1.0,
+      "low": 0.6096569663469354,
+      "high": 0.9999999999999999,
+      "clips": 6
+     },
+     "wrong": 0.0,
+     "missed": 0.0
+    },
+    "synthetic code": {
+     "exact": {
+      "rate": 1.0,
+      "low": 0.43849391955098227,
+      "high": 1.0,
+      "clips": 3
+     },
+     "wrong": 0.0,
+     "missed": 0.0
+    }
    },
    "20 dB": {
-    "human-spliced phone": null,
-    "synthetic all": null,
-    "synthetic phone": null,
-    "synthetic email": null,
-    "synthetic postcode": null,
-    "synthetic code": null
+    "human-spliced phone": {
+     "exact": {
+      "rate": 0.5333333333333333,
+      "low": 0.3614201328152505,
+      "high": 0.6976787277587178,
+      "clips": 30
+     },
+     "wrong": 0.16666666666666666,
+     "missed": 0.3
+    },
+    "synthetic all": {
+     "exact": {
+      "rate": 0.7666666666666667,
+      "low": 0.5907132766967574,
+      "high": 0.8820776078949878,
+      "clips": 30
+     },
+     "wrong": 0.23333333333333334,
+     "missed": 0.0
+    },
+    "synthetic phone": {
+     "exact": {
+      "rate": 1.0,
+      "low": 0.7574992425007574,
+      "high": 1.0,
+      "clips": 12
+     },
+     "wrong": 0.0,
+     "missed": 0.0
+    },
+    "synthetic email": {
+     "exact": {
+      "rate": 0.3333333333333333,
+      "low": 0.12058159868274287,
+      "high": 0.6458026525009103,
+      "clips": 9
+     },
+     "wrong": 0.6666666666666666,
+     "missed": 0.0
+    },
+    "synthetic postcode": {
+     "exact": {
+      "rate": 1.0,
+      "low": 0.6096569663469354,
+      "high": 0.9999999999999999,
+      "clips": 6
+     },
+     "wrong": 0.0,
+     "missed": 0.0
+    },
+    "synthetic code": {
+     "exact": {
+      "rate": 0.6666666666666666,
+      "low": 0.20765495512648796,
+      "high": 0.9385096847238394,
+      "clips": 3
+     },
+     "wrong": 0.3333333333333333,
+     "missed": 0.0
+    }
    },
    "10 dB": {
-    "human-spliced phone": null,
-    "synthetic all": null,
-    "synthetic phone": null,
-    "synthetic email": null,
-    "synthetic postcode": null,
-    "synthetic code": null
+    "human-spliced phone": {
+     "exact": {
+      "rate": 0.5333333333333333,
+      "low": 0.3614201328152505,
+      "high": 0.6976787277587178,
+      "clips": 30
+     },
+     "wrong": 0.1,
+     "missed": 0.36666666666666664
+    },
+    "synthetic all": {
+     "exact": {
+      "rate": 0.7333333333333333,
+      "low": 0.5555169795568831,
+      "high": 0.8581750444608938,
+      "clips": 30
+     },
+     "wrong": 0.23333333333333334,
+     "missed": 0.03333333333333333
+    },
+    "synthetic phone": {
+     "exact": {
+      "rate": 1.0,
+      "low": 0.7574992425007574,
+      "high": 1.0,
+      "clips": 12
+     },
+     "wrong": 0.0,
+     "missed": 0.0
+    },
+    "synthetic email": {
+     "exact": {
+      "rate": 0.3333333333333333,
+      "low": 0.12058159868274287,
+      "high": 0.6458026525009103,
+      "clips": 9
+     },
+     "wrong": 0.5555555555555556,
+     "missed": 0.1111111111111111
+    },
+    "synthetic postcode": {
+     "exact": {
+      "rate": 1.0,
+      "low": 0.6096569663469354,
+      "high": 0.9999999999999999,
+      "clips": 6
+     },
+     "wrong": 0.0,
+     "missed": 0.0
+    },
+    "synthetic code": {
+     "exact": {
+      "rate": 0.3333333333333333,
+      "low": 0.061490315276160556,
+      "high": 0.792345044873512,
+      "clips": 3
+     },
+     "wrong": 0.6666666666666666,
+     "missed": 0.0
+    }
    },
    "5 dB": {
-    "human-spliced phone": null,
-    "synthetic all": null,
-    "synthetic phone": null,
-    "synthetic email": null,
-    "synthetic postcode": null,
-    "synthetic code": null
+    "human-spliced phone": {
+     "exact": {
+      "rate": 0.4,
+      "low": 0.245903943260834,
+      "high": 0.5767994750172617,
+      "clips": 30
+     },
+     "wrong": 0.03333333333333333,
+     "missed": 0.5666666666666667
+    },
+    "synthetic all": {
+     "exact": {
+      "rate": 0.5666666666666667,
+      "low": 0.3919700954540873,
+      "high": 0.7262276256938489,
+      "clips": 30
+     },
+     "wrong": 0.3,
+     "missed": 0.13333333333333333
+    },
+    "synthetic phone": {
+     "exact": {
+      "rate": 0.75,
+      "low": 0.46768966087934005,
+      "high": 0.9110599603710386,
+      "clips": 12
+     },
+     "wrong": 0.16666666666666666,
+     "missed": 0.08333333333333333
+    },
+    "synthetic email": {
+     "exact": {
+      "rate": 0.3333333333333333,
+      "low": 0.12058159868274287,
+      "high": 0.6458026525009103,
+      "clips": 9
+     },
+     "wrong": 0.5555555555555556,
+     "missed": 0.1111111111111111
+    },
+    "synthetic postcode": {
+     "exact": {
+      "rate": 0.6666666666666666,
+      "low": 0.29998832134152864,
+      "high": 0.9032306674407831,
+      "clips": 6
+     },
+     "wrong": 0.0,
+     "missed": 0.3333333333333333
+    },
+    "synthetic code": {
+     "exact": {
+      "rate": 0.3333333333333333,
+      "low": 0.061490315276160556,
+      "high": 0.792345044873512,
+      "clips": 3
+     },
+     "wrong": 0.6666666666666666,
+     "missed": 0.0
+    }
    },
    "0 dB": {
-    "human-spliced phone": null,
-    "synthetic all": null,
-    "synthetic phone": null,
-    "synthetic email": null,
-    "synthetic postcode": null,
-    "synthetic code": null
+    "human-spliced phone": {
+     "exact": {
+      "rate": 0.16666666666666666,
+      "low": 0.07336434240351683,
+      "high": 0.33564705185680177,
+      "clips": 30
+     },
+     "wrong": 0.16666666666666666,
+     "missed": 0.6666666666666666
+    },
+    "synthetic all": {
+     "exact": {
+      "rate": 0.3,
+      "low": 0.16664562643958933,
+      "high": 0.4787612101166018,
+      "clips": 30
+     },
+     "wrong": 0.26666666666666666,
+     "missed": 0.43333333333333335
+    },
+    "synthetic phone": {
+     "exact": {
+      "rate": 0.4166666666666667,
+      "low": 0.19325746190524654,
+      "high": 0.6804926643446272,
+      "clips": 12
+     },
+     "wrong": 0.25,
+     "missed": 0.3333333333333333
+    },
+    "synthetic email": {
+     "exact": {
+      "rate": 0.1111111111111111,
+      "low": 0.019890371327130507,
+      "high": 0.4350062147680602,
+      "clips": 9
+     },
+     "wrong": 0.3333333333333333,
+     "missed": 0.5555555555555556
+    },
+    "synthetic postcode": {
+     "exact": {
+      "rate": 0.3333333333333333,
+      "low": 0.09676933255921683,
+      "high": 0.7000116786584712,
+      "clips": 6
+     },
+     "wrong": 0.0,
+     "missed": 0.6666666666666666
+    },
+    "synthetic code": {
+     "exact": {
+      "rate": 0.3333333333333333,
+      "low": 0.061490315276160556,
+      "high": 0.792345044873512,
+      "clips": 3
+     },
+     "wrong": 0.6666666666666666,
+     "missed": 0.0
+    }
    }
   },
   "canary": {
@@ -1930,80 +4349,188 @@
    "10 dB": {
     "human-spliced phone": {
      "exact": {
-      "rate": 0.2,
-      "low": 0.10499864973166873,
-      "high": 0.34757607381856676,
-      "clips": 40
+      "rate": 0.21666666666666667,
+      "low": 0.13122921046407016,
+      "high": 0.3362026834734252,
+      "clips": 60
      },
-     "wrong": 0.025,
-     "missed": 0.775
+     "wrong": 0.016666666666666666,
+     "missed": 0.7666666666666667
     },
     "synthetic all": {
      "exact": {
-      "rate": 0.775,
-      "low": 0.6249660359590695,
-      "high": 0.8768404674532148,
-      "clips": 40
+      "rate": 0.7666666666666667,
+      "low": 0.6456348865960799,
+      "high": 0.8556056838156894,
+      "clips": 60
      },
-     "wrong": 0.125,
+     "wrong": 0.13333333333333333,
      "missed": 0.1
     },
     "synthetic phone": {
      "exact": {
-      "rate": 0.8888888888888888,
-      "low": 0.6719975513339578,
-      "high": 0.9689811315464172,
-      "clips": 18
+      "rate": 0.9130434782608695,
+      "low": 0.7320359570190598,
+      "high": 0.9758205045927666,
+      "clips": 23
      },
      "wrong": 0.0,
-     "missed": 0.1111111111111111
+     "missed": 0.08695652173913043
     },
     "synthetic email": {
      "exact": {
-      "rate": 0.375,
-      "low": 0.13684175946152105,
-      "high": 0.6942621454161981,
-      "clips": 8
+      "rate": 0.3076923076923077,
+      "low": 0.1268049716161809,
+      "high": 0.5763111218666236,
+      "clips": 13
      },
-     "wrong": 0.375,
-     "missed": 0.25
+     "wrong": 0.38461538461538464,
+     "missed": 0.3076923076923077
     },
     "synthetic postcode": {
      "exact": {
-      "rate": 0.9,
-      "low": 0.5958436145024278,
-      "high": 0.9821242504842788,
-      "clips": 10
+      "rate": 0.9375,
+      "low": 0.7167073163197013,
+      "high": 0.9888809426916687,
+      "clips": 16
      },
-     "wrong": 0.1,
+     "wrong": 0.0625,
      "missed": 0.0
     },
     "synthetic code": {
      "exact": {
       "rate": 0.75,
-      "low": 0.3006360524426366,
-      "high": 0.9544139373553637,
-      "clips": 4
+      "low": 0.40926987910258916,
+      "high": 0.9285223111419724,
+      "clips": 8
      },
      "wrong": 0.25,
      "missed": 0.0
     }
    },
    "5 dB": {
-    "human-spliced phone": null,
-    "synthetic all": null,
-    "synthetic phone": null,
-    "synthetic email": null,
-    "synthetic postcode": null,
-    "synthetic code": null
+    "human-spliced phone": {
+     "exact": {
+      "rate": 0.1,
+      "low": 0.04664219945723587,
+      "high": 0.20149694492511044,
+      "clips": 60
+     },
+     "wrong": 0.06666666666666667,
+     "missed": 0.8333333333333334
+    },
+    "synthetic all": {
+     "exact": {
+      "rate": 0.43333333333333335,
+      "low": 0.31572200394400635,
+      "high": 0.5589678534530513,
+      "clips": 60
+     },
+     "wrong": 0.25,
+     "missed": 0.31666666666666665
+    },
+    "synthetic phone": {
+     "exact": {
+      "rate": 0.5652173913043478,
+      "low": 0.3681104930501695,
+      "high": 0.7436563166780135,
+      "clips": 23
+     },
+     "wrong": 0.08695652173913043,
+     "missed": 0.34782608695652173
+    },
+    "synthetic email": {
+     "exact": {
+      "rate": 0.15384615384615385,
+      "low": 0.04325726318273798,
+      "high": 0.4223517050863101,
+      "clips": 13
+     },
+     "wrong": 0.7692307692307693,
+     "missed": 0.07692307692307693
+    },
+    "synthetic postcode": {
+     "exact": {
+      "rate": 0.5625,
+      "low": 0.33178195606776517,
+      "high": 0.7690163666481448,
+      "clips": 16
+     },
+     "wrong": 0.0,
+     "missed": 0.4375
+    },
+    "synthetic code": {
+     "exact": {
+      "rate": 0.25,
+      "low": 0.07147768885802763,
+      "high": 0.5907301208974108,
+      "clips": 8
+     },
+     "wrong": 0.375,
+     "missed": 0.375
+    }
    },
    "0 dB": {
-    "human-spliced phone": null,
-    "synthetic all": null,
-    "synthetic phone": null,
-    "synthetic email": null,
-    "synthetic postcode": null,
-    "synthetic code": null
+    "human-spliced phone": {
+     "exact": {
+      "rate": 0.05,
+      "low": 0.01714919117914121,
+      "high": 0.13700734625099836,
+      "clips": 60
+     },
+     "wrong": 0.05,
+     "missed": 0.9
+    },
+    "synthetic all": {
+     "exact": {
+      "rate": 0.16666666666666666,
+      "low": 0.09313077201321032,
+      "high": 0.28031851497207827,
+      "clips": 60
+     },
+     "wrong": 0.18333333333333332,
+     "missed": 0.65
+    },
+    "synthetic phone": {
+     "exact": {
+      "rate": 0.21739130434782608,
+      "low": 0.09663835601719065,
+      "high": 0.4190388018273492,
+      "clips": 23
+     },
+     "wrong": 0.08695652173913043,
+     "missed": 0.6956521739130435
+    },
+    "synthetic email": {
+     "exact": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.22810184305529166,
+      "clips": 13
+     },
+     "wrong": 0.46153846153846156,
+     "missed": 0.5384615384615384
+    },
+    "synthetic postcode": {
+     "exact": {
+      "rate": 0.25,
+      "low": 0.10181901984237346,
+      "high": 0.49498768929398645,
+      "clips": 16
+     },
+     "wrong": 0.0625,
+     "missed": 0.6875
+    },
+    "synthetic code": {
+     "exact": {
+      "rate": 0.125,
+      "low": 0.022416908863296142,
+      "high": 0.47089480576986154,
+      "clips": 8
+     },
+     "wrong": 0.25,
+     "missed": 0.625
+    }
    }
   },
   "parakeet": {
@@ -3133,48 +5660,48 @@
   "clean": {
    "condition": "clean",
    "phone_slips": {
-    "digits lost": 175,
-    "digits added": 11,
-    "a digit changed": 4,
+    "digits lost": 177,
+    "digits added": 16,
+    "a digit changed": 7,
     "right digits, wrong layout": 2
    },
    "letter_swaps": {
     "Z>C": 3,
     "N>M": 1
    },
-   "email_failures": 49,
+   "email_failures": 54,
    "by_style": {
     "code/code": {
      "failed": 13,
-     "of": 40
+     "of": 43
     },
     "email/digits": {
-     "failed": 25,
-     "of": 30
+     "failed": 28,
+     "of": 34
     },
     "email/plain": {
-     "failed": 24,
-     "of": 35
+     "failed": 26,
+     "of": 40
     },
     "phone/digits": {
      "failed": 7,
-     "of": 35
+     "of": 38
     },
     "phone/double": {
      "failed": 11,
-     "of": 35
+     "of": 39
     },
     "phone/oh": {
      "failed": 5,
-     "of": 20
+     "of": 22
     },
     "phone/pairs": {
      "failed": 2,
-     "of": 25
+     "of": 28
     },
     "phone/spliced": {
-     "failed": 167,
-     "of": 300
+     "failed": 177,
+     "of": 330
     },
     "postcode/uk": {
      "failed": 16,
@@ -3182,11 +5709,11 @@
     },
     "postcode/us": {
      "failed": 13,
-     "of": 45
+     "of": 51
     }
    },
    "examples": {
-    "letters": [
+    "code or postcode": [
      {
       "engine": "whisper-base",
       "said": "The zip code is two one zero nine two.",
@@ -3220,6 +5747,12 @@
       "truth": "2665550102"
      },
      {
+      "engine": "whisper-small",
+      "said": "four one four five five five zero one three one",
+      "heard": "One, two, five, five, five, zero, one, three, one.",
+      "truth": "4145550131"
+     },
+     {
       "engine": "canary",
       "said": "three eight three five five five zero one three four",
       "heard": "three eight three five five zero one three four.",
@@ -3230,12 +5763,6 @@
       "said": "five three one five five five zero one six five",
       "heard": "West three one five five five zero one six five",
       "truth": "5315550165"
-     },
-     {
-      "engine": "zipformer",
-      "said": "three eight three five five five zero one three four",
-      "heard": "repetrude fire five five zero one three four",
-      "truth": "3835550134"
      }
     ],
     "digits added": [
@@ -3244,6 +5771,12 @@
       "said": "nine four one five five five zero one four nine",
       "heard": "941 5 5 5 5 0 1 4 9",
       "truth": "9415550149"
+     },
+     {
+      "engine": "whisper-small",
+      "said": "nine two four five five five zero one six zero",
+      "heard": "924-555-52160",
+      "truth": "9245550160"
      },
      {
       "engine": "parakeet",
@@ -3260,6 +5793,12 @@
       "truth": "riley.larsen66@example.net"
      },
      {
+      "engine": "whisper-small",
+      "said": "My email address is morgan dot okafor at example dot org.",
+      "heard": "My email address is morgan.ockhofer at example.org.",
+      "truth": "morgan.okafor@example.org"
+     },
+     {
       "engine": "canary",
       "said": "My email address is morgan dot okafor at example dot org.",
       "heard": "My email address is Morgan dot Okheffer at example dot org.",
@@ -3270,12 +5809,6 @@
       "said": "My email address is riley dot larsen six six at example dot net.",
       "heard": "My email address is riley.larson66 at example.net.",
       "truth": "riley.larsen66@example.net"
-     },
-     {
-      "engine": "zipformer",
-      "said": "My email address is riley dot larsen six six at example dot net.",
-      "heard": "my emil address is riley dot lars in six at example dot net",
-      "truth": "riley.larsen66@example.net"
      }
     ],
     "a digit changed": [
@@ -3284,6 +5817,12 @@
       "said": "two seven seven five five five zero one six three",
       "heard": "2755550163",
       "truth": "2775550163"
+     },
+     {
+      "engine": "whisper-small",
+      "said": "three eight three five five five zero one zero seven",
+      "heard": "383555210 7",
+      "truth": "3835550107"
      },
      {
       "engine": "canary",
@@ -3296,12 +5835,6 @@
       "said": "nine two four five five five zero one six zero",
       "heard": "Nine, two, four, five, five, five, two, one, six, zero.",
       "truth": "9245550160"
-     },
-     {
-      "engine": "wav2vec2",
-      "said": "eight seven five five five five zero one one one",
-      "heard": "eight seven five five five five two one one one",
-      "truth": "8755550111"
      }
     ],
     "said as double": [
@@ -3377,60 +5910,61 @@
   "10 dB": {
    "condition": "10 dB",
    "phone_slips": {
-    "digits lost": 209,
-    "digits added": 18,
-    "a digit changed": 7,
-    "right digits, wrong layout": 3
+    "digits lost": 229,
+    "digits added": 23,
+    "a digit changed": 10,
+    "right digits, wrong layout": 4
    },
    "letter_swaps": {
-    "N>M": 3,
+    "N>M": 4,
     "T>C": 2,
     "Y>I": 1,
+    "Z>D": 1,
     "N>S": 1,
     "Z>C": 1,
     "V>B": 1
    },
-   "email_failures": 51,
+   "email_failures": 61,
    "by_style": {
     "code/code": {
-     "failed": 26,
-     "of": 36
+     "failed": 29,
+     "of": 43
     },
     "email/digits": {
-     "failed": 28,
-     "of": 28
+     "failed": 34,
+     "of": 34
     },
     "email/plain": {
-     "failed": 23,
-     "of": 32
+     "failed": 27,
+     "of": 40
     },
     "phone/digits": {
      "failed": 16,
-     "of": 34
+     "of": 38
     },
     "phone/double": {
      "failed": 18,
-     "of": 33
+     "of": 39
     },
     "phone/oh": {
      "failed": 7,
-     "of": 20
+     "of": 22
     },
     "phone/pairs": {
      "failed": 5,
-     "of": 23
+     "of": 28
     },
     "phone/spliced": {
-     "failed": 191,
-     "of": 280
+     "failed": 220,
+     "of": 330
     },
     "postcode/uk": {
      "failed": 21,
-     "of": 31
+     "of": 35
     },
     "postcode/us": {
      "failed": 18,
-     "of": 43
+     "of": 51
     }
    },
    "examples": {
@@ -3440,6 +5974,12 @@
       "said": "three four seven five five five zero one five zero",
       "heard": "3, 4, 7, 5, 5, 0, 1, 5, 0",
       "truth": "3475550150"
+     },
+     {
+      "engine": "whisper-small",
+      "said": "nine two four five five five zero one six zero",
+      "heard": "9 2 4 5 5 2 1 6 0",
+      "truth": "9245550160"
      },
      {
       "engine": "canary",
@@ -3452,20 +5992,20 @@
       "said": "three six seven five five five zero one eight seven",
       "heard": "Great six, seven, five, five, five, zero, one, eight, seven.",
       "truth": "3675550187"
-     },
-     {
-      "engine": "zipformer",
-      "said": "three eight three five five five zero one three four",
-      "heard": "brill find their own three four",
-      "truth": "3835550134"
      }
     ],
-    "letters": [
+    "code or postcode": [
      {
       "engine": "whisper-base",
       "said": "The postcode is N E three, one F N.",
       "heard": "The postcode is ME-3, 1FN.",
       "truth": "NE31FN"
+     },
+     {
+      "engine": "whisper-small",
+      "said": "The confirmation code is Z five X, six U C.",
+      "heard": "The confirmation code is D5X6UC.",
+      "truth": "Z5X6UC"
      },
      {
       "engine": "canary",
@@ -3478,12 +6018,6 @@
       "said": "The confirmation code is B four V, two Q M.",
       "heard": "The confirmation code is B4B 2QM.",
       "truth": "B4V2QM"
-     },
-     {
-      "engine": "zipformer",
-      "said": "The zip code is four zero eight zero eight.",
-      "heard": "dip cote is poor zero eight hero eight",
-      "truth": "40808"
      }
     ],
     "right digits, wrong layout": [
@@ -3492,6 +6026,12 @@
       "said": "nine four one five five five zero one four nine",
       "heard": "941 5 to 5 to 5 0 1 4 9",
       "truth": "9415550149"
+     },
+     {
+      "engine": "whisper-small",
+      "said": "five eight six five five five zero one three five",
+      "heard": "5 8 left 6 5 5 5 0 1 3 5",
+      "truth": "5865550135"
      },
      {
       "engine": "parakeet",
@@ -3506,6 +6046,12 @@
       "said": "eight seven five five five five zero one one one",
       "heard": "8, 7, 5, 5, 5, 5, 0, 5, 1, 1, 1",
       "truth": "8755550111"
+     },
+     {
+      "engine": "whisper-small",
+      "said": "six three eight five five five zero one seven four",
+      "heard": "63855501744",
+      "truth": "6385550174"
      },
      {
       "engine": "canary",
@@ -3528,6 +6074,12 @@
       "truth": "riley.larsen66@example.net"
      },
      {
+      "engine": "whisper-small",
+      "said": "My email address is morgan dot okafor at example dot org.",
+      "heard": "My email address is morgan.ockheffer at example.org.",
+      "truth": "morgan.okafor@example.org"
+     },
+     {
       "engine": "canary",
       "said": "My email address is riley dot larsen six six at example dot net.",
       "heard": "My email address is Riley. Larson six six at example. net.",
@@ -3537,12 +6089,6 @@
       "engine": "parakeet",
       "said": "My email address is riley dot larsen six six at example dot net.",
       "heard": "My email address is riley.larson66 at example.net.",
-      "truth": "riley.larsen66@example.net"
-     },
-     {
-      "engine": "zipformer",
-      "said": "My email address is riley dot larsen six six at example dot net.",
-      "heard": "evil address is riley dot mars six at example dot men",
       "truth": "riley.larsen66@example.net"
      }
     ],
@@ -3604,6 +6150,12 @@
       "said": "nine two four five five five zero one six zero",
       "heard": "9, 2, 4, 5, 5, 5, 2, 1, 6, 0",
       "truth": "9245550160"
+     },
+     {
+      "engine": "whisper-small",
+      "said": "four one four five five five zero one three one",
+      "heard": "1 4 1 4 5 5 0 1 3 1",
+      "truth": "4145550131"
      },
      {
       "engine": "canary",
@@ -3874,22 +6426,66 @@
      "inserted": 0.008849557522123894,
      "replaced": 0.01415929203539823
     },
-    "clean": null,
-    "20 dB": null,
+    "clean": {
+     "wer": {
+      "rate": 0.03008849557522124,
+      "low": 0.010060109400119309,
+      "high": 0.05602835472763911,
+      "clips": 30
+     },
+     "cer": 0.011161492849668643,
+     "deleted": 0.0017699115044247787,
+     "inserted": 0.008849557522123894,
+     "replaced": 0.019469026548672566
+    },
+    "20 dB": {
+     "wer": {
+      "rate": 0.047787610619469026,
+      "low": 0.0238470533883868,
+      "high": 0.07527234267583288,
+      "clips": 30
+     },
+     "cer": 0.01709103592605511,
+     "deleted": 0.0035398230088495575,
+     "inserted": 0.008849557522123894,
+     "replaced": 0.035398230088495575
+    },
     "10 dB": {
      "wer": {
-      "rate": 0.11416490486257928,
-      "low": 0.07931882404992653,
-      "high": 0.1547143345042935,
-      "clips": 50
+      "rate": 0.1168141592920354,
+      "low": 0.06835898365362934,
+      "high": 0.1736129385964912,
+      "clips": 30
      },
-     "cer": 0.057747636662556515,
-     "deleted": 0.010570824524312896,
-     "inserted": 0.026427061310782242,
-     "replaced": 0.07716701902748414
+     "cer": 0.0572026508545518,
+     "deleted": 0.010619469026548672,
+     "inserted": 0.03008849557522124,
+     "replaced": 0.07610619469026549
     },
-    "5 dB": null,
-    "0 dB": null
+    "5 dB": {
+     "wer": {
+      "rate": 0.21238938053097345,
+      "low": 0.14866138497652584,
+      "high": 0.284454391461149,
+      "clips": 30
+     },
+     "cer": 0.12207882804325078,
+     "deleted": 0.01592920353982301,
+     "inserted": 0.03008849557522124,
+     "replaced": 0.1663716814159292
+    },
+    "0 dB": {
+     "wer": {
+      "rate": 0.44424778761061945,
+      "low": 0.3555844170108075,
+      "high": 0.5377361999702425,
+      "clips": 30
+     },
+     "cer": 0.30275549354726194,
+     "deleted": 0.07256637168141593,
+     "inserted": 0.061946902654867256,
+     "replaced": 0.30973451327433627
+    }
    },
    "accent": {
     "wideband": {
@@ -3904,41 +6500,140 @@
      "inserted": 0.014577259475218658,
      "replaced": 0.11370262390670553
     },
-    "clean": null,
-    "20 dB": null,
-    "10 dB": {
+    "clean": {
      "wer": {
-      "rate": 0.5625,
-      "low": 0.4930441772374912,
-      "high": 0.6291415282298799,
+      "rate": 0.33819241982507287,
+      "low": 0.2597392905601861,
+      "high": 0.4187651209677419,
       "clips": 20
      },
-     "cer": 0.40694789081885857,
-     "deleted": 0.18287037037037038,
-     "inserted": 0.05092592592592592,
-     "replaced": 0.3287037037037037
+     "cer": 0.2850877192982456,
+     "deleted": 0.22448979591836735,
+     "inserted": 0.014577259475218658,
+     "replaced": 0.09912536443148688
     },
-    "5 dB": null,
-    "0 dB": null
+    "20 dB": {
+     "wer": {
+      "rate": 0.3965014577259475,
+      "low": 0.31404895686353557,
+      "high": 0.4758631076028251,
+      "clips": 20
+     },
+     "cer": 0.3157894736842105,
+     "deleted": 0.18950437317784258,
+     "inserted": 0.029154518950437316,
+     "replaced": 0.17784256559766765
+    },
+    "10 dB": {
+     "wer": {
+      "rate": 0.5947521865889213,
+      "low": 0.5174711511398818,
+      "high": 0.6754385964912281,
+      "clips": 20
+     },
+     "cer": 0.4649122807017544,
+     "deleted": 0.24489795918367346,
+     "inserted": 0.043731778425655975,
+     "replaced": 0.30612244897959184
+    },
+    "5 dB": {
+     "wer": {
+      "rate": 0.8483965014577259,
+      "low": 0.6096231219760632,
+      "high": 1.2782000828500413,
+      "clips": 20
+     },
+     "cer": 0.6697994987468672,
+     "deleted": 0.3236151603498542,
+     "inserted": 0.19825072886297376,
+     "replaced": 0.32653061224489793
+    },
+    "0 dB": {
+     "wer": {
+      "rate": 1.1982507288629738,
+      "low": 0.7874933510638298,
+      "high": 1.9606475128644938,
+      "clips": 20
+     },
+     "cer": 0.968671679197995,
+     "deleted": 0.49271137026239065,
+     "inserted": 0.39067055393586003,
+     "replaced": 0.31486880466472306
+    }
    },
    "alnum": {
     "wideband": {
      "wer": {
-      "rate": 0.013100436681222707,
-      "low": 0.0,
-      "high": 0.027275840597758387,
-      "clips": 20
+      "rate": 0.3567073170731707,
+      "low": 0.012138687187068842,
+      "high": 1.0576369012850466,
+      "clips": 60
      },
-     "cer": 0.01468189233278956,
-     "deleted": 0.004366812227074236,
-     "inserted": 0.004366812227074236,
-     "replaced": 0.004366812227074236
+     "cer": 0.2536986301369863,
+     "deleted": 0.004573170731707317,
+     "inserted": 0.32926829268292684,
+     "replaced": 0.022865853658536585
     },
-    "clean": null,
-    "20 dB": null,
-    "10 dB": null,
-    "5 dB": null,
-    "0 dB": null
+    "clean": {
+     "wer": {
+      "rate": 0.5396341463414634,
+      "low": 0.03532755590997946,
+      "high": 1.3763981006933974,
+      "clips": 60
+     },
+     "cer": 0.3715068493150685,
+     "deleted": 0.012195121951219513,
+     "inserted": 0.49085365853658536,
+     "replaced": 0.036585365853658534
+    },
+    "20 dB": {
+     "wer": {
+      "rate": 0.2301829268292683,
+      "low": 0.05015197568389058,
+      "high": 0.5752432994990373,
+      "clips": 60
+     },
+     "cer": 0.14849315068493152,
+     "deleted": 0.01676829268292683,
+     "inserted": 0.17530487804878048,
+     "replaced": 0.038109756097560975
+    },
+    "10 dB": {
+     "wer": {
+      "rate": 0.06707317073170732,
+      "low": 0.048118166595528124,
+      "high": 0.08520498241185788,
+      "clips": 60
+     },
+     "cer": 0.0410958904109589,
+     "deleted": 0.010670731707317074,
+     "inserted": 0.022865853658536585,
+     "replaced": 0.03353658536585366
+    },
+    "5 dB": {
+     "wer": {
+      "rate": 0.125,
+      "low": 0.09657215150618119,
+      "high": 0.1533830450024768,
+      "clips": 60
+     },
+     "cer": 0.08109589041095891,
+     "deleted": 0.025914634146341462,
+     "inserted": 0.028963414634146343,
+     "replaced": 0.0701219512195122
+    },
+    "0 dB": {
+     "wer": {
+      "rate": 0.7911585365853658,
+      "low": 0.3262510871978978,
+      "high": 1.3539252490598388,
+      "clips": 60
+     },
+     "cer": 0.6071232876712329,
+     "deleted": 0.11432926829268293,
+     "inserted": 0.5121951219512195,
+     "replaced": 0.16463414634146342
+    }
    }
   },
   "canary": {
@@ -3969,15 +6664,15 @@
     },
     "20 dB": {
      "wer": {
-      "rate": 0.024875621890547265,
-      "low": 0.011884550084889643,
-      "high": 0.040854883148487425,
-      "clips": 30
+      "rate": 0.02959830866807611,
+      "low": 0.01770600765122196,
+      "high": 0.04390899989143677,
+      "clips": 50
      },
-     "cer": 0.00999000999000999,
-     "deleted": 0.0,
-     "inserted": 0.004975124378109453,
-     "replaced": 0.01990049751243781
+     "cer": 0.011302918207973694,
+     "deleted": 0.0010570824524312897,
+     "inserted": 0.004228329809725159,
+     "replaced": 0.024312896405919663
     },
     "10 dB": {
      "wer": {
@@ -3991,8 +6686,30 @@
      "inserted": 0.008456659619450317,
      "replaced": 0.06976744186046512
     },
-    "5 dB": null,
-    "0 dB": null
+    "5 dB": {
+     "wer": {
+      "rate": 0.3128964059196617,
+      "low": 0.23506714455552238,
+      "high": 0.3997864184008762,
+      "clips": 50
+     },
+     "cer": 0.23468968351829017,
+     "deleted": 0.14059196617336153,
+     "inserted": 0.017970401691331923,
+     "replaced": 0.1543340380549683
+    },
+    "0 dB": {
+     "wer": {
+      "rate": 0.7367864693446089,
+      "low": 0.5567052549427679,
+      "high": 1.0048851202969526,
+      "clips": 50
+     },
+     "cer": 0.6210439786272092,
+     "deleted": 0.3763213530655391,
+     "inserted": 0.12050739957716702,
+     "replaced": 0.23995771670190275
+    }
    },
    "accent": {
     "wideband": {
@@ -4021,15 +6738,15 @@
     },
     "20 dB": {
      "wer": {
-      "rate": 0.27872340425531916,
-      "low": 0.2211340369874922,
-      "high": 0.3411615007100577,
-      "clips": 30
+      "rate": 0.3802660753880266,
+      "low": 0.29288279410045265,
+      "high": 0.4764980055497745,
+      "clips": 50
      },
-     "cer": 0.1957018747142204,
-     "deleted": 0.07021276595744681,
-     "inserted": 0.023404255319148935,
-     "replaced": 0.1851063829787234
+     "cer": 0.30747263207996195,
+     "deleted": 0.1951219512195122,
+     "inserted": 0.022172949002217297,
+     "replaced": 0.1629711751662971
     },
     "10 dB": {
      "wer": {
@@ -4043,8 +6760,30 @@
      "inserted": 0.043237250554323724,
      "replaced": 0.18625277161862527
     },
-    "5 dB": null,
-    "0 dB": null
+    "5 dB": {
+     "wer": {
+      "rate": 0.8813747228381374,
+      "low": 0.7157572267617158,
+      "high": 1.114114920892828,
+      "clips": 50
+     },
+     "cer": 0.8776772965254641,
+     "deleted": 0.5099778270509978,
+     "inserted": 0.1541019955654102,
+     "replaced": 0.21729490022172948
+    },
+    "0 dB": {
+     "wer": {
+      "rate": 1.1008869179600886,
+      "low": 0.912484622899542,
+      "high": 1.3786475939119731,
+      "clips": 50
+     },
+     "cer": 1.1130414088529272,
+     "deleted": 0.6895787139689579,
+     "inserted": 0.20953436807095344,
+     "replaced": 0.2017738359201774
+    }
    },
    "alnum": {
     "wideband": {
@@ -4085,18 +6824,40 @@
     },
     "10 dB": {
      "wer": {
-      "rate": 0.45506912442396313,
-      "low": 0.08799748858447488,
-      "high": 1.1574243112844254,
-      "clips": 80
+      "rate": 0.3346364347146208,
+      "low": 0.08553538865001677,
+      "high": 0.8211231042820133,
+      "clips": 120
      },
-     "cer": 0.3774551665243382,
-     "deleted": 0.08525345622119816,
-     "inserted": 0.33064516129032256,
-     "replaced": 0.03917050691244239
+     "cer": 0.27088100686498856,
+     "deleted": 0.07505863956215794,
+     "inserted": 0.22673964034401878,
+     "replaced": 0.0328381548084441
     },
-    "5 dB": null,
-    "0 dB": null
+    "5 dB": {
+     "wer": {
+      "rate": 1.1266614542611415,
+      "low": 0.46956078083407277,
+      "high": 1.9763029854111986,
+      "clips": 120
+     },
+     "cer": 0.8844393592677345,
+     "deleted": 0.13291634089132134,
+     "inserted": 0.8850664581704457,
+     "replaced": 0.10867865519937452
+    },
+    "0 dB": {
+     "wer": {
+      "rate": 1.3799843627834245,
+      "low": 0.8247198928260182,
+      "high": 2.0450063229543636,
+      "clips": 120
+     },
+     "cer": 1.3875858123569793,
+     "deleted": 0.30414386239249414,
+     "inserted": 0.8772478498827209,
+     "replaced": 0.19859265050820954
+    }
    }
   },
   "parakeet": {
@@ -4837,18 +7598,61 @@
   },
   "whisper-small": {
    "wideband": {
-    "stuck": 0,
-    "of": 70,
-    "wer": 0.08443271767810026,
-    "wer_without": 0.08443271767810026,
-    "example": null
+    "stuck": 1,
+    "of": 110,
+    "wer": 0.20907928388746802,
+    "wer_without": 0.0694980694980695,
+    "example": {
+     "said": "five seven three five five five zero one seven three",
+     "heard": "5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 ..."
+    }
+   },
+   "clean": {
+    "stuck": 2,
+    "of": 110,
+    "wer": 0.31138107416879796,
+    "wer_without": 0.10686528497409327,
+    "example": {
+     "said": "five seven three five five five zero one seven three",
+     "heard": "5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 ..."
+    }
+   },
+   "20 dB": {
+    "stuck": 1,
+    "of": 110,
+    "wer": 0.20076726342711,
+    "wer_without": 0.13384813384813385,
+    "example": {
+     "said": "five three one five five five zero one six five",
+     "heard": "Five, six, five, six, five, six, five, six, five, six, five, six, five, six, five, six, fi..."
+    }
    },
    "10 dB": {
     "stuck": 0,
-    "of": 70,
-    "wer": 0.25471698113207547,
-    "wer_without": 0.25471698113207547,
+    "of": 110,
+    "wer": 0.20076726342711,
+    "wer_without": 0.20076726342711,
     "example": null
+   },
+   "5 dB": {
+    "stuck": 1,
+    "of": 110,
+    "wer": 0.31521739130434784,
+    "wer_without": 0.27681438664097624,
+    "example": {
+     "said": "YEAH YOU DEFINITELY NEED ONE OF THOSE",
+     "heard": "We're going to be doing a little bit of a little bit of a little bit of a little bit of a ..."
+    }
+   },
+   "0 dB": {
+    "stuck": 4,
+    "of": 110,
+    "wer": 0.7551150895140665,
+    "wer_without": 0.47984137475214805,
+    "example": {
+     "said": "I HAVEN'T WATCHED LALALAND IT IT WAS SO HYPED AND UGH I DON'T LIKE WATCHING MOVIES THAT ARE HYPED",
+     "heard": "I don't think so. I don't think so. I don't think so. I don't think so. I don't think so. ..."
+    }
    }
   },
   "canary": {
@@ -4868,18 +7672,38 @@
    },
    "20 dB": {
     "stuck": 0,
-    "of": 180,
-    "wer": 0.09226190476190477,
-    "wer_without": 0.09226190476190477,
+    "of": 220,
+    "wer": 0.14134953629677008,
+    "wer_without": 0.14134953629677008,
     "example": null
    },
    "10 dB": {
     "stuck": 2,
-    "of": 180,
-    "wer": 0.3626656848306333,
-    "wer_without": 0.24638218923933208,
+    "of": 220,
+    "wer": 0.32555164694595456,
+    "wer_without": 0.2244043786220219,
     "example": {
      "said": "seven seven one five five five zero one one zero",
+     "heard": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000..."
+    }
+   },
+   "5 dB": {
+    "stuck": 9,
+    "of": 220,
+    "wer": 0.8097217780620403,
+    "wer_without": 0.40772532188841204,
+    "example": {
+     "said": "nine three seven five five five zero one three six",
+     "heard": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000..."
+    }
+   },
+   "0 dB": {
+    "stuck": 16,
+    "of": 220,
+    "wer": 1.104892868564119,
+    "wer_without": 0.6605191256830601,
+    "example": {
+     "said": "two five one five five five zero one three one",
      "heard": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000..."
     }
    }
@@ -5014,6 +7838,704 @@
     "wer": 0.9827310521266389,
     "wer_without": 0.9827310521266389,
     "example": null
+   }
+  }
+ },
+ "verification": {
+  "both wide": {
+   "eer": 0.011989428900918205,
+   "threshold": 0.40079301595687866,
+   "at_wide_threshold": {
+    "threshold": 0.40079301595687866,
+    "turned_away": 0.012004466778336125,
+    "let_in": 0.011974391023500338
+   },
+   "same_pairs": 3582,
+   "different_pairs": 314421,
+   "same_mean": 0.7689400911331177,
+   "different_mean": 0.11936061829328537,
+   "histogram": {
+    "edges": [
+     -0.4,
+     -0.38,
+     -0.36,
+     -0.34,
+     -0.32,
+     -0.3,
+     -0.28,
+     -0.26,
+     -0.24,
+     -0.22,
+     -0.2,
+     -0.18,
+     -0.16,
+     -0.14,
+     -0.12,
+     -0.1,
+     -0.08,
+     -0.06,
+     -0.04,
+     -0.02,
+     0.0,
+     0.02,
+     0.04,
+     0.06,
+     0.08,
+     0.1,
+     0.12,
+     0.14,
+     0.16,
+     0.18,
+     0.2,
+     0.22,
+     0.24,
+     0.26,
+     0.28,
+     0.3,
+     0.32,
+     0.34,
+     0.36,
+     0.38,
+     0.4,
+     0.42,
+     0.44,
+     0.46,
+     0.48,
+     0.5,
+     0.52,
+     0.54,
+     0.56,
+     0.58,
+     0.6,
+     0.62,
+     0.64,
+     0.66,
+     0.68,
+     0.7,
+     0.72,
+     0.74,
+     0.76,
+     0.78,
+     0.8,
+     0.82,
+     0.84,
+     0.86,
+     0.88,
+     0.9,
+     0.92,
+     0.94,
+     0.96,
+     0.98,
+     1.0
+    ],
+    "same": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.00028,
+     0.00112,
+     0.00112,
+     0.00084,
+     0.00084,
+     0.00112,
+     0.0014,
+     0.0,
+     0.00112,
+     0.00056,
+     0.00168,
+     0.00168,
+     0.00251,
+     0.00168,
+     0.00168,
+     0.00168,
+     0.00419,
+     0.00279,
+     0.00363,
+     0.0053,
+     0.00698,
+     0.00754,
+     0.01508,
+     0.01508,
+     0.02373,
+     0.02764,
+     0.04132,
+     0.05193,
+     0.06393,
+     0.08934,
+     0.09101,
+     0.11139,
+     0.09827,
+     0.09604,
+     0.08822,
+     0.06728,
+     0.04216,
+     0.02233,
+     0.00558,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1e-05,
+     1e-05,
+     4e-05,
+     0.00015,
+     0.00021,
+     0.00058,
+     0.00118,
+     0.00219,
+     0.00392,
+     0.00646,
+     0.01051,
+     0.01577,
+     0.02187,
+     0.02925,
+     0.03897,
+     0.04868,
+     0.05839,
+     0.06677,
+     0.07351,
+     0.07742,
+     0.07682,
+     0.07407,
+     0.06721,
+     0.05948,
+     0.05007,
+     0.04218,
+     0.03482,
+     0.02814,
+     0.02439,
+     0.02072,
+     0.01689,
+     0.01332,
+     0.0103,
+     0.00784,
+     0.00572,
+     0.00412,
+     0.00298,
+     0.00201,
+     0.0012,
+     0.00085,
+     0.00043,
+     0.00031,
+     0.00017,
+     5e-05,
+     3e-05,
+     2e-05,
+     1e-05,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "both phone": {
+   "eer": 0.03880489839458544,
+   "threshold": 0.5195406675338745,
+   "at_wide_threshold": {
+    "threshold": 0.40079301595687866,
+    "turned_away": 0.010329424902289224,
+    "let_in": 0.15644629334554624
+   },
+   "same_pairs": 3582,
+   "different_pairs": 314421,
+   "same_mean": 0.7424174547195435,
+   "different_mean": 0.23836855590343475,
+   "histogram": {
+    "edges": [
+     -0.4,
+     -0.38,
+     -0.36,
+     -0.34,
+     -0.32,
+     -0.3,
+     -0.28,
+     -0.26,
+     -0.24,
+     -0.22,
+     -0.2,
+     -0.18,
+     -0.16,
+     -0.14,
+     -0.12,
+     -0.1,
+     -0.08,
+     -0.06,
+     -0.04,
+     -0.02,
+     0.0,
+     0.02,
+     0.04,
+     0.06,
+     0.08,
+     0.1,
+     0.12,
+     0.14,
+     0.16,
+     0.18,
+     0.2,
+     0.22,
+     0.24,
+     0.26,
+     0.28,
+     0.3,
+     0.32,
+     0.34,
+     0.36,
+     0.38,
+     0.4,
+     0.42,
+     0.44,
+     0.46,
+     0.48,
+     0.5,
+     0.52,
+     0.54,
+     0.56,
+     0.58,
+     0.6,
+     0.62,
+     0.64,
+     0.66,
+     0.68,
+     0.7,
+     0.72,
+     0.74,
+     0.76,
+     0.78,
+     0.8,
+     0.82,
+     0.84,
+     0.86,
+     0.88,
+     0.9,
+     0.92,
+     0.94,
+     0.96,
+     0.98,
+     1.0
+    ],
+    "same": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.00028,
+     0.0,
+     0.00056,
+     0.00084,
+     0.00028,
+     0.00028,
+     0.00112,
+     0.00112,
+     0.00084,
+     0.00168,
+     0.00223,
+     0.00112,
+     0.0014,
+     0.00335,
+     0.00447,
+     0.00558,
+     0.00503,
+     0.00865,
+     0.0081,
+     0.01005,
+     0.01061,
+     0.01591,
+     0.02205,
+     0.02568,
+     0.02652,
+     0.04467,
+     0.05528,
+     0.06337,
+     0.08124,
+     0.09129,
+     0.10525,
+     0.10246,
+     0.08375,
+     0.08459,
+     0.06309,
+     0.04355,
+     0.01619,
+     0.00726,
+     0.00028,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1e-05,
+     5e-05,
+     0.00014,
+     0.00043,
+     0.00085,
+     0.00192,
+     0.00349,
+     0.00598,
+     0.00973,
+     0.01467,
+     0.02035,
+     0.02813,
+     0.03653,
+     0.04435,
+     0.05114,
+     0.05675,
+     0.06072,
+     0.06194,
+     0.05964,
+     0.05577,
+     0.05076,
+     0.04559,
+     0.04096,
+     0.03773,
+     0.03435,
+     0.0333,
+     0.0309,
+     0.02882,
+     0.02733,
+     0.026,
+     0.02377,
+     0.02138,
+     0.01841,
+     0.0162,
+     0.01341,
+     0.01101,
+     0.00856,
+     0.0062,
+     0.00476,
+     0.00318,
+     0.00209,
+     0.00148,
+     0.00075,
+     0.00031,
+     9e-05,
+     4e-05,
+     2e-05,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "enrolled wide, test phone": {
+   "eer": 0.03712932910737411,
+   "threshold": 0.2791127860546112,
+   "at_wide_threshold": {
+    "threshold": 0.40079301595687866,
+    "turned_away": 0.2403685092127303,
+    "let_in": 0.002677938178429558
+   },
+   "same_pairs": 3582,
+   "different_pairs": 314421,
+   "same_mean": 0.4662579596042633,
+   "different_mean": 0.07915417850017548,
+   "histogram": {
+    "edges": [
+     -0.4,
+     -0.38,
+     -0.36,
+     -0.34,
+     -0.32,
+     -0.3,
+     -0.28,
+     -0.26,
+     -0.24,
+     -0.22,
+     -0.2,
+     -0.18,
+     -0.16,
+     -0.14,
+     -0.12,
+     -0.1,
+     -0.08,
+     -0.06,
+     -0.04,
+     -0.02,
+     0.0,
+     0.02,
+     0.04,
+     0.06,
+     0.08,
+     0.1,
+     0.12,
+     0.14,
+     0.16,
+     0.18,
+     0.2,
+     0.22,
+     0.24,
+     0.26,
+     0.28,
+     0.3,
+     0.32,
+     0.34,
+     0.36,
+     0.38,
+     0.4,
+     0.42,
+     0.44,
+     0.46,
+     0.48,
+     0.5,
+     0.52,
+     0.54,
+     0.56,
+     0.58,
+     0.6,
+     0.62,
+     0.64,
+     0.66,
+     0.68,
+     0.7,
+     0.72,
+     0.74,
+     0.76,
+     0.78,
+     0.8,
+     0.82,
+     0.84,
+     0.86,
+     0.88,
+     0.9,
+     0.92,
+     0.94,
+     0.96,
+     0.98,
+     1.0
+    ],
+    "same": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.00028,
+     0.00028,
+     0.00056,
+     0.00028,
+     0.00195,
+     0.0014,
+     0.00168,
+     0.00251,
+     0.00307,
+     0.00419,
+     0.00307,
+     0.00949,
+     0.00865,
+     0.01731,
+     0.02038,
+     0.03071,
+     0.03936,
+     0.04439,
+     0.04913,
+     0.05918,
+     0.06114,
+     0.0737,
+     0.08571,
+     0.0885,
+     0.08347,
+     0.07286,
+     0.06365,
+     0.06002,
+     0.04188,
+     0.03183,
+     0.02233,
+     0.0081,
+     0.00475,
+     0.00363,
+     0.00056,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "different": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1e-05,
+     4e-05,
+     0.00011,
+     0.00034,
+     0.00065,
+     0.00127,
+     0.00246,
+     0.00432,
+     0.00728,
+     0.01149,
+     0.01769,
+     0.02611,
+     0.03705,
+     0.04887,
+     0.06044,
+     0.0701,
+     0.0783,
+     0.08138,
+     0.08268,
+     0.0787,
+     0.07241,
+     0.06409,
+     0.05451,
+     0.04425,
+     0.03602,
+     0.02862,
+     0.0231,
+     0.01761,
+     0.01348,
+     0.01065,
+     0.00836,
+     0.00591,
+     0.00428,
+     0.00269,
+     0.002,
+     0.00117,
+     0.00079,
+     0.00043,
+     0.00022,
+     9e-05,
+     3e-05,
+     1e-05,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
    }
   }
  },

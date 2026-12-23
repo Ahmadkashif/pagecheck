@@ -135,4 +135,6 @@ def load(engine: str, set_name: str, condition: str, front: str = "none"):
     import pandas as pd
 
     parts = sorted(Shard(engine, set_name, condition, front, 0).path.parent.glob("part-*.parquet"))
+    if engine == HALF_ENGINE:            # a few extra pieces ran before the half was drawn: leave them out
+        parts = [p for p in parts if int(p.stem[-3:]) in half_parts(set_name)]
     return pd.concat([pd.read_parquet(p) for p in parts], ignore_index=True) if parts else None

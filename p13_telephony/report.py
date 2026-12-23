@@ -8,6 +8,7 @@ README is read from the one file written here, so none can drift.
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from functools import lru_cache
 
@@ -25,6 +26,7 @@ ABLATION_ENGINES = ("whisper-base", "parakeet")
 VOICE_KINDS = ("human-spliced", "synthetic")
 SPOKEN_CONDITIONS = tuple(condition_name(s) for s in SNRS_DB)
 EXAMPLES = 4
+TEN_DIGITS = re.compile(r"(?<![\w.])\(?(\d{3})\)?[ -]?(\d{3})[ -]?(\d{4})(?![\w.])")
 LOOP_SHOWN = 90                     # characters of a runaway transcript to keep
 
 
@@ -174,6 +176,11 @@ def letter_swaps(truth: str, heard: str) -> list[str]:
     return [f"{a}>{b}" for a, b in zip(truth, heard) if a != b and a.isalpha()] if len(truth) == len(heard) else []
 
 
+def could_be_real(text: str) -> bool:
+    """A misheard made-up number can turn into one somebody owns. Those are counted, never shown."""
+    return any(m[1] != "555" or not m[2].startswith("01") for m in TEN_DIGITS.findall(text))
+
+
 # [S18] failure categories, counted over every engine
 def failures(condition: str = "clean", engines=tuple(ENGINES)) -> dict:
     """Counts and a few examples per category, on the alphanumeric set."""
@@ -184,7 +191,7 @@ def failures(condition: str = "clean", engines=tuple(ENGINES)) -> dict:
 
     def note(category: str, engine: str, row: dict) -> None:
         shown = examples.setdefault(category, [])
-        if len(shown) < EXAMPLES and engine not in {e["engine"] for e in shown}:
+        if len(shown) < EXAMPLES and not could_be_real(row["heard"]) and engine not in {e["engine"] for e in shown}:
             shown.append({"engine": engine, "said": row["text"], "heard": row["heard"], "truth": row["value"]})
 
     for engine in engines:
@@ -207,7 +214,7 @@ def failures(condition: str = "clean", engines=tuple(ENGINES)) -> dict:
             else:
                 swapped = letter_swaps(row["value"], spelled(row["heard"]))
                 swaps.update(swapped)
-                note("letters", engine, row)
+                note("code or postcode", engine, row)
     return {"condition": condition, "phone_slips": dict(slips.most_common()), "letter_swaps": dict(swaps.most_common(12)),
             "email_failures": sum(emails.values()),
             "by_style": {g: {"failed": by_style[g], "of": totals[g]} for g in sorted(totals)}, "examples": examples}

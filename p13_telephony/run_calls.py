@@ -11,7 +11,7 @@ from p13_telephony.calls.scripts import load_calls
 from p13_telephony.calls.verdict import FAIL, WITHIN_MIN
 from p13_telephony.engines import ENGINES
 from p13_telephony.metrics import rate_with_interval, share_with_interval
-from p13_telephony.report import percent, print_table, save, with_interval
+from p13_telephony.report import against_best, percent, print_table, save, with_interval
 
 TRUE_TRANSCRIPT = "true transcript"
 STALE_ROSTER_DAYS = 2           # an outdated list still shows the person before the last change
@@ -68,6 +68,14 @@ def score_rows(rows: list[dict]) -> dict:
             "false_alarms": sum(f and not t for f, t in zip(found_fail, true_fail))}
 
 
+def compare_engines(tables: dict[str, list[dict]]) -> dict:
+    """Each engine minus the best one, call by call."""
+    tests = {"callback": lambda r: r["callback"] == r["true_callback"], "verdict": lambda r: r["agrees"]}
+    totals = {r["id"]: 1.0 for rows in tables.values() for r in rows}
+    return {name: against_best({e: {r["id"]: float(test(r)) for r in rows} for e, rows in tables.items()}, totals, more_is_better=True)
+            for name, test in tests.items()}
+
+
 def baseline(rows: list[dict]) -> dict:
     """Pass every call, which is what a greeting score does."""
     return {"agrees": share_with_interval([r["true_result"] != FAIL for r in rows]),
@@ -113,7 +121,7 @@ def print_qa(rows: list[dict], show: int | None = None) -> None:
 
 def run_score_calls(args) -> None:
     """Every engine and condition beside the two yardsticks. Saves the headline numbers."""
-    result, sheet = {}, []
+    result, sheet, right = {}, [], {}
     oracle = judge_all(TRUE_TRANSCRIPT, "clean", args.within_min)
     result[TRUE_TRANSCRIPT] = {"script": score_rows(oracle)}
     result["pass every call"] = {"any": baseline(oracle)}
@@ -122,9 +130,11 @@ def run_score_calls(args) -> None:
             rows = judge_all(engine, condition, args.within_min)
             if rows:
                 result.setdefault(engine, {})[condition] = score_rows(rows)
+                right.setdefault(condition, {})[engine] = rows
                 heard = analytics.heard_calls(engine, condition)
                 result[engine][condition]["der"] = rate_with_interval([h["der"] * h["speech_s"] for h in heard.values()], [h["speech_s"] for h in heard.values()])
-    save("calls", {"within_min": args.within_min, "scores": result})
+    paired = {condition: compare_engines(tables) for condition, tables in right.items()}
+    save("calls", {"within_min": args.within_min, "scores": result, "paired": paired})
     base = result["pass every call"]["any"]
     sheet.append(["pass every call", "-", "-", with_interval(base["agrees"]), f"0 of {base['bad_calls']}", 0, "-"])
     for name, cells in result.items():

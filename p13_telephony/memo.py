@@ -16,17 +16,11 @@ from p13_telephony.report import read_results, with_interval
 NOTES_FILE = OUTPUT_DIR / "memo.md"
 
 
-def best(scores: dict[str, dict]) -> tuple[str, list[str]]:
-    """Highest rate, and everyone whose interval reaches that rate."""
-    top = max(scores, key=lambda e: scores[e]["rate"])
-    return top, [e for e in scores if e != top and scores[e]["high"] >= scores[top]["rate"]]
-
-
-def pick_line(purpose: str, scores: dict[str, dict]) -> str:
-    top, close = best(scores)
-    others = ", ".join(ENGINES[e].label for e in close)
-    return (f"| {purpose} | {ENGINES[top].label} | {with_interval(scores[top])} | "
-            f"{others or 'nobody'} |")
+def pick_line(purpose: str, scores: dict[str, dict], paired: dict) -> str:
+    """The highest score, and every engine whose clip by clip difference from it is unclear."""
+    top = paired["best"]
+    close = ", ".join(ENGINES[e].label for e, d in paired["difference"].items() if not d["clear"])
+    return f"| {purpose} | {ENGINES[top].label} | {with_interval(scores[top])} | {close or 'nobody'} |"
 
 
 def failure_lines(examples: dict) -> list[str]:
@@ -41,16 +35,18 @@ def failure_lines(examples: dict) -> list[str]:
 def write_memo(results: dict, latency: dict) -> str:
     calls, entities, grid = results["calls"]["scores"], results["entities"], results["grid"]
     noisy = HEADLINE_CONDITION
+    paired = {**results["comparisons"][noisy], **results["calls"]["paired"][noisy]}
     numbers = {e: calls[e][noisy]["callback_exact"] for e in ENGINES}
     spelled = {e: entities[e][noisy]["synthetic all"]["exact"] for e in ENGINES}
     human = {e: entities[e][noisy]["human-spliced phone"]["exact"] for e in ENGINES}
     words = {e: {k: 1 - grid[e]["accent"][noisy]["wer"][j] for k, j in (("rate", "rate"), ("low", "high"), ("high", "low"))} for e in ENGINES}
     lines = ["# Memo: which speech engine should an answering service use?", "",
              f"All figures: 8 kHz phone audio at {noisy} of noise, percent with 95% intervals. Scripted and public clips, not your calls.", "",
-             "| What you need | Highest score | Its score | Also within reach of it |", "|---|---|---|---|",
-             pick_line("Callback number in a call", numbers), pick_line("Digits read by many people", human),
-             pick_line("Emails, codes, postcodes (synthetic voices)", spelled), pick_line("Words, accented speech (100 minus WER)", words), "",
-             "\"Within reach\" means the engine's interval contains the top score. Those engines are not shown to be worse.", "",
+             "| What you need | Highest score | Its score | Not clearly worse |", "|---|---|---|---|",
+             pick_line("Callback number in a call", numbers, paired["callback"]), pick_line("Digits read by many people", human, paired["exact, human-spliced"]),
+             pick_line("Emails, codes, postcodes (synthetic voices)", spelled, paired["exact, synthetic"]), pick_line("Words, accented speech (100 minus WER)", words, paired["WER, accent"]), "",
+             "\"Not clearly worse\": the difference from the top engine, taken clip by clip, has an interval that touches zero.",
+             "Whisper small.en heard a fixed half of the clips outside the calls, and is compared on that half.", "",
              "## Speed on one CPU thread", "", "| Engine | Times real time | Wait after the caller stops, median |", "|---|---|---|",
              *(f"| {ENGINES[e].label} | {latency[e]['rtfx']:.1f} | {latency[e]['wait_p50_s']:.2f} s |" for e in ENGINES), "",
              f"Only the streaming Zipformer writes while the caller talks: first words after {latency['zipformer_stream']['first_partial_s']:.2f} s.",

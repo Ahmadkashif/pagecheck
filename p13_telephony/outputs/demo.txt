@@ -1,0 +1,73 @@
+
+== 1. What a quality form sees ==
+greeting used: yes    name taken: yes    number read back: yes    polite close: yes    score: 100 of 100
+The form has no line for: did anybody get paged? Every name, number and call here is invented.
+
+== 2. One call, live, 10 dB of noise on the line ==
+would play: call-test-21, 34 s, synthetic voices
+   0.0 s  operator  Thank you for calling Little Acorn Animal Clinic. How can I help you?
+   5.0 s  caller    Hi, this is Casey Rays. The mayor has been in labor for hours and the foal isn't coming.
+  11.7 s  operator  Thank you. What is the best number to reach you?
+  15.0 s  caller    My number is 708-555-0116.
+  20.3 s  operator  Let me read that back. 708-555-0116. Is that right?
+  27.5 s  caller    That's correct, thank you.
+  30.0 s  operator  Thank you. We'll pass your message on. Goodbye.
+Parakeet TDT 0.6B v2 int8, who and what in 12 s including loading
+
+== 3. Urgent or routine? ==
+URGENT   because of: birth
+callback number heard: 708-555-0116, passed on: 708-555-0116, same
+
+== 4. The join: paging log and roster ==
+call started      Sat 23:20
+on call then      Drew, 972-555-0172, from Sat 18:00 to Sun 18:00
+page sent         Sat 23:24, 5 min later, to Alex, 372-555-0146: NOT the current number
+verdict: FAIL, paged an old number
+
+== 5. The QA table: every call, paged within 15 minutes at the current number? ==
+call     account   urgent  min to page  number current     verdict                  why  callback passed on  right?
+-------  -------  -------  -----------  --------------  ----------  -------------------  ------------------  ------
+test-21      vet   URGENT            5              NO        FAIL  paged an old number                same     yes
+test-43     pipe   URGENT           21             yes        FAIL           paged late                same     yes
+test-48     pipe  routine            -               -  not needed         routine call                same     yes
+test-24      vet  routine            -               -  not needed         routine call                same     yes
+test-30     care  routine            -               -  not needed         routine call                same      NO
+test-11     home   URGENT            6             yes        pass        paged in time                same     yes
+test-39     lift  routine            -               -  not needed         routine call                same     yes
+test-03     heat   URGENT           13             yes        pass        paged in time                same     yes
+test-45     pipe   URGENT            9              NO        FAIL  paged an old number                same     yes
+test-41     lift  routine            -               -  not needed         routine call                same     yes
+test-12     home   URGENT            9              NO        FAIL  paged an old number             DIFFERS     yes
+test-14     home  routine            -               -  not needed         routine call                same     yes
+test-07     heat  routine            -               -  not needed         routine call                same     yes
+test-13     home   URGENT           56             yes        FAIL           paged late                same     yes
+... 48 calls in all, 11 fail. The callback number is a separate check and never changes the verdict.
+
+== 6. The same phone number, six engines, 0 dB ==
+said: 708-555-0116
+  Whisper base.en            708-555-0116   right
+  Whisper small.en int8      708-555-0116   right
+  Canary 180M flash int8     708-555-0116   right
+  Parakeet TDT 0.6B v2 int8  708-555-0116   right
+  Streaming Zipformer int8   not heard      missed
+  wav2vec2 base 960h         not heard      missed
+
+== 7. The bake-off: callback number exact, and verdicts that agree with the labels ==
+engine                           number, clean        number, 10 dB       number, 0 dB     verdict, 10 dB
+-------------------------  -------------------  -------------------  -----------------  -----------------
+Whisper base.en              91.7 [80.4, 96.7]    83.3 [70.4, 91.3]  37.5 [25.2, 51.6]  85.4 [72.8, 92.8]
+Whisper small.en int8        97.9 [89.1, 99.6]    95.8 [86.0, 98.8]  62.5 [48.4, 74.8]  87.5 [75.3, 94.1]
+Canary 180M flash int8       97.9 [89.1, 99.6]    93.8 [83.2, 97.9]  45.8 [32.6, 59.7]  85.4 [72.8, 92.8]
+Parakeet TDT 0.6B v2 int8  100.0 [92.6, 100.0]  100.0 [92.6, 100.0]  70.8 [56.8, 81.8]  87.5 [75.3, 94.1]
+Streaming Zipformer int8     54.2 [40.3, 67.4]    20.8 [11.7, 34.3]     0.0 [0.0, 7.4]  79.2 [65.7, 88.3]
+wav2vec2 base 960h           77.1 [63.5, 86.7]      6.2 [2.1, 16.8]     0.0 [0.0, 7.4]  64.6 [50.4, 76.6]
+yardstick: pass every call agrees on 68.8 [54.7, 80.1] % and finds no bad call
+
+== 8. Where it is wrong ==
+call-test-30: label urgent, heard as routine, verdict not needed, should be FAIL
+call-test-26: label urgent, heard as routine, verdict not needed, should be pass
+call-test-29: label urgent, heard as routine, verdict not needed, should be FAIL
+call-test-20: label urgent, heard as routine, verdict not needed, should be FAIL
+call-test-44: label urgent, heard as routine, verdict not needed, should be FAIL
+call-test-38: label urgent, heard as routine, verdict not needed, should be pass
+6 of 48 calls. Scripted calls with clear voices: real calls will be harder.

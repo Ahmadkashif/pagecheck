@@ -1,0 +1,6 @@
+WeSpeaker ECAPA-TDNN 512, 798 LibriSpeech clips, 80 speakers
+trial                        EER  its threshold  at 0.40: turned away  let in
+-------------------------  -----  -------------  --------------------  ------
+both wide                  1.20%          0.401                 1.20%   1.20%
+both phone                 3.88%          0.520                 1.03%  15.64%
+enrolled wide, test phone  3.71%          0.279                24.04%   0.27%

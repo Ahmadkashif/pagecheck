@@ -1,0 +1,18 @@
+package versions match the pins
+Loading weights:   0%|          | 0/212 [00:00<?, ?it/s]Loading weights: 100%|██████████| 212/212 [00:00<00:00, 3440.18it/s]
+[transformers] [1mWav2Vec2ForCTC LOAD REPORT[0m from: /home/bizzroids/Desktop/code/personal-tech-positioning/learning/projects/p13-pagecheck/data/p13_telephony/models/wav2vec2
+Key                        | Status  | 
+---------------------------+---------+-
+wav2vec2.masked_spec_embed | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Loading weights:   0%|          | 0/212 [00:00<?, ?it/s]Loading weights: 100%|██████████| 212/212 [00:00<00:00, 15215.74it/s]
+[transformers] [1mWav2Vec2ForCTC LOAD REPORT[0m from: /home/bizzroids/Desktop/code/personal-tech-positioning/learning/projects/p13-pagecheck/data/p13_telephony/models/wav2vec2
+Key                        | Status  | 
+---------------------------+---------+-
+wav2vec2.masked_spec_embed | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+transcribed again: 72 of 72 clips give exactly the stored text

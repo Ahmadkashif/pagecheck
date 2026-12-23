@@ -93,7 +93,7 @@ def run_verify(args) -> None:
         vectors = dict(np.load(store))
     else:
         jobs = [(path, band) for band in BANDS for _, path in clips]
-        found = np.stack(run_jobs(embed_clip, jobs, args.jobs))
+        found = np.stack(run_jobs(embed_clip, jobs, args.jobs, yield_to=args.yield_to))
         vectors = dict(zip(BANDS, np.split(found, len(BANDS))))
         np.savez(store, **vectors)
     pairs = {"both wide": ("wide", "wide"), "both phone": ("phone", "phone"), "enrolled wide, test phone": ("wide", "phone")}
