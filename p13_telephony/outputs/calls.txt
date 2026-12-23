@@ -1,0 +1,19 @@
+call     account   urgent  min to page  number current     verdict                  why  callback passed on  right?
+-------  -------  -------  -----------  --------------  ----------  -------------------  ------------------  ------
+test-21      vet   URGENT            5              NO        FAIL  paged an old number                same     yes
+test-43     pipe   URGENT           21             yes        FAIL           paged late                same     yes
+test-48     pipe  routine            -               -  not needed         routine call                same     yes
+test-24      vet  routine            -               -  not needed         routine call                same     yes
+test-30     care  routine            -               -  not needed         routine call                same      NO
+test-11     home   URGENT            6             yes        pass        paged in time                same     yes
+test-39     lift  routine            -               -  not needed         routine call                same     yes
+test-03     heat   URGENT           13             yes        pass        paged in time                same     yes
+test-45     pipe   URGENT            9              NO        FAIL  paged an old number                same     yes
+test-41     lift  routine            -               -  not needed         routine call                same     yes
+test-12     home   URGENT            9              NO        FAIL  paged an old number             DIFFERS     yes
+test-14     home  routine            -               -  not needed         routine call                same     yes
+
+parakeet, 10 dB, page within 15 min
+verdict agrees with the label      87.5 [75.3, 94.1] %  (42 of 48)
+badly handled calls found          11 of 15, false alarms 0
+callback number exact              100.0 [92.6, 100.0] %

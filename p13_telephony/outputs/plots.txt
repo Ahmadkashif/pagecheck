@@ -1,0 +1,3 @@
+p13_telephony/outputs/line.png
+p13_telephony/outputs/wer_by_noise.png
+p13_telephony/outputs/numbers_against_words.png

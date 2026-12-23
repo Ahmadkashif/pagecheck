@@ -1,0 +1,2 @@
+package versions match the pins
+transcribed again: 72 of 72 clips give exactly the stored text

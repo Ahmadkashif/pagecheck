@@ -1,0 +1,55 @@
+whisper-base  test-30  calm     label urgent   heard as routine  verdict wrong        Hi, this is Morgan Webb. My mother fell this evening. She seems confused and she keeps asking the same questio
+whisper-base  test-26  plain    label urgent   heard as routine  verdict wrong        Hi, this is Casey Rae.
+whisper-base  test-42  plain    label urgent   heard as routine  verdict wrong        Hi, this is Riley Nova. Suez is coming up through the train in my basement.
+whisper-base  test-29  calm     label urgent   heard as routine  verdict wrong        Hi, this is Morgan Webb. I ran out of insulin yesterday. I feel a little shaky, that's all.
+whisper-base  test-20  calm     label urgent   heard as routine  verdict wrong        Hi, this is Devon Ock. Our dog got in some great. It may be a full bunch about an hour ago.
+whisper-base  test-44  calm     label urgent   heard as routine  verdict wrong        Hi, this is Riley Nolvin. None of our cats have any water. This is a nursing home with 40 residents.
+whisper-base  test-38  plain    label urgent   heard as routine  verdict wrong        I am this is Rowan.
+whisper-small test-30  calm     label urgent   heard as routine  verdict wrong        Hi, this is Morgan Webb. My mother fell this evening. She seems confused and she keeps asking the same questio
+whisper-small test-26  plain    label urgent   heard as routine  verdict wrong        Hi, this is Casey Ray.
+whisper-small test-29  calm     label urgent   heard as routine  verdict wrong        Hi, this is Morgan Webb. I ran out of insulin yesterday. I feel a little shaky, that's all.
+whisper-small test-20  calm     label urgent   heard as routine  verdict wrong        Hi, this is Devon Auchen. Our dog got in some greats. Yet maybe a whole bunch about an hour ago.
+whisper-small test-44  calm     label urgent   heard as routine  verdict wrong        Hi, this is Riley Novick. None of our caps have any water. This is a nursing home with 40 residents.
+whisper-small test-38  plain    label urgent   heard as routine  verdict wrong        Hi, this is Rowan.
+canary        test-30  calm     label urgent   heard as routine  verdict wrong        Hi, this is Morgan Webbb. My mother fell this evening. She seems confused and she keeps asking the same questi
+canary        test-11  calm     label urgent   heard as routine  verdict wrong        Hi this is Catherine Hugh. Hello I think the upstairs neighbor's back is dripping on my bed.
+canary        test-26  plain    label urgent   heard as routine  verdict wrong        Hi, this is K C Ray.
+canary        test-29  calm     label urgent   heard as routine  verdict wrong        Hi, this is Morgan Webbb. I ran out of insulin yesterday. I feel a little shaky, that's all.
+canary        test-20  calm     label urgent   heard as routine  verdict wrong        Hi, this is Devon O C A. Our dog got in from graves. He had maybe a whole bunch about an hour ago.
+canary        test-44  calm     label urgent   heard as routine  verdict wrong        Hi, this is Riley Noe. None of our tabs have any water. This is a nursing home with forty residents.
+canary        test-38  plain    label urgent   heard as routine  verdict wrong        Hi, this is Rowan.
+parakeet      test-30  calm     label urgent   heard as routine  verdict wrong        Hi, this is Morgan Webb. My mother fell this evening. She seems confused, and she keeps asking the same questi
+parakeet      test-26  plain    label urgent   heard as routine  verdict wrong        Hi, this is Casey Ray.
+parakeet      test-29  calm     label urgent   heard as routine  verdict wrong        Hi, this is Morgan Webb. I ran out of insulin yesterday. I feel a little shaky, that's all.
+parakeet      test-20  calm     label urgent   heard as routine  verdict wrong        Hi, this is Devin Ockass. Our dog got in some grapes. He had maybe a whole bunch about an hour ago.
+parakeet      test-44  calm     label urgent   heard as routine  verdict wrong        Hi, this is Riley Novick. None of our caps have any water. This is a nursing home with forty residents.
+parakeet      test-38  plain    label urgent   heard as routine  verdict wrong        Hi, this is Royal.
+zipformer     test-43  plain    label urgent   heard as routine  verdict wrong        nine five six double five one six both
+zipformer     test-30  calm     label urgent   heard as routine  verdict wrong        hi this is morgan webb my mother fell this evening she seems confused and she keeps asking the same question
+zipformer     test-26  plain    label urgent   heard as routine  verdict wrong        hither katy range
+zipformer     test-42  plain    label urgent   heard as routine  verdict wrong        hi this is rially noble sioge is coming up through the train in my basement
+zipformer     test-02  plain    label urgent   heard as routine  verdict wrong        this is violet my carbon monox eyed alarm keep going on the habit
+zipformer     test-04  plain    label urgent   heard as routine  verdict wrong        hi this is morgan webb the air condition is dead and my father is on oxygen it is ninety five degrees inside
+zipformer     test-29  calm     label urgent   heard as routine  verdict wrong        hi this is morgan webber ran out of insolence yesterday to feel a little shaky that's all
+zipformer     test-20  calm     label urgent   heard as routine  verdict wrong        hurry this is heaven o'cap our dog got into grapes it may be a whole bunch about an hour ago
+zipformer     test-44  calm     label urgent   heard as routine  verdict wrong        hide this is riley none of our caps have any water this is a nursing home with forty reve
+zipformer     test-38  plain    label urgent   heard as routine  verdict wrong        lowest
+wav2vec2      test-43  plain    label urgent   heard as routine  verdict wrong        i with eth por pilk quater of lay  pipewrihe boft
+wav2vec2      test-30  calm     label urgent   heard as routine  verdict wrong        hi this is morgan webb my mother fell this evening she seems confused and she keeps asking the same question
+wav2vec2      test-11  calm     label urgent   heard as routine  verdict wrong        i did the tailor huw below i think the upstairs neighbour's bath over whell it is dripping on my bed
+wav2vec2      test-03  calm     label urgent   heard as routine  verdict wrong        hi if it quin larken i don't want to bother anyone to the whole house mell like ghat
+wav2vec2      test-12  plain    label urgent   heard as routine  verdict wrong        i this its deaven hockat the power is houty in my whole apartment and i can snell something durning
+wav2vec2      test-13  plain    label urgent   heard as routine  verdict wrong        i this is wily ope the ceiling at the lawdin badly at thefloor is blood
+wav2vec2      test-28  plain    label urgent   heard as routine  verdict wrong        hide iit katy rain took the new antabiotic and now my tongue at dwelling
+wav2vec2      test-18  plain    label urgent   heard as routine  verdict wrong        i this is ridy nober my cuppy is pleading from s pall and it won't stop
+wav2vec2      test-26  plain    label urgent   heard as routine  verdict wrong        i beedem
+wav2vec2      test-36  plain    label urgent   heard as routine  verdict wrong        hi this is teven arkaffer the elevator doors are opene and there is no car somebody could fall in
+wav2vec2      test-42  plain    label urgent   heard as routine  verdict wrong        i this is bryly nove  zo ich is coming up through the train of my basement
+wav2vec2      test-02  plain    label urgent   heard as routine  verdict wrong        eight seven dero five five five dero one for dero is that right
+wav2vec2      test-01  plain    label urgent   heard as routine  verdict wrong        i dut is devan occa   one hout about an hour ago we have a i dgick hous
+wav2vec2      test-29  calm     label urgent   heard as routine  verdict wrong        hi tited morgan webb i ran out of invalend yesterday feel a little shaky that's all
+wav2vec2      test-20  calm     label urgent   heard as routine  verdict wrong        i did tek of an  bac our dog on te hungwing it may be a whole month about an hour ago
+wav2vec2      test-44  calm     label urgent   heard as routine  verdict wrong        i dit dit rinin none of our hap havin that te veier tin ha it fody revel
+wav2vec2      test-38  plain    label urgent   heard as routine  verdict wrong        hou it e dwelln
+
+53 urgent decisions wrong, 18.4% of all

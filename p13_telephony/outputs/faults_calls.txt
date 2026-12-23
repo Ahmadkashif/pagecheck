@@ -1,0 +1,24 @@
+$ ./vl -m p13_telephony calls --condition 10dB --inject none
+parakeet, 10 dB, page within 15 min
+verdict agrees with the label      87.5 [75.3, 94.1] %  (42 of 48)
+badly handled calls found          11 of 15, false alarms 0
+callback number exact              100.0 [92.6, 100.0] %
+
+$ ./vl -m p13_telephony calls --condition 10dB --inject stale-roster
+parakeet, 10 dB, page within 15 min, fault: stale-roster
+verdict agrees with the label      58.3 [44.3, 71.2] %  (28 of 48)
+badly handled calls found          7 of 15, false alarms 10
+callback number exact              100.0 [92.6, 100.0] %
+
+$ ./vl -m p13_telephony calls --condition 10dB --inject clock-skew
+parakeet, 10 dB, page within 15 min, fault: clock-skew
+verdict agrees with the label      64.6 [50.4, 76.6] %  (31 of 48)
+badly handled calls found          11 of 15, false alarms 11
+callback number exact              100.0 [92.6, 100.0] %
+
+$ ./vl -m p13_telephony calls --condition 10dB --inject swapped-speakers
+parakeet, 10 dB, page within 15 min, fault: swapped-speakers
+verdict agrees with the label      45.8 [32.6, 59.7] %  (22 of 48)
+badly handled calls found          0 of 15, false alarms 0
+callback number exact              100.0 [92.6, 100.0] %
+

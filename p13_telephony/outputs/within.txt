@@ -1,0 +1,7 @@
+within    5 min: 26 bad calls  paged late 17, paged an old number 5, never paged 4
+within   10 min: 20 bad calls  paged late 11, paged an old number 5, never paged 4
+within   15 min: 15 bad calls  paged late 6, paged an old number 5, never paged 4
+within   20 min: 15 bad calls  paged late 6, paged an old number 5, never paged 4
+within   30 min: 13 bad calls  paged an old number 5, never paged 4, paged late 4
+within   45 min: 12 bad calls  paged an old number 5, never paged 4, paged late 3
+within   60 min:  9 bad calls  paged an old number 5, never paged 4

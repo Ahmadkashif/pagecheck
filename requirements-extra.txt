@@ -1,1 +1,6 @@
 # Extra packages this build installed into the shared voicelab environment, pinned, one per line.
+sherpa-onnx==2.0.4        # Parakeet, Canary, Zipformer and diarization models on onnxruntime
+faster-whisper==1.2.1     # Whisper small.en in int8 (brings ctranslate2 4.9.4 and av 19.1.0)
+pyarrow==27.0.0           # parquet results
+espeakng-loader==0.2.4    # espeak-ng library (GPL), used as a tool to turn English into phonemes
+pyannote.metrics==4.3.0   # second opinion on our diarization error rate

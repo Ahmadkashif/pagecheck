@@ -1,0 +1,22 @@
+Threshold chosen on IS1009a, which is then left out of the average
+threshold    DER  voices found
+---------  -----  ------------
+0.4        29.3%       42 of 4
+0.5        25.8%       23 of 4
+0.6        22.0%       13 of 4
+0.7        21.8%       10 of 4
+0.8        23.9%        5 of 4
+0.9        34.8%        3 of 4
+
+threshold 0.7, collar 0 s on each side, overlap counted
+meeting  audio    DER  missed  false alarm  wrong person  voices found
+-------  -----  -----  ------  -----------  ------------  ------------
+IS1009a   wide  21.8%    7.4%         6.5%          7.9%       10 of 4
+ES2004a   wide  20.8%   12.3%         4.1%          4.3%        8 of 4
+TS3003a   wide  17.7%   11.6%         3.0%          3.1%        6 of 4
+EN2002b   wide  25.9%   11.2%         3.7%         10.9%       14 of 4
+
+The same output scored three ways, three held-out meetings
+audio  no collar  collar 0.25 s  collar 0.25 s, no overlap
+-----  ---------  -------------  -------------------------
+wide       22.5%          15.8%                       9.1%
