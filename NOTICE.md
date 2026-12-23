@@ -29,3 +29,7 @@ The code and docs in this repo are MIT-licensed (see `LICENSE`).
 **Segmentation 3.0.** The original page, `pyannote/segmentation-3.0`, asks visitors to accept terms first. The model itself is MIT, which allows copies. This build uses the ONNX copy that the sherpa-onnx project publishes. Credit goes to the pyannote authors.
 
 **Names, numbers and calls.** Every person, account and call is invented. Every phone number is in the fictional range 555-0100 to 555-0199.
+
+## Telemetry in onnxruntime
+
+The shared environment has onnxruntime 1.31.1, which includes a client for Microsoft's telemetry collector and keeps a device ID and an event queue in `~/.cache/Microsoft/DeveloperTools/.onnxruntime/`. `./vl` sets `ORT_DISABLE_TELEMETRY=1`, so any run here that loads onnxruntime, directly or through another library, leaves it off. In a test with a fresh cache folder, that setting stopped it writing either file. Runs made before 24 December 2026 did not have it set.
