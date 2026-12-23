@@ -31,9 +31,12 @@ BAND_MEAN_START_DB, BIN_MEAN_START = (-60.0, -90.0), (0.001, 0.0001)
 DFN_DIR = STORE_DIR / "models/DeepFilterNet3_onnx/tmp/export"
 
 
-def rnnoise(x8: np.ndarray) -> np.ndarray:
-    """ffmpeg: up to 48 kHz, RNNoise, back to 8 kHz."""
-    model = STORE_DIR / "models/rnnoise_sh.rnnn"
+def rnnoise(x8: np.ndarray, trained_on: str = "mp") -> np.ndarray:
+    """ffmpeg: up to 48 kHz, RNNoise, back to 8 kHz.
+
+    The model file matters. "mp" was trained on general noise. "sh" was trained on
+    recording hiss, and turns a noisy phone call almost silent."""
+    model = STORE_DIR / f"models/rnnoise_{trained_on}.rnnn"
     if not model.exists():
         raise FileNotFoundError("RNNoise model missing; run: ./vl -m p13_telephony fetch --only enhance")
     raw = ["-f", "f32le", "-ar", str(PHONE_RATE_HZ), "-ac", "1"]
@@ -144,7 +147,7 @@ def dfn3(x: np.ndarray, rate_hz: int = PHONE_RATE_HZ) -> np.ndarray:
 
 
 def enhance(x8: np.ndarray, front: str) -> np.ndarray:
-    return {"none": lambda x: x, "rnnoise": rnnoise, "dfn3": dfn3}[front](x8)
+    return {"none": lambda x: x, "rnnoise": rnnoise, "rnnoise_sh": lambda x: rnnoise(x, "sh"), "dfn3": dfn3}[front](x8)
 
 
 def si_sdr_db(reference: np.ndarray, estimate: np.ndarray) -> float:

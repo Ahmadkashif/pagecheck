@@ -134,16 +134,20 @@ def print_comparisons(paired: dict, condition: str) -> None:
     print_table(["engine", *names], rows)
 
 
+def points(v: dict) -> str:
+    return f"{100 * v['change']:+.1f} [{100 * v['low']:+.1f}, {100 * v['high']:+.1f}]"
+
+
 def run_ablation(args) -> None:
-    shards = bench.plan(report.ABLATION_ENGINES, conditions=report.SPOKEN_CONDITIONS, fronts=("rnnoise", "dfn3"), sizes=bench.ABLATION_CLIPS)
+    shards = bench.plan(report.ABLATION_ENGINES, conditions=report.SPOKEN_CONDITIONS, fronts=bench.CLEANERS, sizes=bench.ABLATION_CLIPS)
     if args.run:
         print(f"{bench.run(shards, args.jobs, args.budget_s, args.yield_to)} shards left")
     result = report.ablation()
     report.save("ablation", result)
     rows = [[f"{ENGINES[e].label}, {front}", c, percent(v["plain"]), percent(v["cleaned"]),
-             f"{100 * v['change']:+.1f} [{100 * v['low']:+.1f}, {100 * v['high']:+.1f}]", v["verdict"]]
+             points(v), v["verdict"], points(v["without_loops"])]
             for e, fronts in result.items() for front, cells in fronts.items() for c, v in cells.items()]
-    print_table(["engine and front end", "noise", "WER plain", "WER cleaned", "change, points", "verdict"], rows)
+    print_table(["engine and front end", "noise", "WER plain", "WER cleaned", "change, points", "verdict", "change, no stuck clips"], rows)
 
 
 def run_findings(args) -> None:

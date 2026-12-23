@@ -5,6 +5,7 @@ import re
 import pytest
 
 from p13_telephony import OUTPUT_DIR, PACKAGE_DIR, SETS
+from p13_telephony.bench import CLEANERS
 from p13_telephony.calls.analytics import CALL_CONDITIONS
 from p13_telephony.engines import ENGINES
 from p13_telephony.metrics import verdict_word
@@ -41,7 +42,7 @@ def test_entities_are_kept_apart_from_word_errors_and_voices_are_never_pooled(re
 
 def test_ablation_words_follow_the_intervals(results):
     for engine in ABLATION_ENGINES:
-        for front in ("rnnoise", "dfn3"):
+        for front in CLEANERS:
             for condition in SPOKEN_CONDITIONS:
                 cell = results["ablation"][engine][front][condition]
                 assert cell["verdict"] == verdict_word(cell)

@@ -285,3 +285,5 @@ The plan above is as it was approved. These points came out differently.
 | DeepFilterNet3 | the authors' program | their ONNX files, with framing and filtering written here | It runs in the same process as the rest |
 | Sharing the machine | the lock is checked before every shard | `--yield-to FILE` drops to one process while the file exists | Work goes on between the reserved windows |
 | Counting errors | intervals overlap or not | also a paired interval, clip by clip | Two engines heard the same clips |
+
+- **RNNoise model file changed after its first results were seen.** The first ablation used `sh`, trained on recording hiss. It turned noisy calls almost silent (speech at 2% of its level at 10 dB). That is a bad choice of file, not a fair test of RNNoise. On the 16 development calls, never the scored clips, `mp` (trained on general noise) kept the speech best: 8.5 dB at 10 dB noise, against -2.6 dB for `sh`. `mp` is now the RNNoise row. The `sh` rows stay in the table, labelled.

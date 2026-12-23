@@ -22,7 +22,7 @@ The code and docs in this repo are MIT-licensed (see `LICENSE`).
 | Segmentation 3.0 | Hervé Bredin and the pyannote authors | MIT |
 | ResNet34 and ECAPA-TDNN speaker models | WeSpeaker | CC BY 4.0, as VoxCeleb |
 | DeepFilterNet3 | H. Schröter and others | MIT or Apache-2.0 |
-| RNNoise model `sh` | G. Richards, `rnnoise-models` | see that repo |
+| RNNoise models `mp` and `sh` | G. Richards, `rnnoise-models` | see that repo |
 
 **DEMAND.** Its Zenodo record names CC BY 4.0 in one field and CC BY-SA 3.0 Unported in its description. We follow the stricter one. Every clip or picture made with this noise is shared under CC BY-SA 3.0, with credit to the authors: https://zenodo.org/records/1227121
 

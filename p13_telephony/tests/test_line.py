@@ -78,3 +78,18 @@ def test_rnnoise_output_is_lined_up(voice_like):
     x8 = to_phone_band(voice_like, RATE_HZ)
     out = enhance.rnnoise(x8)
     assert len(out) == len(x8)
+
+
+@pytest.mark.skipif(not (STORE_DIR / "models/rnnoise_mp.rnnn").exists(), reason="model not downloaded")
+def test_rnnoise_does_not_mute_a_noisy_call():
+    """The "sh" model file does: trained on hiss, it takes speech in street noise for noise."""
+    from p13_telephony.calls import analytics
+    from p13_telephony.calls.scripts import load_calls
+
+    try:
+        noisy = analytics.phone_audio(load_calls("dev")[0], 10.0)
+    except FileNotFoundError:
+        pytest.skip("calls not built")
+    level = lambda x: np.sqrt(np.mean(x ** 2))
+    heard = np.asarray(noisy, dtype=float)[::2]
+    assert level(enhance.rnnoise(heard)) > 0.5 * level(heard)

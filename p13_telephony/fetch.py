@@ -68,6 +68,7 @@ GROUPS: dict[str, list[tuple[str, str]]] = {     # group -> [(path under STORE_D
                     ("models/resnet34.onnx", f"{REVISIONS['resnet34']}/wespeaker_en_voxceleb_resnet34_LM.onnx")],
     "ecapa": [("models/ecapa512.onnx", f"{REVISIONS['ecapa']}/voxceleb_ECAPA512_LM.onnx")],
     "enhance": [("models/DeepFilterNet3_onnx.tar.gz", f"{REVISIONS['dfn3']}/DeepFilterNet3_onnx.tar.gz"),
+                ("models/rnnoise_mp.rnnn", f"{REVISIONS['rnnoise']}/marathon-prescription-2018-08-29/mp.rnnn"),
                 ("models/rnnoise_sh.rnnn", f"{REVISIONS['rnnoise']}/somnolent-hogwash-2018-09-01/sh.rnnn")],
     "noise": [(f"noise/{code}_16k.zip", f"https://zenodo.org/api/records/1227121/files/{code}_16k.zip/content")
               for code in DEMAND_SCENES.values()],

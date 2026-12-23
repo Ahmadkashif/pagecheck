@@ -14,7 +14,7 @@ from functools import lru_cache
 import numpy as np
 
 from p13_telephony import OUTPUT_DIR, SETS, SNRS_DB, condition_name
-from p13_telephony.bench import CONDITIONS, grid_rows, load
+from p13_telephony.bench import CLEANERS, CONDITIONS, grid_rows, load
 from p13_telephony.engines import ENGINES
 from p13_telephony.entities import EXACT, MISSED, READERS, WRONG, judge
 from p13_telephony.metrics import paired_change, rate_with_interval, score_clip, share_with_interval, verdict_word
@@ -121,7 +121,7 @@ def comparisons(condition: str, engines=tuple(ENGINES)) -> dict:
 def ablation(engines=ABLATION_ENGINES) -> dict:
     out: dict = {}
     for engine in engines:
-        for front in ("rnnoise", "dfn3"):
+        for front in CLEANERS:
             for condition in SPOKEN_CONDITIONS:
                 plain, cleaned = [], []
                 for set_name in SETS:
@@ -133,7 +133,10 @@ def ablation(engines=ABLATION_ENGINES) -> dict:
                     continue
                 words = [r["words"] for r in plain]
                 change = paired_change([r["word_errors"] for r in plain], [r["word_errors"] for r in cleaned], words)
+                steady = [i for i, (a, b) in enumerate(zip(plain, cleaned)) if max(a["inserted"], b["inserted"]) <= a["words"]]
+                calm = paired_change([plain[i]["word_errors"] for i in steady], [cleaned[i]["word_errors"] for i in steady], [words[i] for i in steady])
                 out.setdefault(engine, {}).setdefault(front, {})[condition] = {
+                    "without_loops": {**calm, "clips": len(steady)},
                     "plain": sum(r["word_errors"] for r in plain) / sum(words),
                     "cleaned": sum(r["word_errors"] for r in cleaned) / sum(words),
                     **change, "clips": len(words), "verdict": verdict_word(change)}

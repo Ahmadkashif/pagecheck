@@ -24,7 +24,8 @@ GRID_CLIPS = {"read": 50, "accent": 50, "alnum": 120}      # the same clips for 
 ABLATION_CLIPS = {"read": 20, "accent": 20, "alnum": 50}
 WIDEBAND = "wideband"               # the 16 kHz original, for reference
 CONDITIONS = (WIDEBAND, *(condition_name(s) for s in SNRS_DB))
-FRONT_ENDS = ("none", "rnnoise", "dfn3")
+FRONT_ENDS = ("none", "rnnoise", "dfn3", "rnnoise_sh")     # the last one: RNNoise with the wrong model file
+CLEANERS = FRONT_ENDS[1:]
 # Chosen before any result was seen: if time runs out, the slowest engine gets these
 # shards only, 110 of the 220 clips. Shards of the alphanumeric set are half human.
 HALF_ENGINE = "whisper-small"       # the slowest engine hears a fixed half of the clips
