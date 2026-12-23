@@ -82,7 +82,7 @@ def test_no_phone_number_in_the_repo_is_real():
     texts = [p for folder in (PACKAGE_DIR, PACKAGE_DIR.parent) for p in folder.glob("*.*")] + list(PACKAGE_DIR.glob("calls/*.py")) + list(OUTPUT_DIR.glob("*.*"))
     for path in texts:
         if path.suffix in {".py", ".md", ".csv", ".txt", ".json"}:
-            for area, exchange, line in pattern.findall(path.read_text()):
+            for area, exchange, line in pattern.findall(path.read_text().replace("0123456789", "")):    # the digits themselves
                 assert exchange == "555" and line.startswith("01"), f"{path.name}: {area}-{exchange}-{line}"
 
 
