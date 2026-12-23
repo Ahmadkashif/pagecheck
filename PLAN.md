@@ -277,7 +277,7 @@ The plan above is as it was approved. These points came out differently.
 | Grid size | 400 clips per engine | 220 clips: 50 read, 50 accented, 120 numbers and codes | The machine was shared and slower than the probe |
 | Whisper small.en | the same clips as the others | a half fixed by seed, 110 clips, chosen before any scoring | It is the slowest engine |
 | EdAcc | one test shard | the first part of eight test files, 100 clips from 17 speakers | One shard held 2 speakers with one accent |
-| Diarization | sherpa-onnx's ready-made pipeline | our own three steps with the same segmentation model; `--engine sherpa` still runs the ready-made one | On one development call it merged both voices, and it was slower than real time |
+| Diarization | sherpa-onnx's ready-made pipeline | our own three steps with the same segmentation model; `--engine sherpa` still runs the ready-made one | On one development call it merged both voices, and it was slower than real time on short calls (91 s for 33 s of audio) |
 | Calls | general diarization | every pause is a cut, then two groups | The segmentation model often gave both callers one name. Tested on the 16 development calls only |
 | AMI | wide and phone band | wide band; `--band phone` runs the other | Time |
 | Operator's words | always transcribed | only when the caller's number was not heard in full. Parakeet always writes the whole call | Time |

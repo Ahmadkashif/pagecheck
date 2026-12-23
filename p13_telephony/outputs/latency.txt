@@ -1,0 +1,7 @@
+Whisper base.en              1.7x real time   text after the caller stops: median 3.43 s, slowest 5% 4.85 s
+Whisper small.en int8        0.7x real time   text after the caller stops: median 8.49 s, slowest 5% 9.95 s
+Canary 180M flash int8       2.2x real time   text after the caller stops: median 2.22 s, slowest 5% 5.12 s
+Parakeet TDT 0.6B v2 int8    4.1x real time   text after the caller stops: median 1.43 s, slowest 5% 2.47 s
+Streaming Zipformer int8     8.6x real time   text after the caller stops: median 0.64 s, slowest 5% 1.27 s
+wav2vec2 base 960h           3.1x real time   text after the caller stops: median 1.86 s, slowest 5% 3.47 s
+Zipformer, live: first words 1.09 s after speech starts, final text 0.66 s after it ends (median)
