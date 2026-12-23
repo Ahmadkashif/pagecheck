@@ -24,7 +24,7 @@ The code and docs in this repo are MIT-licensed (see `LICENSE`).
 | DeepFilterNet3 | H. Schröter and others | MIT or Apache-2.0 |
 | RNNoise models `mp` and `sh` | G. Richards, `rnnoise-models` | see that repo |
 
-**DEMAND.** Its Zenodo record names CC BY 4.0 in one field and CC BY-SA 3.0 Unported in its description. We follow the stricter one. Every clip or picture made with this noise is shared under CC BY-SA 3.0, with credit to the authors: https://zenodo.org/records/1227121
+**DEMAND.** Its Zenodo record names CC BY 4.0 in one field and CC BY-SA 3.0 Unported in its description. We follow the stricter one. Every clip or picture made with this noise is shared under CC BY-SA 3.0, with credit to the authors, J. Thiemann, N. Ito and E. Vincent: https://zenodo.org/records/1227121
 
 **Segmentation 3.0.** The original page, `pyannote/segmentation-3.0`, asks visitors to accept terms first. The model itself is MIT, which allows copies. This build uses the ONNX copy that the sherpa-onnx project publishes. Credit goes to the pyannote authors.
 

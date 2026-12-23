@@ -59,8 +59,8 @@ def run_telephony(args) -> None:
     print(f"     noise {'none' if args.snr is None else f'{args.snr:g} dB'}, packets lost {percent(args.loss, 0)}")
     print(f"saved {path.relative_to(STORE_DIR.parent.parent)}")
     if args.plot:
-        from p13_telephony.plots import plot_line
-        print(f"plot  {plot_line(x, rate_hz, to_phone_band(x, rate_hz), heard)}")
+        from p13_telephony.plots import plot_line, shown
+        print(f"plot  {shown(plot_line(x, rate_hz, to_phone_band(x, rate_hz), heard))}")
 
 
 def energy_share_above(x: np.ndarray, rate_hz: int, hz: float) -> float:

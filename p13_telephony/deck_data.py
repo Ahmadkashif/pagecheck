@@ -21,7 +21,7 @@ from p13_telephony.report import read_results
 from p13_telephony.run_calls import STALE_ROSTER_DAYS, judge_all, world
 
 PEAK = 0.8
-CREDIT = "Synthetic voices (Kokoro). Noise: DEMAND, treated as CC BY-SA 3.0, so these clips carry that licence."
+CREDIT = "Synthetic voices (Kokoro). Noise: <a href='https://zenodo.org/records/1227121'>DEMAND</a> by J. Thiemann, N. Ito and E. Vincent, treated as CC BY-SA 3.0, so these clips carry that licence."
 CLIP_CONDITIONS = {"clean": None, "10 dB": 10.0, "0 dB": 0.0}
 
 

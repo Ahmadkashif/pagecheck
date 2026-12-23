@@ -101,3 +101,9 @@ def test_a_stub_engine_runs_through_the_harness(monkeypatch):
     out = bench.transcribe_rows("stub", [{"id": "x"}], "clean")
     assert out[0]["heard"] == "clip of 10 tenths" and out[0]["audio_s"] == 1.0
     json.dumps(out)
+
+
+def test_no_saved_output_shows_a_home_folder():
+    for path in [*OUTPUT_DIR.glob("*.*"), *PACKAGE_DIR.parent.glob("*.md")]:
+        if path.suffix in {".md", ".csv", ".txt", ".json"}:
+            assert "/home/" not in path.read_text(), path.name

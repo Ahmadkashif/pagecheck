@@ -14,6 +14,12 @@ SET_TITLES = {"read": "Read speech", "accent": "Accented conversation", "alnum":
 WINDOW_MS, HOP_MS, FLOOR_DB = 32, 8, -80
 
 
+def shown(path: Path) -> str:
+    """The path as printed: from the repo folder, never from the home folder."""
+    root = OUTPUT_DIR.parents[1]
+    return str(path.resolve().relative_to(root)) if path.resolve().is_relative_to(root) else path.name
+
+
 def _pyplot():
     import matplotlib
 
@@ -94,6 +100,6 @@ def run_plots(args) -> None:
     call = load_calls("test")[0]
     x = load_audio(CALL_DIR / f"{call['id']}.wav")[0][:int(8 * MODEL_RATE_HZ)]
     heard = make_telephony(x, MODEL_RATE_HZ, Line(snr_db=10), call["id"])
-    print(plot_line(x, MODEL_RATE_HZ, to_phone_band(x, MODEL_RATE_HZ), heard, folder=OUTPUT_DIR))
-    print(plot_grid())
-    print(plot_numbers_against_words())
+    print(shown(plot_line(x, MODEL_RATE_HZ, to_phone_band(x, MODEL_RATE_HZ), heard, folder=OUTPUT_DIR)))
+    print(shown(plot_grid()))
+    print(shown(plot_numbers_against_words()))
